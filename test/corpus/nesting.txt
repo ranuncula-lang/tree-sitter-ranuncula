@@ -1,0 +1,118 @@
+============================================================
+括弧の入れ子
+============================================================
+
+(f (g x) ((h)))
+
+---
+
+(source_file
+  (list
+    (identifier)
+    (list
+      (identifier)
+      (identifier))
+    (list
+      (list
+        (identifier)))))
+
+============================================================
+構文糖
+============================================================
+
+#list(1 2 #array(3))
+
+---
+
+(source_file
+  (sugar
+    (sugar_name)
+    (integer)
+    (integer)
+    (sugar
+      (sugar_name)
+      (integer))))
+
+============================================================
+名前のない構文糖 #( )
+============================================================
+
+\ #(m _) #(d (Maybe Int)) , d
+
+---
+
+(source_file
+  (lambda)
+  (sugar
+    (identifier)
+    (reserved))
+  (sugar
+    (identifier)
+    (list
+      (identifier)
+      (identifier)))
+  (identifier))
+
+============================================================
+名前空間
+============================================================
+
+#ns(main
+  main : 1
+)
+
+---
+
+(source_file
+  (sugar
+    (sugar_name)
+    (identifier)
+    (identifier)
+    (integer)))
+
+============================================================
+束縛と注釈
+============================================================
+
+f : -> Int Int ,
+f : \ _ , + %1 1 ,
+x : (Maybe Int) ,
+
+---
+
+(source_file
+  (identifier)
+  (identifier)
+  (identifier)
+  (identifier)
+  (identifier)
+  (lambda)
+  (reserved)
+  (identifier)
+  (positional)
+  (integer)
+  (identifier)
+  (list
+    (identifier)
+    (identifier)))
+
+============================================================
+#case のアームは括弧と並び
+============================================================
+
+#case(m (none , d)
+        (some x , x))
+
+---
+
+(source_file
+  (sugar
+    (sugar_name)
+    (identifier)
+    (list
+      (identifier)
+      (identifier))
+    (list
+      (identifier)
+      (identifier)
+      (identifier))))

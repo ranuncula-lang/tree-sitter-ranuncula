@@ -1,0 +1,45 @@
+;;; 文書のためのコメント
+;; <- comment.line.documentation
+#ns(main
+;; <- function.macro
+;;  ^ namespace
+  fact : -> Int Int ,
+;;^ label
+;;       ^ type
+;;          ^ type
+;;                  ^ punctuation.delimiter
+  fact : \ _ , if (= %1 0) 1 (* %1 (fact (- %1 1))) ,
+;;^ function
+;;     ^ punctuation.delimiter
+;;       ^ punctuation.special
+;;         ^ variable.builtin
+;;                   ^ variable.parameter
+;;                      ^ constant.numeric.integer
+;;                ^ punctuation.bracket
+  m : (Maybe Int) ,
+;;^ label
+;;     ^ type
+  x : #list(0xff 1.5e-3 ~2 "a\n") ,
+;;^ function
+;;    ^ function.macro
+;;          ^ constant.numeric.integer
+;;               ^ constant.numeric.float
+;;                      ^ constant.numeric.integer
+;;                         ^ string
+;;                           ^ constant.character.escape
+  f : \ ;; 引数 ;; Int , + %1 1 ,
+;;      ^ comment
+;;                 ^ type
+  _sq : \ Int , * %1 %1 ,
+;;^ variable.other.member.private
+  g : \ #(m _) , _sq m ,
+;;      ^ punctuation.special
+;;               ^ variable.other.member.private
+  #sum(Shape : (rect (w Float))) ,
+;;     ^ type
+;;           ^ punctuation.delimiter
+;;             ^ punctuation.bracket
+;;                      ^ type
+  main : geo.Shape
+;;       ^ type
+)

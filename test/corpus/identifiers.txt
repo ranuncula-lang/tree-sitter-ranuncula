@@ -1,0 +1,63 @@
+============================================================
+名前の種類
+============================================================
+
+int.add + <= even? set! -> Maybe geo.Shape _ _x %1 %12
+
+---
+
+(source_file
+  (identifier)
+  (identifier)
+  (identifier)
+  (identifier)
+  (identifier)
+  (identifier)
+  (identifier)
+  (identifier)
+  (reserved)
+  (identifier)
+  (positional)
+  (positional))
+
+============================================================
+; を含む名前
+============================================================
+
+a;b a; ; _; x;;c
+
+---
+
+(source_file
+  (identifier)
+  (identifier)
+  (identifier)
+  (identifier)
+  (identifier)
+  (comment))
+
+============================================================
+% で始まる語
+============================================================
+
+%1 %0 %x
+
+---
+
+(source_file
+  (positional)
+  (identifier)
+  (identifier))
+
+============================================================
+ASCII 以外の文字
+============================================================
+
+é 名前 x→y
+
+---
+
+(source_file
+  (identifier)
+  (identifier)
+  (identifier))

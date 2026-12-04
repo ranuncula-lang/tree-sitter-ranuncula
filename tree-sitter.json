@@ -1,0 +1,23 @@
+{
+  "grammars": [
+    {
+      "name": "ranuncula",
+      "camelcase": "Ranuncula",
+      "scope": "source.ranuncula",
+      "path": ".",
+      "file-types": ["rncl"],
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "^(ranuncula|rncl)$"
+    }
+  ],
+  "metadata": {
+    "version": "0.15.0",
+    "description": "Ranuncula (Draft 0.15.0) の浅い文法。Helix などでの強調表示用",
+    "links": {
+      "repository": "https://github.com/rei78-4e/tree-sitter-ranuncula"
+    }
+  },
+  "bindings": {
+    "c": false, "go": false, "node": false, "python": false, "rust": false, "swift": false
+  }
+}

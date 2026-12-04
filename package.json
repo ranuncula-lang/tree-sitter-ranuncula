@@ -1,0 +1,18 @@
+{
+  "name": "tree-sitter-ranuncula",
+  "version": "0.15.0",
+  "description": "Ranuncula (Draft 0.15.0) の浅い tree-sitter の文法。Helix などでの強調表示用",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rei78-4e/tree-sitter-ranuncula.git"
+  },
+  "private": true,
+  "files": ["grammar.js", "tree-sitter.json", "src", "queries"],
+  "scripts": {
+    "generate": "tree-sitter generate --abi 14",
+    "test": "tree-sitter test"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "0.25.10"
+  }
+}

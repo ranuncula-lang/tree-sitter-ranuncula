@@ -1,0 +1,572 @@
+============================================================
+付録のサンプル lib.rncl
+============================================================
+
+;; lib.rncl
+#ns(util
+  get-or : -> (Maybe a) a a ,
+  get-or : \ #(m _) #(d _) ,
+    #case(m (none , d)
+            (some x , x)) ,
+
+  fold : -> (-> b a b) b (List a) b ,
+  fold : \ #(f _) #(acc _) #(xs _) ,
+    #case(xs (nil , acc)
+             (cons x rest , fold f (f acc x) rest)) ,
+
+  reduce : -> (-> a a a) (List a) (Maybe a) ,
+  reduce : \ #(f _) #(xs _) ,
+    #case(xs (nil , none)
+             (cons x rest , some (fold f x rest)))
+) ,
+
+#ns(colors
+  #sum(Color : (red) (green)) ,
+  #derive(Color = show)
+) ,
+
+#ns(geo
+  #sum(Three-d : (three-d (x Int) (y Int) (z Int))) ,
+  #derive(Three-d = show) ,
+
+  len2 : \ #(p Three-d) ,
+    (three-d x y z) : p ,
+    + (_sq x) (+ (_sq y) (_sq z)) ,
+
+  _sq : \ Int , * %1 %1                  ;; 外に見せない名前
+)
+
+---
+
+(source_file
+  (comment)
+  (sugar
+    (sugar_name)
+    (identifier)
+    (identifier)
+    (identifier)
+    (list
+      (identifier)
+      (identifier))
+    (identifier)
+    (identifier)
+    (identifier)
+    (lambda)
+    (sugar
+      (identifier)
+      (reserved))
+    (sugar
+      (identifier)
+      (reserved))
+    (sugar
+      (sugar_name)
+      (identifier)
+      (list
+        (identifier)
+        (identifier))
+      (list
+        (identifier)
+        (identifier)
+        (identifier)))
+    (identifier)
+    (identifier)
+    (list
+      (identifier)
+      (identifier)
+      (identifier)
+      (identifier))
+    (identifier)
+    (list
+      (identifier)
+      (identifier))
+    (identifier)
+    (identifier)
+    (lambda)
+    (sugar
+      (identifier)
+      (reserved))
+    (sugar
+      (identifier)
+      (reserved))
+    (sugar
+      (identifier)
+      (reserved))
+    (sugar
+      (sugar_name)
+      (identifier)
+      (list
+        (identifier)
+        (identifier))
+      (list
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (list
+          (identifier)
+          (identifier)
+          (identifier))
+        (identifier)))
+    (identifier)
+    (identifier)
+    (list
+      (identifier)
+      (identifier)
+      (identifier)
+      (identifier))
+    (list
+      (identifier)
+      (identifier))
+    (list
+      (identifier)
+      (identifier))
+    (identifier)
+    (lambda)
+    (sugar
+      (identifier)
+      (reserved))
+    (sugar
+      (identifier)
+      (reserved))
+    (sugar
+      (sugar_name)
+      (identifier)
+      (list
+        (identifier)
+        (identifier))
+      (list
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (list
+          (identifier)
+          (identifier)
+          (identifier)
+          (identifier)))))
+  (sugar
+    (sugar_name)
+    (identifier)
+    (sugar
+      (sugar_name)
+      (identifier)
+      (list
+        (identifier))
+      (list
+        (identifier)))
+    (sugar
+      (sugar_name)
+      (identifier)
+      (identifier)
+      (identifier)))
+  (sugar
+    (sugar_name)
+    (identifier)
+    (sugar
+      (sugar_name)
+      (identifier)
+      (list
+        (identifier)
+        (list
+          (identifier)
+          (identifier))
+        (list
+          (identifier)
+          (identifier))
+        (list
+          (identifier)
+          (identifier))))
+    (sugar
+      (sugar_name)
+      (identifier)
+      (identifier)
+      (identifier))
+    (identifier)
+    (lambda)
+    (sugar
+      (identifier)
+      (identifier))
+    (list
+      (identifier)
+      (identifier)
+      (identifier)
+      (identifier))
+    (identifier)
+    (identifier)
+    (list
+      (identifier)
+      (identifier))
+    (list
+      (identifier)
+      (list
+        (identifier)
+        (identifier))
+      (list
+        (identifier)
+        (identifier)))
+    (identifier)
+    (lambda)
+    (identifier)
+    (identifier)
+    (positional)
+    (positional)
+    (comment)))
+
+============================================================
+付録のサンプル main.rncl
+============================================================
+
+;; main.rncl
+#ns(main
+  #as(util u) ,
+
+  fact : -> Int Int ,
+  fact : \ _ , if (= %1 0) 1 (* %1 (fact (- %1 1))) ,
+
+  xs : #list(1 2 3 4) ,
+  p : #new(geo.three-d (x 1)
+                       (y 2)
+                       (z 3)) ,
+  q : #copy(geo.three-d p (z 0)) ,       ;; x 1、y 2、z 0
+
+  twice : \ #(s Text) ,
+    #then((text.to-int s)
+          (\ _ , ok (* %1 2))) ,
+
+  fact-5 : test.eq "fact 5" (fact 5) 120 ,
+  red-eq : test.eq "色" colors.red colors.red ,
+  p-x : test.eq "x" (geo.three-d.x p) 1 ,
+  q-eq : test.eq "copy" q (geo.three-d 1 2 0) ,
+  twice-ok : test.eq "twice" (twice "21") (ok 42) ,
+  twice-err : test.eq "twice err" (twice "a") (err invalid-number) ,
+
+  ;; 120 + 110 + 10 + 5 = 245
+  main : + (fact 5)
+           (+ (u.fold + 100 xs)
+              (+ (u.get-or (u.reduce + xs) 0)
+                 (geo.len2 q)))
+)
+
+---
+
+(source_file
+  (comment)
+  (sugar
+    (sugar_name)
+    (identifier)
+    (sugar
+      (sugar_name)
+      (identifier)
+      (identifier))
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier)
+    (lambda)
+    (reserved)
+    (identifier)
+    (list
+      (identifier)
+      (positional)
+      (integer))
+    (integer)
+    (list
+      (identifier)
+      (positional)
+      (list
+        (identifier)
+        (list
+          (identifier)
+          (positional)
+          (integer))))
+    (identifier)
+    (sugar
+      (sugar_name)
+      (integer)
+      (integer)
+      (integer)
+      (integer))
+    (identifier)
+    (sugar
+      (sugar_name)
+      (identifier)
+      (list
+        (identifier)
+        (integer))
+      (list
+        (identifier)
+        (integer))
+      (list
+        (identifier)
+        (integer)))
+    (identifier)
+    (sugar
+      (sugar_name)
+      (identifier)
+      (identifier)
+      (list
+        (identifier)
+        (integer)))
+    (comment)
+    (identifier)
+    (lambda)
+    (sugar
+      (identifier)
+      (identifier))
+    (sugar
+      (sugar_name)
+      (list
+        (identifier)
+        (identifier))
+      (list
+        (lambda)
+        (reserved)
+        (identifier)
+        (list
+          (identifier)
+          (positional)
+          (integer))))
+    (identifier)
+    (identifier)
+    (string
+      (string_content))
+    (list
+      (identifier)
+      (integer))
+    (integer)
+    (identifier)
+    (identifier)
+    (string
+      (string_content))
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier)
+    (string
+      (string_content))
+    (list
+      (identifier)
+      (identifier))
+    (integer)
+    (identifier)
+    (identifier)
+    (string
+      (string_content))
+    (identifier)
+    (list
+      (identifier)
+      (integer)
+      (integer)
+      (integer))
+    (identifier)
+    (identifier)
+    (string
+      (string_content))
+    (list
+      (identifier)
+      (string
+        (string_content)))
+    (list
+      (identifier)
+      (integer))
+    (identifier)
+    (identifier)
+    (string
+      (string_content))
+    (list
+      (identifier)
+      (string
+        (string_content)))
+    (list
+      (identifier)
+      (identifier))
+    (comment)
+    (identifier)
+    (identifier)
+    (list
+      (identifier)
+      (integer))
+    (list
+      (identifier)
+      (list
+        (identifier)
+        (identifier)
+        (integer)
+        (identifier))
+      (list
+        (identifier)
+        (list
+          (identifier)
+          (list
+            (identifier)
+            (identifier)
+            (identifier))
+          (integer))
+        (list
+          (identifier)
+          (identifier))))))
+
+============================================================
+仕様の例: コメント
+============================================================
+
+x : 1 ,                       ;; 行末までのコメント
+f : \ ;; 引数 ;; Int , + %1 1 ,  ;; 範囲のコメントの後ろはコードに戻る
+;;; 文書のためのコメント
+
+---
+
+(source_file
+  (identifier)
+  (integer)
+  (comment)
+  (identifier)
+  (lambda)
+  (comment)
+  (identifier)
+  (identifier)
+  (positional)
+  (integer)
+  (comment)
+  (doc_comment))
+
+============================================================
+仕様の例: 乱数
+============================================================
+
+#ns(main
+  main : #io(io.seed
+             (\ _ , r : random.int 1 6 %1 ,
+                    io.println (show (pair.fst r))))
+)
+
+---
+
+(source_file
+  (sugar
+    (sugar_name)
+    (identifier)
+    (identifier)
+    (sugar
+      (sugar_name)
+      (identifier)
+      (list
+        (lambda)
+        (reserved)
+        (identifier)
+        (identifier)
+        (integer)
+        (integer)
+        (positional)
+        (identifier)
+        (list
+          (identifier)
+          (list
+            (identifier)
+            (identifier)))))))
+
+============================================================
+仕様の例: Pair
+============================================================
+
+#sum(Pair : \ Type Type , (pair (fst %1) (snd %2))) ,
+#derive(Pair = show <) ,
+
+---
+
+(source_file
+  (sugar
+    (sugar_name)
+    (identifier)
+    (lambda)
+    (identifier)
+    (identifier)
+    (list
+      (identifier)
+      (list
+        (identifier)
+        (positional))
+      (list
+        (identifier)
+        (positional))))
+  (sugar
+    (sugar_name)
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier)))
+
+============================================================
+仕様の例: #io
+============================================================
+
+main : #io(io.read-line
+           (\ _ , #case(%1 (some name , io.println (text.concat "hello, " name))
+                           (none , io.exit 1)))) ,
+
+---
+
+(source_file
+  (identifier)
+  (sugar
+    (sugar_name)
+    (identifier)
+    (list
+      (lambda)
+      (reserved)
+      (sugar
+        (sugar_name)
+        (positional)
+        (list
+          (identifier)
+          (identifier)
+          (identifier)
+          (list
+            (identifier)
+            (string
+              (string_content))
+            (identifier)))
+        (list
+          (identifier)
+          (identifier)
+          (integer))))))
+
+============================================================
+仕様の例: 正規表現
+============================================================
+
+email : #re("([a-z]+)@([a-z0-9.]+)") ,
+
+---
+
+(source_file
+  (identifier)
+  (sugar
+    (sugar_name)
+    (string
+      (string_content))))
+
+============================================================
+仕様の例: #project
+============================================================
+
+#project((spec "0.15")
+         (sources #list("src/**"))) ,
+
+---
+
+(source_file
+  (sugar
+    (sugar_name)
+    (list
+      (identifier)
+      (string
+        (string_content)))
+    (list
+      (identifier)
+      (sugar
+        (sugar_name)
+        (string
+          (string_content))))))
