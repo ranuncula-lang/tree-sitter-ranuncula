@@ -27,9 +27,10 @@
 ;;                      ^ constant.numeric.integer
 ;;                         ^ string
 ;;                           ^ constant.character.escape
-  f : \ ;; 引数 ;; Int , + %1 1 ,
-;;      ^ comment
-;;                 ^ type
+  f : \ Int , + %1 1 , ; 引数 Int
+;;      ^ type
+;;                     ^ comment
+;;                              ^ comment
   _sq : \ Int , * %1 %1 ,
 ;;^ variable.other.member.private
   g : \ #(m _) , _sq m ,

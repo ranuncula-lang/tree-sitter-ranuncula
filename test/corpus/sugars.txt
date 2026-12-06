@@ -1,0 +1,98 @@
+============================================================
+先頭の #! の行はコメント (D50)
+============================================================
+
+#!/usr/bin/env -S rana run
+#ns(main main : 1)
+
+---
+
+(source_file
+  (shebang)
+  (sugar
+    name: (sugar_name)
+    (identifier)
+    (identifier)
+    (integer)))
+
+============================================================
+先頭以外の #! はエラー
+============================================================
+
+a #!b
+
+---
+
+(source_file
+  (identifier)
+  (ERROR
+    (sugar_name)))
+
+============================================================
+#map と #set (D40、D42)
+============================================================
+
+#map(("apple" 2) (-1 x))
+#set(1 -2)
+#map()
+
+---
+
+(source_file
+  (sugar
+    name: (sugar_name)
+    (list
+      (string
+        (string_content))
+      (integer))
+    (list
+      (integer)
+      (identifier)))
+  (sugar
+    name: (sugar_name)
+    (integer)
+    (integer))
+  (sugar
+    name: (sugar_name)))
+
+============================================================
+#fmt の埋め込み (D41)
+============================================================
+
+#fmt("{name} は {config.version} {{x}} \n")
+#fmt("")
+
+---
+
+(source_file
+  (fmt
+    name: (sugar_name)
+    (fmt_string
+      (interpolation
+        (identifier))
+      (fmt_content)
+      (interpolation
+        (identifier))
+      (fmt_content)
+      (brace_escape)
+      (fmt_content)
+      (brace_escape)
+      (fmt_content)
+      (escape_sequence)))
+  (fmt
+    name: (sugar_name)
+    (fmt_string)))
+
+============================================================
+#fmt でない文字列の { } はそのまま
+============================================================
+
+#list("{a}")
+
+---
+
+(source_file
+  (sugar
+    name: (sugar_name)
+    (string
+      (string_content))))

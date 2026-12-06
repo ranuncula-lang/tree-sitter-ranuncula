@@ -10,10 +10,18 @@
 ; ---- コメント ----
 (doc_comment) @comment.line.documentation
 (comment) @comment
+(shebang) @keyword.directive
 
 ; ---- 文字列 ----
 (escape_sequence) @constant.character.escape
+(brace_escape) @constant.character.escape
 (string) @string
+(fmt_string) @string
+; #fmt の {名前}
+(interpolation
+  "{" @punctuation.special
+  "}" @punctuation.special)
+(interpolation (identifier) @variable)
 
 ; ---- 数 ----
 (integer) @constant.numeric.integer
@@ -21,6 +29,9 @@
 
 ; ---- 構文糖の名前 (#name) ----
 (sugar
+  "#" @function.macro
+  name: (sugar_name) @function.macro)
+(fmt
   "#" @function.macro
   name: (sugar_name) @function.macro)
 ; 名前のない `#( ... )`

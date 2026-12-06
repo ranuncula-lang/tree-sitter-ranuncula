@@ -21,20 +21,21 @@ int.add + <= even? set! -> Maybe geo.Shape _ _x %1 %12
   (positional))
 
 ============================================================
-; を含む名前
+; は名前に含めない (D60。; から行末までがコメント)
 ============================================================
 
 a;b a; ; _; x;;c
+_;
+y
 
 ---
 
 (source_file
   (identifier)
-  (identifier)
-  (identifier)
-  (identifier)
-  (identifier)
-  (comment))
+  (comment)
+  (reserved)
+  (comment)
+  (identifier))
 
 ============================================================
 % で始まる語

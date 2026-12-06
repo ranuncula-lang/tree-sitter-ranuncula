@@ -412,25 +412,22 @@
 仕様の例: コメント
 ============================================================
 
-x : 1 ,                       ;; 行末までのコメント
-f : \ ;; 引数 ;; Int , + %1 1 ,  ;; 範囲のコメントの後ろはコードに戻る
-;;; 文書のためのコメント
+; コメント
+;; コメント
+;;; コメント
+;; コメント ;; ここもコメント
+x : 1 ,                       ;; 行の途中から行末までもコメント
 
 ---
 
 (source_file
+  (comment)
+  (comment)
+  (doc_comment)
+  (comment)
   (identifier)
   (integer)
-  (comment)
-  (identifier)
-  (lambda)
-  (comment)
-  (identifier)
-  (identifier)
-  (positional)
-  (integer)
-  (comment)
-  (doc_comment))
+  (comment))
 
 ============================================================
 仕様の例: 乱数

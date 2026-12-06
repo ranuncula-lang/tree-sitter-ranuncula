@@ -1,6 +1,6 @@
 # tree-sitter-ranuncula
 
-言語 Ranuncula (言語仕様 Draft 0.15.0) の tree-sitter の文法と、Helix 向けの強調表示のクエリです。
+言語 Ranuncula (言語仕様 Draft 0.22) の tree-sitter の文法と、Helix 向けの強調表示のクエリです。
 
 字句 (コメント、文字列、数、名前、記号) と括弧の入れ子だけを読む浅い文法です。束縛 (`名前 : 式 ,`)、`#case` のアーム、`#new` のフィールドなどの構造は持ちません。トークンの切り方は標準実装 Rana の字句解析 (`src/lexer.ml`) に合わせています。外部のスキャナ (C) は使いません。
 
@@ -8,25 +8,28 @@
 
 | 節 | 内容 |
 |---|---|
-| `comment` | `;;` から同じ行の次の `;;` まで (範囲のコメント)、なければ行末まで |
-| `doc_comment` | コメントの外の `;;;` から行末まで (文書のためのコメント) |
+| `comment` | 文字列の外の `;` から行末まで (D60。トークンの途中からでもよい。`;` は名前に含まれない) |
+| `doc_comment` | `;;;` から行末まで (文書のためのコメント。`rana doc` が拾う) |
+| `shebang` | ファイルの先頭の `#!` の行 (D50) |
 | `string`、`string_content`、`escape_sequence` | 文字列。エスケープ (`\n` `\t` `\"` `\\` `\u{XXXX}`) は別の節 |
-| `integer` | 10 進数、16 進数 (`0x`)、2 進数 (`0b`)、桁の区切り (`_`)、負の数 (`~`) |
+| `fmt`、`fmt_string`、`fmt_content`、`interpolation`、`brace_escape` | `#fmt("...")`。`{名前}` は `interpolation` (中の名前は `identifier`)、`{{` と `}}` は `brace_escape` |
+| `integer` | 10 進数、16 進数 (`0x`)、2 進数 (`0b`)、桁の区切り (`_`)、負の数 (`-3`、`~3`。D45) |
 | `float` | 小数の形と指数表記 (`1.5e-3`) |
-| `invalid_number` | 数字で始まるが数の形でない語 (Rana では構文エラー。例: `1abc`、`0x`、`1_`) |
-| `identifier` | 名前 (`int.add`、`+`、`<=`、`even?`、`->`、`Maybe`、`_x` など) |
+| `invalid_number` | 数字 (または `-` や `~` と数字) で始まるが数の形でない語 (Rana では構文エラー。例: `1abc`、`0x`、`1_`、`-1abc`) |
+| `identifier` | 名前 (`int.add`、`+`、`-`、`<=`、`even?`、`->`、`Maybe`、`_x` など) |
 | `positional` | `%n` |
 | `reserved` | `_` |
 | `lambda` | `\` |
 | `list` | `( ... )` |
-| `sugar`、`sugar_name` | `#名前( ... )` と `#( ... )` |
+| `sugar`、`sugar_name` | `#名前( ... )` と `#( ... )` (`#map`、`#set` なども同じ節) |
 
 ## 強調表示 (queries/highlights.scm)
 
 | 対象 | 捕捉の名前 |
 |---|---|
-| コメント / `;;;` のコメント | `comment` / `comment.line.documentation` |
-| 文字列 / エスケープ | `string` / `constant.character.escape` |
+| コメント / `;;;` のコメント / 先頭の `#!` の行 | `comment` / `comment.line.documentation` / `keyword.directive` |
+| 文字列 / エスケープ (`#fmt` の `{{` `}}` を含む) | `string` / `constant.character.escape` |
+| `#fmt` の `{` `}` / その中の名前 | `punctuation.special` / `variable` |
 | 整数 / 小数 | `constant.numeric.integer` / `constant.numeric.float` |
 | 型の世界 (ASCII の大文字で始まる名前、`geo.Shape` のように最後の部分が大文字で始まる名前、`->`) | `type` |
 | 構文糖の名前 (`#name`) | `function.macro` (`#( )` の `#` は `punctuation.special`) |
@@ -43,9 +46,9 @@
 
 ### 制限
 
-- 名前と `:` の間にコメントを書いた場合 (`f ;; x ;; : 1`)、その名前は定義される名前として表示されません。
+- 名前と `:` の間にコメントと改行を書いた場合、その名前は定義される名前として表示されません。
 - `_` で始まる名前は、定義の位置でも `variable.other.member.private` になります。
-- Rana が構文エラーにする入力 (例: 範囲のコメントを閉じる `;;` の直後の `;`、`%0`) の一部は、この文法ではエラーになりません。
+- Rana が構文エラーにする入力 (例: `%0`、`#fmt` の閉じていない `{`) の一部は、この文法ではエラーになりません。
 
 ## Helix で使う
 
@@ -82,7 +85,7 @@ mkdir -p ~/.config/helix/runtime/queries/ranuncula && cp queries/highlights.scm 
 
 `rev` は、固定したい場合はコミットのハッシュにします。
 
-注意: `comment-token = ";;"` で行をコメントにすると、途中に `;;` を含む行は、その位置で範囲のコメントが閉じます (Ranuncula の規則)。行全体を確実にコメントにしたい場合は `comment-token = ";;;"` にします。
+`;` から行末までがコメントなので (D60)、`comment-token = ";;"` で行全体をコメントにできます。
 
 ## 開発
 
