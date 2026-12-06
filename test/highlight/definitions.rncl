@@ -8,7 +8,7 @@
 ;;    ^ string
   c : #list(1) ,
 ;;^ function
-  d : \ Int , %1 ,
+  d : \ Num , %1 ,
 ;;^ function
 ;;    ^ punctuation.special
 ;;      ^ type
@@ -20,7 +20,7 @@
   h : _x ,
 ;;^ function
 ;;    ^ variable.other.member.private
-  i : (-> Int Int) ,
+  i : (-> Num Num) ,
 ;;^ label
 ;;     ^ type
   j : geo.Shape ,
@@ -30,7 +30,7 @@
 ;;^ function
   l : 1.5e-3 ,
 ;;^ function
-;;    ^ constant.numeric.float
+;;    ^ constant.numeric
   m : \ #(p _) , p ,
 ;;^ function
 ;;      ^ punctuation.special

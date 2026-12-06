@@ -11,8 +11,8 @@
     }
   ],
   "metadata": {
-    "version": "0.22.0",
-    "description": "Ranuncula (Draft 0.22) の浅い文法。Helix などでの強調表示用",
+    "version": "0.23.0",
+    "description": "Ranuncula (Draft 0.23) の浅い文法。Helix などでの強調表示用",
     "links": {
       "repository": "https://github.com/rei78-4e/tree-sitter-ranuncula"
     }

@@ -108,6 +108,10 @@
           "named": true
         },
         {
+          "type": "rational",
+          "named": true
+        },
+        {
           "type": "reserved",
           "named": true
         },
@@ -161,6 +165,10 @@
         },
         {
           "type": "positional",
+          "named": true
+        },
+        {
+          "type": "rational",
           "named": true
         },
         {
@@ -253,6 +261,10 @@
           "named": true
         },
         {
+          "type": "rational",
+          "named": true
+        },
+        {
           "type": "reserved",
           "named": true
         },
@@ -335,6 +347,10 @@
   },
   {
     "type": "positional",
+    "named": true
+  },
+  {
+    "type": "rational",
     "named": true
   },
   {

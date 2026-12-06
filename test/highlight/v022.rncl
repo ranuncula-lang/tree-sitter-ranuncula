@@ -5,7 +5,7 @@
 ;;    ^ constant.numeric.integer
   d : - 0 -3.5 ,
 ;;^ function
-;;        ^ constant.numeric.float
+;;        ^ constant.numeric
   t : #fmt("{n} 個 {{x}}") ,
 ;;     ^ function.macro
 ;;         ^ string
@@ -17,7 +17,7 @@
 ;;     ^ function.macro
   m : #map((1 2)) ,
 ;;     ^ function.macro
-  main : ab;c Int
+  main : ab;c Num
 ;;^ function
 ;;         ^ comment
 )

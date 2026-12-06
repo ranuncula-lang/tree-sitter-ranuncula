@@ -25,6 +25,7 @@
 
 ; ---- 数 ----
 (integer) @constant.numeric.integer
+(rational) @constant.numeric
 (float) @constant.numeric.float
 
 ; ---- 構文糖の名前 (#name) ----
@@ -54,7 +55,7 @@
 ; 右辺の先頭の名前も捕まえて述語で調べる。先頭の名前には、ほかのパターンと同じ捕捉の名前を付け、
 ; 1つの節に違う捕捉の名前が付かないようにする。
 
-; 右辺が型の世界で始まる束縛 (型注釈) の名前。例: `f : -> Int Int ,`、`x : (Maybe Int) ,`
+; 右辺が型の世界で始まる束縛 (型注釈) の名前。例: `f : -> Num Num ,`、`x : (Maybe Num) ,`
 (_
   (identifier) @label
   .
@@ -104,11 +105,12 @@
     (sugar)
     (string)
     (integer)
+    (rational)
     (float)
     (invalid_number)
     (positional)
     (reserved)
-    (list . [(list) (lambda) (sugar) (string) (integer) (float) (invalid_number) (positional) (reserved)])
+    (list . [(list) (lambda) (sugar) (string) (integer) (rational) (float) (invalid_number) (positional) (reserved)])
   ]
   (#not-match? @function "^_|^(->$|([^.]*[.])*[A-Z])"))
 

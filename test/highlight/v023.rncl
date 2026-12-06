@@ -1,0 +1,19 @@
+#ns(main
+  a : 1/3 ,
+;;^ function
+;;    ^ constant.numeric
+  b : -22/7 ,
+;;    ^ constant.numeric
+  c : 0.1f ,
+;;    ^ constant.numeric.float
+  d : 1f ,
+;;    ^ constant.numeric.float
+  e : #bytes(0 255) ,
+;;    ^ function.macro
+;;           ^ constant.numeric.integer
+  g : \ Num Bytes , debug.trace "x" %1 ,
+;;      ^ type
+;;          ^ type
+  main : -2.5e3f
+;;       ^ constant.numeric.float
+)

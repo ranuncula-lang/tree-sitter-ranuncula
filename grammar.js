@@ -1,7 +1,7 @@
 /**
  * @file Ranuncula の浅い文法 (字句と括弧の入れ子だけ)。強調表示のためのもの
  *
- * 対象は言語仕様 Draft 0.22 の字句規則。トークンの切り方は標準実装 Rana
+ * 対象は言語仕様 Draft 0.23 の字句規則。トークンの切り方は標準実装 Rana
  * (rei78-4e/tmep_lang の src/lexer.ml) に合わせている。
  *
  * - 束縛 (`名前 : 式 ,`)、`#case` のアーム、`#new` のフィールドなどの構造は持たない。
@@ -46,6 +46,7 @@ module.exports = grammar({
       $.sugar,
       $.string,
       $.integer,
+      $.rational,
       $.float,
       $.invalid_number,
       $.positional,
@@ -105,8 +106,12 @@ module.exports = grammar({
     // 整数: 10 進数、16 進数 (0x)、2 進数 (0b)。`-` か `~` の直後に続けると負の数
     integer: _ => token(new RegExp(`${neg}(${hex}|${bin}|${dec})`)),
 
-    // 小数と指数表記 (常に Float)。`e` は小文字だけ、`+` は書けない
-    float: _ => token(new RegExp(`${neg}${dec}((\\.${dec})(e-?${dec})?|e-?${dec})`)),
+    // Num の小数の形、指数表記、分数の形 (D61: f がなければ正確な数)。`e` は小文字だけ、`+` は書けない。
+    // 分数は 10 進数の整数の形を `/` でつなぐ (空白を挟まない)
+    rational: _ => token(new RegExp(`${neg}${dec}((\\.${dec})(e-?${dec})?|e-?${dec}|/${dec})`)),
+
+    // Float: 10 進数の整数の形、小数の形、指数表記の末尾に接尾辞 `f` (D61)。16 進数、2 進数、分数には付けられない
+    float: _ => token(new RegExp(`${neg}${dec}((\\.${dec})(e-?${dec})?|e-?${dec})?f`)),
 
     // 数字 (または `-` や `~` と数字) で始まるが、数値の形でない語 (Rana では構文エラー)
     invalid_number: _ => token(new RegExp(`${neg}[0-9]${WORD_REST}`)),

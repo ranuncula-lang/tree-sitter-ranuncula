@@ -1,6 +1,6 @@
 # tree-sitter-ranuncula
 
-言語 Ranuncula (言語仕様 Draft 0.22) の tree-sitter の文法と、Helix 向けの強調表示のクエリです。
+言語 Ranuncula (言語仕様 Draft 0.23) の tree-sitter の文法と、Helix 向けの強調表示のクエリです。
 
 字句 (コメント、文字列、数、名前、記号) と括弧の入れ子だけを読む浅い文法です。束縛 (`名前 : 式 ,`)、`#case` のアーム、`#new` のフィールドなどの構造は持ちません。トークンの切り方は標準実装 Rana の字句解析 (`src/lexer.ml`) に合わせています。外部のスキャナ (C) は使いません。
 
@@ -14,14 +14,15 @@
 | `string`、`string_content`、`escape_sequence` | 文字列。エスケープ (`\n` `\t` `\"` `\\` `\u{XXXX}`) は別の節 |
 | `fmt`、`fmt_string`、`fmt_content`、`interpolation`、`brace_escape` | `#fmt("...")`。`{名前}` は `interpolation` (中の名前は `identifier`)、`{{` と `}}` は `brace_escape` |
 | `integer` | 10 進数、16 進数 (`0x`)、2 進数 (`0b`)、桁の区切り (`_`)、負の数 (`-3`、`~3`。D45) |
-| `float` | 小数の形と指数表記 (`1.5e-3`) |
+| `rational` | `Num` の小数の形、指数表記、分数の形 (`1.5e-3`、`1/3`、`-22/7`。D61) |
+| `float` | 接尾辞 `f` の付いた `Float` のリテラル (`0.1f`、`1f`、`-2.5e3f`。D61。16 進数、2 進数、分数には付けられない) |
 | `invalid_number` | 数字 (または `-` や `~` と数字) で始まるが数の形でない語 (Rana では構文エラー。例: `1abc`、`0x`、`1_`、`-1abc`) |
-| `identifier` | 名前 (`int.add`、`+`、`-`、`<=`、`even?`、`->`、`Maybe`、`_x` など) |
+| `identifier` | 名前 (`num.add`、`+`、`-`、`<=`、`even?`、`->`、`Maybe`、`_x` など) |
 | `positional` | `%n` |
 | `reserved` | `_` |
 | `lambda` | `\` |
 | `list` | `( ... )` |
-| `sugar`、`sugar_name` | `#名前( ... )` と `#( ... )` (`#map`、`#set` なども同じ節) |
+| `sugar`、`sugar_name` | `#名前( ... )` と `#( ... )` (`#map`、`#set`、`#bytes` なども同じ節) |
 
 ## 強調表示 (queries/highlights.scm)
 
@@ -30,7 +31,7 @@
 | コメント / `;;;` のコメント / 先頭の `#!` の行 | `comment` / `comment.line.documentation` / `keyword.directive` |
 | 文字列 / エスケープ (`#fmt` の `{{` `}}` を含む) | `string` / `constant.character.escape` |
 | `#fmt` の `{` `}` / その中の名前 | `punctuation.special` / `variable` |
-| 整数 / 小数 | `constant.numeric.integer` / `constant.numeric.float` |
+| 整数 / Num の小数・分数 / Float (`f`) | `constant.numeric.integer` / `constant.numeric` / `constant.numeric.float` |
 | 型の世界 (ASCII の大文字で始まる名前、`geo.Shape` のように最後の部分が大文字で始まる名前、`->`) | `type` |
 | 構文糖の名前 (`#name`) | `function.macro` (`#( )` の `#` は `punctuation.special`) |
 | `#ns(名前` の名前空間の名前 | `namespace` |

@@ -3,7 +3,7 @@
 #ns(main
 ;; <- function.macro
 ;;  ^ namespace
-  fact : -> Int Int ,
+  fact : -> Num Num ,
 ;;^ label
 ;;       ^ type
 ;;          ^ type
@@ -16,22 +16,22 @@
 ;;                   ^ variable.parameter
 ;;                      ^ constant.numeric.integer
 ;;                ^ punctuation.bracket
-  m : (Maybe Int) ,
+  m : (Maybe Num) ,
 ;;^ label
 ;;     ^ type
   x : #list(0xff 1.5e-3 ~2 "a\n") ,
 ;;^ function
 ;;    ^ function.macro
 ;;          ^ constant.numeric.integer
-;;               ^ constant.numeric.float
+;;               ^ constant.numeric
 ;;                      ^ constant.numeric.integer
 ;;                         ^ string
 ;;                           ^ constant.character.escape
-  f : \ Int , + %1 1 , ; 引数 Int
+  f : \ Num , + %1 1 , ; 引数 Num
 ;;      ^ type
 ;;                     ^ comment
 ;;                              ^ comment
-  _sq : \ Int , * %1 %1 ,
+  _sq : \ Num , * %1 %1 ,
 ;;^ variable.other.member.private
   g : \ #(m _) , _sq m ,
 ;;      ^ punctuation.special

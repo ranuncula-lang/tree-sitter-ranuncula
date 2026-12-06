@@ -96,3 +96,18 @@ a #!b
     name: (sugar_name)
     (string
       (string_content))))
+
+============================================================
+#bytes (D64)
+============================================================
+
+#bytes(0 255 0x10)
+
+---
+
+(source_file
+  (sugar
+    (sugar_name)
+    (integer)
+    (integer)
+    (integer)))
