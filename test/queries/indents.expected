@@ -1,0 +1,21 @@
+capture: indent, start: (0, 0), end: (8, 1)
+capture: indent, start: (2, 8), end: (2, 15), text: `#(xs _)`
+capture: outdent, start: (2, 14), end: (2, 15), text: `)`
+capture: indent, start: (4, 4), end: (4, 14), text: `(pair a b)`
+capture: outdent, start: (4, 13), end: (4, 14), text: `)`
+capture: indent, start: (5, 4), end: (6, 23)
+capture: align, start: (5, 4), end: (6, 23)
+capture: _name, start: (5, 5), end: (5, 9), text: `case`
+capture: anchor, start: (5, 13), end: (5, 35), text: `(cons x r , + x total)`
+capture: indent, start: (5, 13), end: (5, 35), text: `(cons x r , + x total)`
+capture: outdent, start: (5, 34), end: (5, 35), text: `)`
+capture: indent, start: (6, 13), end: (6, 22), text: `(nil , 0)`
+capture: outdent, start: (6, 21), end: (6, 22), text: `)`
+capture: outdent, start: (6, 22), end: (6, 23), text: `)`
+capture: indent, start: (7, 2), end: (7, 39), text: `#sum(Shape : (sq Num) (rect Num Num))`
+capture: indent, start: (7, 15), end: (7, 23), text: `(sq Num)`
+capture: outdent, start: (7, 22), end: (7, 23), text: `)`
+capture: indent, start: (7, 24), end: (7, 38), text: `(rect Num Num)`
+capture: outdent, start: (7, 37), end: (7, 38), text: `)`
+capture: outdent, start: (7, 38), end: (7, 39), text: `)`
+capture: outdent, start: (8, 0), end: (8, 1), text: `)`

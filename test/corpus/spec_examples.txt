@@ -40,177 +40,258 @@
 
 (source_file
   (comment)
-  (sugar
+  (declaration
     (sugar_name)
     (identifier)
-    (identifier)
-    (identifier)
-    (list
+    (binding
       (identifier)
-      (identifier))
-    (identifier)
-    (identifier)
-    (identifier)
-    (lambda)
-    (sugar
-      (identifier)
-      (reserved))
-    (sugar
-      (identifier)
-      (reserved))
-    (sugar
-      (sugar_name)
-      (identifier)
-      (list
-        (identifier)
-        (identifier))
-      (list
-        (identifier)
-        (identifier)
-        (identifier)))
-    (identifier)
-    (identifier)
-    (list
-      (identifier)
-      (identifier)
-      (identifier)
-      (identifier))
-    (identifier)
-    (list
-      (identifier)
-      (identifier))
-    (identifier)
-    (identifier)
-    (lambda)
-    (sugar
-      (identifier)
-      (reserved))
-    (sugar
-      (identifier)
-      (reserved))
-    (sugar
-      (identifier)
-      (reserved))
-    (sugar
-      (sugar_name)
-      (identifier)
-      (list
-        (identifier)
-        (identifier))
-      (list
-        (identifier)
-        (identifier)
-        (identifier)
-        (identifier)
-        (identifier)
-        (list
+      (body
+        (expression
           (identifier)
+          (list
+            (expression
+              (identifier)
+              (identifier)))
           (identifier)
-          (identifier))
-        (identifier)))
-    (identifier)
-    (identifier)
-    (list
+          (identifier))))
+    (binding
       (identifier)
+      (body
+        (parameters
+          (lambda)
+          (sugar
+            (identifier)
+            (reserved))
+          (sugar
+            (identifier)
+            (reserved)))
+        (expression
+          (sugar
+            (sugar_name)
+            (identifier)
+            (list
+              (arm
+                (expression
+                  (identifier))
+                (body
+                  (expression
+                    (identifier)))))
+            (list
+              (arm
+                (expression
+                  (identifier)
+                  (identifier))
+                (body
+                  (expression
+                    (identifier)))))))))
+    (binding
       (identifier)
-      (identifier)
-      (identifier))
-    (list
-      (identifier)
-      (identifier))
-    (list
-      (identifier)
-      (identifier))
-    (identifier)
-    (lambda)
-    (sugar
-      (identifier)
-      (reserved))
-    (sugar
-      (identifier)
-      (reserved))
-    (sugar
-      (sugar_name)
-      (identifier)
-      (list
-        (identifier)
-        (identifier))
-      (list
-        (identifier)
-        (identifier)
-        (identifier)
-        (identifier)
-        (list
+      (body
+        (expression
           (identifier)
+          (list
+            (expression
+              (identifier)
+              (identifier)
+              (identifier)
+              (identifier)))
           (identifier)
+          (list
+            (expression
+              (identifier)
+              (identifier)))
+          (identifier))))
+    (binding
+      (identifier)
+      (body
+        (parameters
+          (lambda)
+          (sugar
+            (identifier)
+            (reserved))
+          (sugar
+            (identifier)
+            (reserved))
+          (sugar
+            (identifier)
+            (reserved)))
+        (expression
+          (sugar
+            (sugar_name)
+            (identifier)
+            (list
+              (arm
+                (expression
+                  (identifier))
+                (body
+                  (expression
+                    (identifier)))))
+            (list
+              (arm
+                (expression
+                  (identifier)
+                  (identifier)
+                  (identifier))
+                (body
+                  (expression
+                    (identifier)
+                    (identifier)
+                    (list
+                      (expression
+                        (identifier)
+                        (identifier)
+                        (identifier)))
+                    (identifier)))))))))
+    (binding
+      (identifier)
+      (body
+        (expression
           (identifier)
-          (identifier)))))
-  (sugar
+          (list
+            (expression
+              (identifier)
+              (identifier)
+              (identifier)
+              (identifier)))
+          (list
+            (expression
+              (identifier)
+              (identifier)))
+          (list
+            (expression
+              (identifier)
+              (identifier))))))
+    (binding
+      (identifier)
+      (body
+        (parameters
+          (lambda)
+          (sugar
+            (identifier)
+            (reserved))
+          (sugar
+            (identifier)
+            (reserved)))
+        (expression
+          (sugar
+            (sugar_name)
+            (identifier)
+            (list
+              (arm
+                (expression
+                  (identifier))
+                (body
+                  (expression
+                    (identifier)))))
+            (list
+              (arm
+                (expression
+                  (identifier)
+                  (identifier)
+                  (identifier))
+                (body
+                  (expression
+                    (identifier)
+                    (list
+                      (expression
+                        (identifier)
+                        (identifier)
+                        (identifier)
+                        (identifier))))))))))))
+  (declaration
     (sugar_name)
     (identifier)
-    (sugar
+    (declaration
       (sugar_name)
-      (identifier)
-      (list
-        (identifier))
-      (list
-        (identifier)))
-    (sugar
+      (binding
+        (identifier)
+        (body
+          (expression
+            (list
+              (expression
+                (identifier)))
+            (list
+              (expression
+                (identifier)))))))
+    (declaration
       (sugar_name)
       (identifier)
       (identifier)
       (identifier)))
-  (sugar
+  (declaration
     (sugar_name)
     (identifier)
-    (sugar
+    (declaration
+      (sugar_name)
+      (binding
+        (identifier)
+        (body
+          (expression
+            (list
+              (expression
+                (identifier)
+                (list
+                  (expression
+                    (identifier)
+                    (identifier)))
+                (list
+                  (expression
+                    (identifier)
+                    (identifier)))
+                (list
+                  (expression
+                    (identifier)
+                    (identifier)))))))))
+    (declaration
       (sugar_name)
       (identifier)
-      (list
-        (identifier)
-        (list
+      (identifier)
+      (identifier))
+    (binding
+      (identifier)
+      (body
+        (parameters
+          (lambda)
+          (sugar
+            (identifier)
+            (identifier)))
+        (binding
+          (list
+            (expression
+              (identifier)
+              (identifier)
+              (identifier)
+              (identifier)))
+          (body
+            (expression
+              (identifier))))
+        (expression
           (identifier)
+          (list
+            (expression
+              (identifier)
+              (identifier)))
+          (list
+            (expression
+              (identifier)
+              (list
+                (expression
+                  (identifier)
+                  (identifier)))
+              (list
+                (expression
+                  (identifier)
+                  (identifier))))))))
+    (binding
+      (identifier)
+      (body
+        (parameters
+          (lambda)
           (identifier))
-        (list
+        (expression
           (identifier)
-          (identifier))
-        (list
-          (identifier)
-          (identifier))))
-    (sugar
-      (sugar_name)
-      (identifier)
-      (identifier)
-      (identifier))
-    (identifier)
-    (lambda)
-    (sugar
-      (identifier)
-      (identifier))
-    (list
-      (identifier)
-      (identifier)
-      (identifier)
-      (identifier))
-    (identifier)
-    (identifier)
-    (list
-      (identifier)
-      (identifier))
-    (list
-      (identifier)
-      (list
-        (identifier)
-        (identifier))
-      (list
-        (identifier)
-        (identifier)))
-    (identifier)
-    (lambda)
-    (identifier)
-    (identifier)
-    (positional)
-    (positional)
+          (positional)
+          (positional))))
     (comment)))
 
 ============================================================
@@ -252,161 +333,228 @@
 
 (source_file
   (comment)
-  (sugar
+  (declaration
     (sugar_name)
     (identifier)
-    (sugar
+    (declaration
       (sugar_name)
       (identifier)
       (identifier))
-    (identifier)
-    (identifier)
-    (identifier)
-    (identifier)
-    (identifier)
-    (lambda)
-    (reserved)
-    (identifier)
-    (list
+    (binding
       (identifier)
-      (positional)
-      (integer))
-    (integer)
-    (list
-      (identifier)
-      (positional)
-      (list
-        (identifier)
-        (list
+      (body
+        (expression
           (identifier)
-          (positional)
-          (integer))))
-    (identifier)
-    (sugar
-      (sugar_name)
-      (integer)
-      (integer)
-      (integer)
-      (integer))
-    (identifier)
-    (sugar
-      (sugar_name)
-      (identifier)
-      (list
-        (identifier)
-        (integer))
-      (list
-        (identifier)
-        (integer))
-      (list
-        (identifier)
-        (integer)))
-    (identifier)
-    (sugar
-      (sugar_name)
-      (identifier)
-      (identifier)
-      (list
-        (identifier)
-        (integer)))
-    (comment)
-    (identifier)
-    (lambda)
-    (sugar
-      (identifier)
-      (identifier))
-    (sugar
-      (sugar_name)
-      (list
-        (identifier)
-        (identifier))
-      (list
-        (lambda)
-        (reserved)
-        (identifier)
-        (list
           (identifier)
-          (positional)
-          (integer))))
-    (identifier)
-    (identifier)
-    (string
-      (string_content))
-    (list
+          (identifier))))
+    (binding
       (identifier)
-      (integer))
-    (integer)
-    (identifier)
-    (identifier)
-    (string
-      (string_content))
-    (identifier)
-    (identifier)
-    (identifier)
-    (identifier)
-    (string
-      (string_content))
-    (list
-      (identifier)
-      (identifier))
-    (integer)
-    (identifier)
-    (identifier)
-    (string
-      (string_content))
-    (identifier)
-    (list
-      (identifier)
-      (integer)
-      (integer)
-      (integer))
-    (identifier)
-    (identifier)
-    (string
-      (string_content))
-    (list
-      (identifier)
-      (string
-        (string_content)))
-    (list
-      (identifier)
-      (integer))
-    (identifier)
-    (identifier)
-    (string
-      (string_content))
-    (list
-      (identifier)
-      (string
-        (string_content)))
-    (list
-      (identifier)
-      (identifier))
-    (comment)
-    (identifier)
-    (identifier)
-    (list
-      (identifier)
-      (integer))
-    (list
-      (identifier)
-      (list
-        (identifier)
-        (identifier)
-        (integer)
-        (identifier))
-      (list
-        (identifier)
-        (list
+      (body
+        (parameters
+          (lambda)
+          (reserved))
+        (expression
           (identifier)
           (list
+            (expression
+              (identifier)
+              (positional)
+              (integer)))
+          (integer)
+          (list
+            (expression
+              (identifier)
+              (positional)
+              (list
+                (expression
+                  (identifier)
+                  (list
+                    (expression
+                      (identifier)
+                      (positional)
+                      (integer))))))))))
+    (binding
+      (identifier)
+      (body
+        (expression
+          (sugar
+            (sugar_name)
+            (integer)
+            (integer)
+            (integer)
+            (integer)))))
+    (binding
+      (identifier)
+      (body
+        (expression
+          (sugar
+            (sugar_name)
+            (identifier)
+            (list
+              (expression
+                (identifier)
+                (integer)))
+            (list
+              (expression
+                (identifier)
+                (integer)))
+            (list
+              (expression
+                (identifier)
+                (integer)))))))
+    (binding
+      (identifier)
+      (body
+        (expression
+          (sugar
+            (sugar_name)
             (identifier)
             (identifier)
-            (identifier))
-          (integer))
-        (list
+            (list
+              (expression
+                (identifier)
+                (integer)))))))
+    (comment)
+    (binding
+      (identifier)
+      (body
+        (parameters
+          (lambda)
+          (sugar
+            (identifier)
+            (identifier)))
+        (expression
+          (sugar
+            (sugar_name)
+            (list
+              (expression
+                (identifier)
+                (identifier)))
+            (list
+              (parameters
+                (lambda)
+                (reserved))
+              (expression
+                (identifier)
+                (list
+                  (expression
+                    (identifier)
+                    (positional)
+                    (integer)))))))))
+    (binding
+      (identifier)
+      (body
+        (expression
           (identifier)
-          (identifier))))))
+          (string
+            (string_content))
+          (list
+            (expression
+              (identifier)
+              (integer)))
+          (integer))))
+    (binding
+      (identifier)
+      (body
+        (expression
+          (identifier)
+          (string
+            (string_content))
+          (identifier)
+          (identifier))))
+    (binding
+      (identifier)
+      (body
+        (expression
+          (identifier)
+          (string
+            (string_content))
+          (list
+            (expression
+              (identifier)
+              (identifier)))
+          (integer))))
+    (binding
+      (identifier)
+      (body
+        (expression
+          (identifier)
+          (string
+            (string_content))
+          (identifier)
+          (list
+            (expression
+              (identifier)
+              (integer)
+              (integer)
+              (integer))))))
+    (binding
+      (identifier)
+      (body
+        (expression
+          (identifier)
+          (string
+            (string_content))
+          (list
+            (expression
+              (identifier)
+              (string
+                (string_content))))
+          (list
+            (expression
+              (identifier)
+              (integer))))))
+    (binding
+      (identifier)
+      (body
+        (expression
+          (identifier)
+          (string
+            (string_content))
+          (list
+            (expression
+              (identifier)
+              (string
+                (string_content))))
+          (list
+            (expression
+              (identifier)
+              (identifier))))))
+    (comment)
+    (binding
+      (identifier)
+      (body
+        (expression
+          (identifier)
+          (list
+            (expression
+              (identifier)
+              (integer)))
+          (list
+            (expression
+              (identifier)
+              (list
+                (expression
+                  (identifier)
+                  (identifier)
+                  (integer)
+                  (identifier)))
+              (list
+                (expression
+                  (identifier)
+                  (list
+                    (expression
+                      (identifier)
+                      (list
+                        (expression
+                          (identifier)
+                          (identifier)
+                          (identifier)))
+                      (integer)))
+                  (list
+                    (expression
+                      (identifier)
+                      (identifier))))))))))))
 
 ============================================================
 仕様の例: コメント
@@ -425,8 +573,11 @@ x : 1 ,                       ;; 行の途中から行末までもコメント
   (comment)
   (doc_comment)
   (comment)
-  (identifier)
-  (integer)
+  (binding
+    (identifier)
+    (body
+      (expression
+        (integer))))
   (comment))
 
 ============================================================
@@ -442,27 +593,37 @@ x : 1 ,                       ;; 行の途中から行末までもコメント
 ---
 
 (source_file
-  (sugar
+  (declaration
     (sugar_name)
     (identifier)
-    (identifier)
-    (sugar
-      (sugar_name)
+    (binding
       (identifier)
-      (list
-        (lambda)
-        (reserved)
-        (identifier)
-        (identifier)
-        (integer)
-        (integer)
-        (positional)
-        (identifier)
-        (list
-          (identifier)
-          (list
+      (body
+        (expression
+          (sugar
+            (sugar_name)
             (identifier)
-            (identifier)))))))
+            (list
+              (parameters
+                (lambda)
+                (reserved))
+              (binding
+                (identifier)
+                (body
+                  (expression
+                    (identifier)
+                    (integer)
+                    (integer)
+                    (positional))))
+              (expression
+                (identifier)
+                (list
+                  (expression
+                    (identifier)
+                    (list
+                      (expression
+                        (identifier)
+                        (identifier)))))))))))))
 
 ============================================================
 仕様の例: Pair
@@ -474,21 +635,28 @@ x : 1 ,                       ;; 行の途中から行末までもコメント
 ---
 
 (source_file
-  (sugar
+  (declaration
     (sugar_name)
-    (identifier)
-    (lambda)
-    (identifier)
-    (identifier)
-    (list
+    (binding
       (identifier)
-      (list
-        (identifier)
-        (positional))
-      (list
-        (identifier)
-        (positional))))
-  (sugar
+      (body
+        (parameters
+          (lambda)
+          (identifier)
+          (identifier))
+        (expression
+          (list
+            (expression
+              (identifier)
+              (list
+                (expression
+                  (identifier)
+                  (positional)))
+              (list
+                (expression
+                  (identifier)
+                  (positional)))))))))
+  (declaration
     (sugar_name)
     (identifier)
     (identifier)
@@ -506,29 +674,43 @@ main : #io(io.read-line
 ---
 
 (source_file
-  (identifier)
-  (sugar
-    (sugar_name)
+  (binding
     (identifier)
-    (list
-      (lambda)
-      (reserved)
-      (sugar
-        (sugar_name)
-        (positional)
-        (list
-          (identifier)
-          (identifier)
+    (body
+      (expression
+        (sugar
+          (sugar_name)
           (identifier)
           (list
-            (identifier)
-            (string
-              (string_content))
-            (identifier)))
-        (list
-          (identifier)
-          (identifier)
-          (integer))))))
+            (parameters
+              (lambda)
+              (reserved))
+            (expression
+              (sugar
+                (sugar_name)
+                (positional)
+                (list
+                  (arm
+                    (expression
+                      (identifier)
+                      (identifier))
+                    (body
+                      (expression
+                        (identifier)
+                        (list
+                          (expression
+                            (identifier)
+                            (string
+                              (string_content))
+                            (identifier)))))))
+                (list
+                  (arm
+                    (expression
+                      (identifier))
+                    (body
+                      (expression
+                        (identifier)
+                        (integer)))))))))))))
 
 ============================================================
 仕様の例: 正規表現
@@ -539,11 +721,14 @@ email : #re("([a-z]+)@([a-z0-9.]+)") ,
 ---
 
 (source_file
-  (identifier)
-  (sugar
-    (sugar_name)
-    (string
-      (string_content))))
+  (binding
+    (identifier)
+    (body
+      (expression
+        (sugar
+          (sugar_name)
+          (string
+            (string_content)))))))
 
 ============================================================
 仕様の例: #project
@@ -555,15 +740,17 @@ email : #re("([a-z]+)@([a-z0-9.]+)") ,
 ---
 
 (source_file
-  (sugar
+  (declaration
     (sugar_name)
     (list
-      (identifier)
-      (string
-        (string_content)))
-    (list
-      (identifier)
-      (sugar
-        (sugar_name)
+      (expression
+        (identifier)
         (string
-          (string_content))))))
+          (string_content))))
+    (list
+      (expression
+        (identifier)
+        (sugar
+          (sugar_name)
+          (string
+            (string_content)))))))

@@ -1,0 +1,9 @@
+#ns(main
+  ;; comment
+  f : \ #(xs _) Num ,
+    total : + %2 1 ,
+    (pair a b) : g xs ,
+    #case(xs (cons x r , + x total)
+             (nil , 0)) ,
+  #sum(Shape : (sq Num) (rect Num Num))
+)

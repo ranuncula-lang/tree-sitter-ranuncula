@@ -7,11 +7,12 @@
 ---
 
 (source_file
-  (integer)
-  (integer)
-  (integer)
-  (rational)
-  (rational))
+  (expression
+    (integer)
+    (integer)
+    (integer)
+    (rational)
+    (rational)))
 
 ============================================================
 16 進数と 2 進数
@@ -22,11 +23,12 @@
 ---
 
 (source_file
-  (integer)
-  (integer)
-  (integer)
-  (integer)
-  (integer))
+  (expression
+    (integer)
+    (integer)
+    (integer)
+    (integer)
+    (integer)))
 
 ============================================================
 桁の区切り
@@ -37,11 +39,12 @@
 ---
 
 (source_file
-  (integer)
-  (integer)
-  (integer)
-  (rational)
-  (rational))
+  (expression
+    (integer)
+    (integer)
+    (integer)
+    (rational)
+    (rational)))
 
 ============================================================
 指数表記 (Float)
@@ -52,10 +55,11 @@
 ---
 
 (source_file
-  (rational)
-  (rational)
-  (rational)
-  (rational))
+  (expression
+    (rational)
+    (rational)
+    (rational)
+    (rational)))
 
 ============================================================
 負の数
@@ -66,11 +70,12 @@
 ---
 
 (source_file
-  (integer)
-  (rational)
-  (integer)
-  (rational)
-  (integer))
+  (expression
+    (integer)
+    (rational)
+    (integer)
+    (rational)
+    (integer)))
 
 ============================================================
 数値の形でない語
@@ -81,19 +86,20 @@
 ---
 
 (source_file
-  (invalid_number)
-  (invalid_number)
-  (invalid_number)
-  (invalid_number)
-  (invalid_number)
-  (invalid_number)
-  (invalid_number)
-  (invalid_number)
-  (invalid_number)
-  (invalid_number)
-  (invalid_number)
-  (invalid_number)
-  (invalid_number))
+  (expression
+    (invalid_number)
+    (invalid_number)
+    (invalid_number)
+    (invalid_number)
+    (invalid_number)
+    (invalid_number)
+    (invalid_number)
+    (invalid_number)
+    (invalid_number)
+    (invalid_number)
+    (invalid_number)
+    (invalid_number)
+    (invalid_number)))
 
 ============================================================
 ~ や - だけと、後ろが数字でない名前
@@ -104,12 +110,13 @@
 ---
 
 (source_file
-  (identifier)
-  (identifier)
-  (identifier)
-  (identifier)
-  (identifier)
-  (identifier)
+  (expression
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier))
   (comment))
 
 ============================================================
@@ -121,30 +128,40 @@
 ---
 
 (source_file
-  (integer)
-  (rational)
-  (integer)
-  (rational)
-  (identifier)
-  (integer)
-  (integer)
-  (invalid_number))
+  (expression
+    (integer)
+    (rational)
+    (integer)
+    (rational)
+    (identifier)
+    (integer)
+    (integer)
+    (invalid_number)))
 
 ============================================================
 数と区切り
 ============================================================
 
-(1)(2.0),3:4
+x:(1)(2.0),y:3
 
 ---
 
 (source_file
-  (list
-    (integer))
-  (list
-    (rational))
-  (integer)
-  (integer))
+  (binding
+    name: (identifier)
+    value: (body
+      (expression
+        (list
+          (expression
+            (integer)))
+        (list
+          (expression
+            (rational))))))
+  (binding
+    name: (identifier)
+    value: (body
+      (expression
+        (integer)))))
 
 ============================================================
 分数と接尾辞 f (D61)
@@ -155,15 +172,16 @@
 ---
 
 (source_file
-  (rational)
-  (rational)
-  (rational)
-  (rational)
-  (float)
-  (float)
-  (float)
-  (float)
-  (float))
+  (expression
+    (rational)
+    (rational)
+    (rational)
+    (rational)
+    (float)
+    (float)
+    (float)
+    (float)
+    (float)))
 
 ============================================================
 f を付けられない形と、正しくない分数 (D61)
@@ -174,10 +192,11 @@ f を付けられない形と、正しくない分数 (D61)
 ---
 
 (source_file
-  (integer)
-  (invalid_number)
-  (invalid_number)
-  (invalid_number)
-  (identifier)
-  (invalid_number)
-  (invalid_number))
+  (expression
+    (integer)
+    (invalid_number)
+    (invalid_number)
+    (invalid_number)
+    (identifier)
+    (invalid_number)
+    (invalid_number)))

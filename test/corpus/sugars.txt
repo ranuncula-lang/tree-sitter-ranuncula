@@ -9,11 +9,14 @@
 
 (source_file
   (shebang)
-  (sugar
+  (declaration
     name: (sugar_name)
     (identifier)
-    (identifier)
-    (integer)))
+    (binding
+      name: (identifier)
+      value: (body
+        (expression
+          (integer))))))
 
 ============================================================
 先頭以外の #! はエラー
@@ -24,7 +27,8 @@ a #!b
 ---
 
 (source_file
-  (identifier)
+  (expression
+    (identifier))
   (ERROR
     (sugar_name)))
 
@@ -39,21 +43,24 @@ a #!b
 ---
 
 (source_file
-  (sugar
-    name: (sugar_name)
-    (list
-      (string
-        (string_content))
-      (integer))
-    (list
+  (expression
+    (sugar
+      name: (sugar_name)
+      (list
+        (expression
+          (string
+            (string_content))
+          (integer)))
+      (list
+        (expression
+          (integer)
+          (identifier))))
+    (sugar
+      name: (sugar_name)
       (integer)
-      (identifier)))
-  (sugar
-    name: (sugar_name)
-    (integer)
-    (integer))
-  (sugar
-    name: (sugar_name)))
+      (integer))
+    (sugar
+      name: (sugar_name))))
 
 ============================================================
 #fmt の埋め込み (D41)
@@ -65,23 +72,24 @@ a #!b
 ---
 
 (source_file
-  (fmt
-    name: (sugar_name)
-    (fmt_string
-      (interpolation
-        (identifier))
-      (fmt_content)
-      (interpolation
-        (identifier))
-      (fmt_content)
-      (brace_escape)
-      (fmt_content)
-      (brace_escape)
-      (fmt_content)
-      (escape_sequence)))
-  (fmt
-    name: (sugar_name)
-    (fmt_string)))
+  (expression
+    (fmt
+      name: (sugar_name)
+      (fmt_string
+        (interpolation
+          (identifier))
+        (fmt_content)
+        (interpolation
+          (identifier))
+        (fmt_content)
+        (brace_escape)
+        (fmt_content)
+        (brace_escape)
+        (fmt_content)
+        (escape_sequence)))
+    (fmt
+      name: (sugar_name)
+      (fmt_string))))
 
 ============================================================
 #fmt でない文字列の { } はそのまま
@@ -92,10 +100,11 @@ a #!b
 ---
 
 (source_file
-  (sugar
-    name: (sugar_name)
-    (string
-      (string_content))))
+  (expression
+    (sugar
+      name: (sugar_name)
+      (string
+        (string_content)))))
 
 ============================================================
 #bytes (D64)
@@ -106,8 +115,9 @@ a #!b
 ---
 
 (source_file
-  (sugar
-    (sugar_name)
-    (integer)
-    (integer)
-    (integer)))
+  (expression
+    (sugar
+      (sugar_name)
+      (integer)
+      (integer)
+      (integer))))

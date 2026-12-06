@@ -7,14 +7,19 @@
 ---
 
 (source_file
-  (list
-    (identifier)
+  (expression
     (list
-      (identifier)
-      (identifier))
-    (list
-      (list
-        (identifier)))))
+      (expression
+        (identifier)
+        (list
+          (expression
+            (identifier)
+            (identifier)))
+        (list
+          (expression
+            (list
+              (expression
+                (identifier)))))))))
 
 ============================================================
 構文糖
@@ -25,13 +30,14 @@
 ---
 
 (source_file
-  (sugar
-    (sugar_name)
-    (integer)
-    (integer)
+  (expression
     (sugar
       (sugar_name)
-      (integer))))
+      (integer)
+      (integer)
+      (sugar
+        (sugar_name)
+        (integer)))))
 
 ============================================================
 名前のない構文糖 #( )
@@ -42,16 +48,19 @@
 ---
 
 (source_file
-  (lambda)
-  (sugar
-    (identifier)
-    (reserved))
-  (sugar
-    (identifier)
-    (list
+  (parameters
+    (lambda)
+    (sugar
       (identifier)
-      (identifier)))
-  (identifier))
+      (reserved))
+    (sugar
+      (identifier)
+      (list
+        (expression
+          (identifier)
+          (identifier)))))
+  (expression
+    (identifier)))
 
 ============================================================
 名前空間
@@ -64,11 +73,14 @@
 ---
 
 (source_file
-  (sugar
+  (declaration
     (sugar_name)
     (identifier)
-    (identifier)
-    (integer)))
+    (binding
+      (identifier)
+      (body
+        (expression
+          (integer))))))
 
 ============================================================
 束縛と注釈
@@ -81,20 +93,31 @@ x : (Maybe Int) ,
 ---
 
 (source_file
-  (identifier)
-  (identifier)
-  (identifier)
-  (identifier)
-  (identifier)
-  (lambda)
-  (reserved)
-  (identifier)
-  (positional)
-  (integer)
-  (identifier)
-  (list
+  (binding
     (identifier)
-    (identifier)))
+    (body
+      (expression
+        (identifier)
+        (identifier)
+        (identifier))))
+  (binding
+    (identifier)
+    (body
+      (parameters
+        (lambda)
+        (reserved))
+      (expression
+        (identifier)
+        (positional)
+        (integer))))
+  (binding
+    (identifier)
+    (body
+      (expression
+        (list
+          (expression
+            (identifier)
+            (identifier)))))))
 
 ============================================================
 #case のアームは括弧と並び
@@ -106,13 +129,22 @@ x : (Maybe Int) ,
 ---
 
 (source_file
-  (sugar
-    (sugar_name)
-    (identifier)
-    (list
+  (expression
+    (sugar
+      (sugar_name)
       (identifier)
-      (identifier))
-    (list
-      (identifier)
-      (identifier)
-      (identifier))))
+      (list
+        (arm
+          (expression
+            (identifier))
+          (body
+            (expression
+              (identifier)))))
+      (list
+        (arm
+          (expression
+            (identifier)
+            (identifier))
+          (body
+            (expression
+              (identifier))))))))

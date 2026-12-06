@@ -7,18 +7,19 @@ int.add + <= even? set! -> Maybe geo.Shape _ _x %1 %12
 ---
 
 (source_file
-  (identifier)
-  (identifier)
-  (identifier)
-  (identifier)
-  (identifier)
-  (identifier)
-  (identifier)
-  (identifier)
-  (reserved)
-  (identifier)
-  (positional)
-  (positional))
+  (expression
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier)
+    (identifier)
+    (reserved)
+    (identifier)
+    (positional)
+    (positional)))
 
 ============================================================
 ; は名前に含めない (D60。; から行末までがコメント)
@@ -31,11 +32,12 @@ y
 ---
 
 (source_file
-  (identifier)
-  (comment)
-  (reserved)
-  (comment)
-  (identifier))
+  (expression
+    (identifier)
+    (comment)
+    (reserved)
+    (comment)
+    (identifier)))
 
 ============================================================
 % で始まる語
@@ -46,9 +48,10 @@ y
 ---
 
 (source_file
-  (positional)
-  (identifier)
-  (identifier))
+  (expression
+    (positional)
+    (identifier)
+    (identifier)))
 
 ============================================================
 ASCII 以外の文字
@@ -59,6 +62,7 @@ ASCII 以外の文字
 ---
 
 (source_file
-  (identifier)
-  (identifier)
-  (identifier))
+  (expression
+    (identifier)
+    (identifier)
+    (identifier)))

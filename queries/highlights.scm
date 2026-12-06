@@ -32,6 +32,9 @@
 (sugar
   "#" @function.macro
   name: (sugar_name) @function.macro)
+(declaration
+  "#" @function.macro
+  name: (sugar_name) @function.macro)
 (fmt
   "#" @function.macro
   name: (sugar_name) @function.macro)
@@ -41,7 +44,7 @@
   "#" @punctuation.special)
 
 ; `#ns(名前 ...)` の名前空間の名前
-(sugar
+(declaration
   name: (sugar_name) @_sugar
   .
   (identifier) @namespace
@@ -51,67 +54,82 @@
 ((identifier) @type
   (#match? @type "^(->$|([^.]*[.])*[A-Z])"))
 
-; ---- 定義される名前 (`:` の直前の名前) ----
+; ---- 定義される名前 (束縛の名前) ----
 ; 右辺の先頭の名前も捕まえて述語で調べる。先頭の名前には、ほかのパターンと同じ捕捉の名前を付け、
 ; 1つの節に違う捕捉の名前が付かないようにする。
 
 ; 右辺が型の世界で始まる束縛 (型注釈) の名前。例: `f : -> Num Num ,`、`x : (Maybe Num) ,`
-(_
-  (identifier) @label
-  .
-  ":"
-  .
-  [
-    (identifier) @type
-    (list . (identifier) @type)
-  ]
+(binding
+  name: (identifier) @label
+  value: (body
+    .
+    (expression
+    .
+    [
+      (identifier) @type
+      (list . (expression . (identifier) @type))
+    ]))
   (#match? @type "^(->$|([^.]*[.])*[A-Z])")
   (#not-match? @label "^_|^(->$|([^.]*[.])*[A-Z])"))
 
 ; それ以外の束縛の名前 (定義)。右辺の先頭が `_` で始まる名前の場合
-(_
-  (identifier) @function
-  .
-  ":"
-  .
-  [
-    (identifier) @variable.other.member.private
-    (list . (identifier) @variable.other.member.private)
-  ]
+(binding
+  name: (identifier) @function
+  value: (body
+    .
+    (expression
+    .
+    [
+      (identifier) @variable.other.member.private
+      (list . (expression . (identifier) @variable.other.member.private))
+    ]))
   (#match? @variable.other.member.private "^_")
   (#not-match? @function "^_|^(->$|([^.]*[.])*[A-Z])"))
 
 ; 右辺の先頭がほかの名前の場合 (@_plain は判定のためだけの捕捉で、色は付けない)
-(_
-  (identifier) @function
-  .
-  ":"
-  .
-  [
-    (identifier) @_plain
-    (list . (identifier) @_plain)
-  ]
+(binding
+  name: (identifier) @function
+  value: (body
+    .
+    (expression
+    .
+    [
+      (identifier) @_plain
+      (list . (expression . (identifier) @_plain))
+    ]))
   (#not-match? @_plain "^_|^(->$|([^.]*[.])*[A-Z])")
   (#not-match? @function "^_|^(->$|([^.]*[.])*[A-Z])"))
 
-; 右辺の先頭が名前でない場合
-(_
-  (identifier) @function
-  .
-  ":"
+; 右辺の先頭が名前でない場合 (ラムダ、束縛、構文糖、リテラルなど)
+(binding
+  name: (identifier) @function
+  value: (body
   .
   [
-    (lambda)
-    (sugar)
-    (string)
-    (integer)
-    (rational)
-    (float)
-    (invalid_number)
-    (positional)
-    (reserved)
-    (list . [(list) (lambda) (sugar) (string) (integer) (rational) (float) (invalid_number) (positional) (reserved)])
-  ]
+    (parameters)
+    (binding)
+    (declaration)
+    (expression
+      .
+      [
+        (sugar)
+        (fmt)
+        (string)
+        (integer)
+        (rational)
+        (float)
+        (invalid_number)
+        (positional)
+        (reserved)
+        (list . [(binding) (parameters) (declaration) (arm) (expression . [(list) (sugar) (fmt) (string) (integer) (rational) (float) (invalid_number) (positional) (reserved)])])
+      ])
+  ])
+  (#not-match? @function "^_|^(->$|([^.]*[.])*[A-Z])"))
+
+; 右辺のない束縛 (書きかけ)
+(binding
+  name: (identifier) @function
+  !value
   (#not-match? @function "^_|^(->$|([^.]*[.])*[A-Z])"))
 
 ; ---- %n と _ ----

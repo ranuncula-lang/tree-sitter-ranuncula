@@ -1,0 +1,21 @@
+capture: comment.inside, start: (1, 2), end: (1, 12), text: `;; comment`
+capture: comment.around, start: (1, 2), end: (1, 12), text: `;; comment`
+capture: function.around, start: (2, 2), end: (6, 23)
+capture: function.inside, start: (2, 6), end: (6, 23)
+capture: parameter.inside, start: (2, 8), end: (2, 15), text: `#(xs _)`
+capture: parameter.around, start: (2, 8), end: (2, 15), text: `#(xs _)`
+capture: parameter.inside, start: (2, 16), end: (2, 19), text: `Num`
+capture: parameter.around, start: (2, 16), end: (2, 19), text: `Num`
+capture: function.around, start: (3, 4), end: (3, 18), text: `total : + %2 1`
+capture: function.inside, start: (3, 12), end: (3, 18), text: `+ %2 1`
+capture: function.around, start: (4, 4), end: (4, 21), text: `(pair a b) : g xs`
+capture: function.inside, start: (4, 17), end: (4, 21), text: `g xs`
+capture: entry.around, start: (5, 13), end: (5, 35), text: `(cons x r , + x total)`
+capture: entry.inside, start: (5, 25), end: (5, 34), text: `+ x total`
+capture: entry.around, start: (6, 13), end: (6, 22), text: `(nil , 0)`
+capture: entry.inside, start: (6, 20), end: (6, 21), text: `0`
+capture: class.around, start: (7, 2), end: (7, 39), text: `#sum(Shape : (sq Num) (rect Num Num))`
+capture: _name, start: (7, 3), end: (7, 6), text: `sum`
+capture: class.inside, start: (7, 15), end: (7, 38), text: `(sq Num) (rect Num Num)`
+capture: function.around, start: (7, 7), end: (7, 38), text: `Shape : (sq Num) (rect Num Num)`
+capture: function.inside, start: (7, 15), end: (7, 38), text: `(sq Num) (rect Num Num)`

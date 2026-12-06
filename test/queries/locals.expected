@@ -1,0 +1,39 @@
+capture: local.reference, start: (0, 4), end: (0, 8), text: `main`
+capture: local.reference, start: (2, 2), end: (2, 3), text: `f`
+capture: local.scope, start: (2, 6), end: (6, 23)
+capture: local.definition.variable.parameter, start: (2, 10), end: (2, 12), text: `xs`
+capture: local.reference, start: (2, 10), end: (2, 12), text: `xs`
+capture: local.reference, start: (2, 16), end: (2, 19), text: `Num`
+capture: local.definition.variable, start: (3, 4), end: (3, 9), text: `total`
+capture: local.reference, start: (3, 4), end: (3, 9), text: `total`
+capture: local.scope, start: (3, 12), end: (3, 18), text: `+ %2 1`
+capture: local.reference, start: (3, 12), end: (3, 13), text: `+`
+capture: local.reference, start: (4, 5), end: (4, 9), text: `pair`
+capture: local.definition.variable, start: (4, 10), end: (4, 11), text: `a`
+capture: local.reference, start: (4, 10), end: (4, 11), text: `a`
+capture: local.definition.variable, start: (4, 12), end: (4, 13), text: `b`
+capture: local.reference, start: (4, 12), end: (4, 13), text: `b`
+capture: local.scope, start: (4, 17), end: (4, 21), text: `g xs`
+capture: local.reference, start: (4, 17), end: (4, 18), text: `g`
+capture: local.reference, start: (4, 19), end: (4, 21), text: `xs`
+capture: local.reference, start: (5, 10), end: (5, 12), text: `xs`
+capture: local.scope, start: (5, 14), end: (5, 34), text: `cons x r , + x total`
+capture: local.reference, start: (5, 14), end: (5, 18), text: `cons`
+capture: local.definition.variable, start: (5, 19), end: (5, 20), text: `x`
+capture: local.reference, start: (5, 19), end: (5, 20), text: `x`
+capture: local.definition.variable, start: (5, 21), end: (5, 22), text: `r`
+capture: local.reference, start: (5, 21), end: (5, 22), text: `r`
+capture: local.scope, start: (5, 25), end: (5, 34), text: `+ x total`
+capture: local.reference, start: (5, 25), end: (5, 26), text: `+`
+capture: local.reference, start: (5, 27), end: (5, 28), text: `x`
+capture: local.reference, start: (5, 29), end: (5, 34), text: `total`
+capture: local.scope, start: (6, 14), end: (6, 21), text: `nil , 0`
+capture: local.reference, start: (6, 14), end: (6, 17), text: `nil`
+capture: local.scope, start: (6, 20), end: (6, 21), text: `0`
+capture: local.reference, start: (7, 7), end: (7, 12), text: `Shape`
+capture: local.scope, start: (7, 15), end: (7, 38), text: `(sq Num) (rect Num Num)`
+capture: local.reference, start: (7, 16), end: (7, 18), text: `sq`
+capture: local.reference, start: (7, 19), end: (7, 22), text: `Num`
+capture: local.reference, start: (7, 25), end: (7, 29), text: `rect`
+capture: local.reference, start: (7, 30), end: (7, 33), text: `Num`
+capture: local.reference, start: (7, 34), end: (7, 37), text: `Num`

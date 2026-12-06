@@ -13,8 +13,11 @@ x : 1 ,                       ;; 行の途中から行末までもコメント
   (comment)
   (comment)
   (comment)
-  (identifier)
-  (integer)
+  (binding
+    (identifier)
+    (body
+      (expression
+        (integer))))
   (comment))
 
 ============================================================
@@ -28,7 +31,8 @@ x
 
 (source_file
   (doc_comment)
-  (identifier))
+  (expression
+    (identifier)))
 
 ============================================================
 ;;;; も ;;; で始まるので文書のためのコメント
@@ -40,9 +44,10 @@ d
 ---
 
 (source_file
-  (identifier)
-  (doc_comment)
-  (identifier))
+  (expression
+    (identifier)
+    (doc_comment)
+    (identifier)))
 
 ============================================================
 トークンの途中から始まるコメント (ab;c は ab とコメント)
@@ -54,9 +59,10 @@ cd
 ---
 
 (source_file
-  (identifier)
-  (comment)
-  (identifier))
+  (expression
+    (identifier)
+    (comment)
+    (identifier)))
 
 ============================================================
 数の途中から始まるコメント
@@ -68,9 +74,10 @@ cd
 ---
 
 (source_file
-  (integer)
-  (comment)
-  (integer))
+  (expression
+    (integer)
+    (comment)
+    (integer)))
 
 ============================================================
 括弧の閉じもコメントに入る
@@ -82,10 +89,12 @@ cd
 ---
 
 (source_file
-  (list
-    (identifier)
-    (identifier)
-    (comment)))
+  (expression
+    (list
+      (expression
+        (identifier)
+        (identifier))
+      (comment))))
 
 ============================================================
 文字列の中の ; はコメントではない
@@ -96,9 +105,10 @@ cd
 ---
 
 (source_file
-  (string
-    (string_content))
-  (identifier))
+  (expression
+    (string
+      (string_content))
+    (identifier)))
 
 ============================================================
 ; が 1 つでも行末まで (範囲のコメントはない)
@@ -110,7 +120,10 @@ g
 ---
 
 (source_file
-  (identifier)
-  (lambda)
-  (comment)
-  (identifier))
+  (binding
+    (identifier)
+    (body
+      (parameters
+        (lambda)
+        (comment)
+        (identifier)))))

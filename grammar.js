@@ -1,12 +1,15 @@
 /**
- * @file Ranuncula の浅い文法 (字句と括弧の入れ子だけ)。強調表示のためのもの
+ * @file Ranuncula の文法。強調表示、字下げ、テキストオブジェクト、局所的な名前のためのもの
  *
- * 対象は言語仕様 Draft 0.27 の字句規則。トークンの切り方は標準実装 Rana
+ * 対象は言語仕様 Draft 0.27 の字句規則と文法。トークンの切り方は標準実装 Rana
  * (rei78-4e/tmep_lang の src/lexer.ml) に合わせている。
  *
- * - 束縛 (`名前 : 式 ,`)、`#case` のアーム、`#new` のフィールドなどの構造は持たない。
- *   括弧の中は、トークンと入れ子の並びである。
- * - 定義される名前 (`:` の直前の名前) などの区別は queries/highlights.scm で行う。
+ * - 束縛の並び (仕様「文法」): `束縛 , 式` の `,` は「まだ `,` を受け取っていない束縛のうち一番内側のもの」が
+ *   受け取る。LR の shift を優先する (prec.right) と、この規則のとおりになる。
+ * - 束縛の位置の構文糖 (#sum #derive #ns #as #deprecated #extern #project) は束縛と同じく `,` を受け取る。
+ * - `(パターン , 本体)` (#case のアーム) は arm の節にする。
+ * - 構文糖の中は「atom の並びの後ろに、束縛で始まる並び」(`#ns(main f : 1 , g : 2)` など)。
+ * - 型の検査などの意味は持たない。Rana が構文エラーにする入力の一部も読む。
  */
 
 /// <reference types="tree-sitter-cli/dsl" />
@@ -35,12 +38,58 @@ module.exports = grammar({
   // トークンの選び方: 優先度は付けず、最も長く合うものを選ぶ (`1abc` は invalid_number、`_x` は identifier)。
   // 同じ長さなら、下で先に書いた規則を選ぶ (`0xff` は integer、`%1` は positional)
 
+  // 束縛の名前に使える atom (識別子、分解のパターンの括弧) は、後ろの `:` を見て決める
+  conflicts: $ => [],
+
+  supertypes: $ => [],
+
   rules: {
     // 先頭の `#!` の行はコメント (D50)
-    source_file: $ => seq(optional($.shebang), repeat($._item)),
+    source_file: $ => seq(optional($.shebang), optional($._block)),
     shebang: _ => token(/#![^\n]*/),
 
-    _item: $ => choice(
+    // 束縛の並び。最後は式か束縛 (名前空間の項目の並びは束縛で終わる)
+    _block: $ => choice(
+      prec.right(1, seq($._binding_like, ',', optional($._block))),
+      $._binding_like,
+      $.expression,
+    ),
+
+    // 束縛で始まる並び (構文糖の中の atom の後ろ)
+    _chain: $ => choice(
+      prec.right(1, seq($._binding_like, ',', optional($._block))),
+      $._binding_like,
+    ),
+
+    _binding_like: $ => choice($.binding, $.parameters, $.declaration),
+
+    // 名前 : 式。名前の位置には分解のパターン (括弧) も書ける
+    binding: $ => prec.right(seq(
+      field('name', choice($.identifier, $.list, $.reserved)),
+      ':',
+      optional(field('value', $.body)),
+    )),
+
+    // 束縛の右辺と、アームの本体 (束縛の並び)。局所的な名前の範囲になる
+    body: $ => $._block,
+
+    // \ 型... (ラムダの引数)
+    parameters: $ => seq($.lambda, repeat($._atom)),
+
+    // 束縛の位置の構文糖: #sum #derive #ns #as #deprecated #extern #project
+    declaration: $ => seq(
+      '#',
+      field('name', alias(token.immediate(choice('sum', 'derive', 'ns', 'as', 'deprecated', 'extern', 'project')), $.sugar_name)),
+      token.immediate('('),
+      repeat($._atom),
+      optional($._chain),
+      ')',
+    ),
+
+    // 関数適用 (atom の並び)
+    expression: $ => repeat1($._atom),
+
+    _atom: $ => choice(
       $.list,
       $.fmt,
       $.sugar,
@@ -52,26 +101,24 @@ module.exports = grammar({
       $.positional,
       $.reserved,
       $.identifier,
-      $.lambda,
-      ':',
-      ',',
     ),
 
-    // ラムダの `\`。名前付きの節にして、クエリの「すぐ隣」(`.`) で読み飛ばされないようにする
+    // ラムダの `\`
     lambda: _ => '\\',
 
-    // ( ... )
-    list: $ => seq('(', repeat($._item), ')'),
+    // ( ... ) と、#case のアーム (パターン , 本体)
+    list: $ => seq('(', optional(choice($._block, $.arm)), ')'),
+    arm: $ => seq(field('pattern', $.expression), ',', optional(field('body', $.body))),
 
     // #name( ... ) と #( ... )。`#` と名前と `(` の間に空白は置けない
     sugar: $ => seq(
       '#',
       optional(field('name', alias(token.immediate(new RegExp(`[^${DELIM}]+`)), $.sugar_name))),
       token.immediate('('),
-      repeat($._item),
+      repeat($._atom),
+      optional($._chain),
       ')',
     ),
-
     // #fmt("... {名前} ...")。文字列の中の {名前} を埋め込みの節にする (D41)。括弧の中は文字列リテラル1つ
     fmt: $ => seq(
       '#',

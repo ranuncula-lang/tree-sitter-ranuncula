@@ -7,14 +7,15 @@
 ---
 
 (source_file
-  (string
-    (string_content)
-    (escape_sequence)
-    (escape_sequence)
-    (escape_sequence)
-    (escape_sequence)
-    (escape_sequence)
-    (string_content)))
+  (expression
+    (string
+      (string_content)
+      (escape_sequence)
+      (escape_sequence)
+      (escape_sequence)
+      (escape_sequence)
+      (escape_sequence)
+      (string_content))))
 
 ============================================================
 空の文字列
@@ -25,7 +26,8 @@
 ---
 
 (source_file
-  (string))
+  (expression
+    (string)))
 
 ============================================================
 複数行の文字列
@@ -37,8 +39,9 @@ b"
 ---
 
 (source_file
-  (string
-    (string_content)))
+  (expression
+    (string
+      (string_content))))
 
 ============================================================
 コメントの記号を含む文字列
@@ -49,8 +52,9 @@ b"
 ---
 
 (source_file
-  (string
-    (string_content)))
+  (expression
+    (string
+      (string_content))))
 
 ============================================================
 復帰のエスケープ (0.26)
@@ -61,7 +65,8 @@ b"
 ---
 
 (source_file
-  (string
-    (string_content)
-    (escape_sequence)
-    (escape_sequence)))
+  (expression
+    (string
+      (string_content)
+      (escape_sequence)
+      (escape_sequence))))
