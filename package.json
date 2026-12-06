@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-ranuncula",
-  "version": "0.23.0",
+  "version": "0.26.0",
   "description": "Ranuncula (Draft 0.23) の浅い tree-sitter の文法。Helix などでの強調表示用",
   "repository": {
     "type": "git",

@@ -512,6 +512,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == '"' ||
           lookahead == '\\' ||
           lookahead == 'n' ||
+          lookahead == 'r' ||
           lookahead == 't') ADVANCE(57);
       END_STATE();
     case 10:

@@ -380,7 +380,7 @@
             "members": [
               {
                 "type": "PATTERN",
-                "value": "[nt\"\\\\]"
+                "value": "[ntr\"\\\\]"
               },
               {
                 "type": "PATTERN",

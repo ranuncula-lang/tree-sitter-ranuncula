@@ -101,7 +101,7 @@ module.exports = grammar({
       token.immediate('"'),
     ),
     string_content: _ => token.immediate(prec(1, /[^"\\]+/)),
-    escape_sequence: _ => token.immediate(seq('\\', choice(/[nt"\\]/, /u\{[0-9a-fA-F]{1,6}\}/))),
+    escape_sequence: _ => token.immediate(seq('\\', choice(/[ntr"\\]/, /u\{[0-9a-fA-F]{1,6}\}/))),
 
     // 整数: 10 進数、16 進数 (0x)、2 進数 (0b)。`-` か `~` の直後に続けると負の数
     integer: _ => token(new RegExp(`${neg}(${hex}|${bin}|${dec})`)),
