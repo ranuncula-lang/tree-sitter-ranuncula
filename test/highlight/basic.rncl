@@ -1,4 +1,4 @@
-;;; 文書のためのコメント
+;;; A documentation comment
 ;; <- comment.line.documentation
 #ns(main
 ;; <- function.macro
@@ -27,7 +27,7 @@
 ;;                      ^ constant.numeric.integer
 ;;                         ^ string
 ;;                           ^ constant.character.escape
-  f : \ Num , + %1 1 , ; 引数 Num
+  f : \ Num , + %1 1 , ; argument Num
 ;;      ^ type
 ;;                     ^ comment
 ;;                              ^ comment

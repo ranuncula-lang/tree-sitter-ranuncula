@@ -6,7 +6,7 @@
   d : - 0 -3.5 ,
 ;;^ function
 ;;        ^ constant.numeric
-  t : #fmt("{n} 個 {{x}}") ,
+  t : #fmt("{n} = {{x}}") ,
 ;;     ^ function.macro
 ;;         ^ string
 ;;          ^ punctuation.special

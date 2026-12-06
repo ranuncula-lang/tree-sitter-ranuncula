@@ -1,8 +1,8 @@
 #!/bin/sh
-# queries/indents.scm、textobjects.scm、locals.scm を test/queries/sample.rncl に当て、
-# 捕捉 (名前と範囲) が test/queries/<名前>.expected と同じことを確かめる。
-#   sh scripts/check_queries.sh          確かめる
-#   sh scripts/check_queries.sh --update 期待する結果を書き直す
+# Apply queries/indents.scm, textobjects.scm and locals.scm to test/queries/sample.rncl and
+# check that the captures (names and ranges) equal test/queries/<name>.expected.
+#   sh scripts/check_queries.sh          check
+#   sh scripts/check_queries.sh --update rewrite the expected results
 set -e
 cd "$(dirname "$0")/.."
 fail=0

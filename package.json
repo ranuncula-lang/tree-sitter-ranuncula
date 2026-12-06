@@ -1,7 +1,7 @@
 {
   "name": "tree-sitter-ranuncula",
   "version": "0.27.2",
-  "description": "Ranuncula (Draft 0.27) の tree-sitter の文法。Helix などでの強調表示、字下げ、テキストオブジェクト用",
+  "description": "tree-sitter grammar for Ranuncula (Draft 0.27), for highlighting, indentation and text objects in Helix and other editors",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rei78-4e/tree-sitter-ranuncula.git"

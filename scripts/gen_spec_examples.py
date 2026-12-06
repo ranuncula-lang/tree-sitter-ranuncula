@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""言語仕様 (docs/spec.typ) のコードの例から、tree-sitter の試験 (test/corpus/spec_all.txt) を作る。
+"""Build the tree-sitter tests (test/corpus/spec_all.txt) from the code examples in the language specification (docs/spec.typ).
 
   python3 scripts/gen_spec_examples.py <spec.typ> <rana>
 
-標準実装 Rana の rana fmt が構文エラーにしない例 (単独のソースのモードで読めるもの) だけを入れる。
-型の一覧などの断片 (Rana も読めないもの) は入れない。期待する木は空にするので、
-続けて `tree-sitter test --update` で埋め、`scripts/check_no_error.sh` で ERROR と MISSING がないことを確かめる。
+Only examples that rana fmt of the standard implementation Rana accepts without a syntax error (readable in single-source mode) are included.
+Fragments such as type lists (which Rana cannot read either) are excluded. The expected trees are left empty;
+fill them with `tree-sitter test --update`, then check with `scripts/check_no_error.sh` that there is no ERROR or MISSING.
 """
 import subprocess, sys
 
@@ -28,6 +28,6 @@ for i, b in enumerate(blocks, 1):
     if r.returncode != 0:
         continue
     n += 1
-    out.append('=' * 60 + f'\nspec.typ のコードの例 {i}\n' + '=' * 60 + '\n\n' + src + '\n---\n\n(source_file)\n')
+    out.append('=' * 60 + f'\nspec.typ code example {i}\n' + '=' * 60 + '\n\n' + src + '\n---\n\n(source_file)\n')
 open('test/corpus/spec_all.txt', 'w', encoding='utf-8').write('\n'.join(out))
-print(f'{n} / {len(blocks)} 個の例')
+print(f'{n} / {len(blocks)} examples')

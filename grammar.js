@@ -1,61 +1,61 @@
 /**
- * @file Ranuncula の文法。強調表示、字下げ、テキストオブジェクト、局所的な名前のためのもの
+ * @file The Ranuncula grammar, for highlighting, indentation, text objects and locals
  *
- * 対象は言語仕様 Draft 0.27 の字句規則と文法。トークンの切り方は標準実装 Rana
- * (rei78-4e/tmep_lang の src/lexer.ml) に合わせている。
+ * It targets the lexical rules and grammar of the language specification Draft 0.27. Tokenization follows
+ * the standard implementation Rana (src/lexer.ml in rei78-4e/tmep_lang).
  *
- * - 束縛の並び (仕様「文法」): `束縛 , 式` の `,` は「まだ `,` を受け取っていない束縛のうち一番内側のもの」が
- *   受け取る。LR の shift を優先する (prec.right) と、この規則のとおりになる。
- * - 束縛の位置の構文糖 (#sum #derive #ns #as #deprecated #extern #project) は束縛と同じく `,` を受け取る。
- * - `(パターン , 本体)` (#case のアーム) は arm の節にする。
- * - 構文糖の中は「atom の並びの後ろに、束縛で始まる並び」(`#ns(main f : 1 , g : 2)` など)。
- * - 型の検査などの意味は持たない。Rana が構文エラーにする入力の一部も読む。
+ * - Binding sequences (spec "Grammar"): the `,` of `binding , expr` is taken by "the innermost binding that has not
+ *   yet taken a `,`". Preferring the LR shift (prec.right) gives exactly this rule.
+ * - Sugars in binding position (#sum #derive #ns #as #deprecated #extern #project) take a `,` just like bindings.
+ * - `(pattern , body)` (a #case arm) becomes an arm node.
+ * - Inside a sugar: "a sequence of atoms, followed by a sequence starting with a binding" (`#ns(main f : 1 , g : 2)` etc.).
+ * - It has no meaning such as type checking. It also accepts some inputs that Rana rejects as syntax errors.
  */
 
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-// トークンを区切る文字: 空白 (4つ)、記号 `\ : , ( ) #`、`"`、`;` (D60: `;` は名前に含められない)
+// Characters that separate tokens: whitespace (4 kinds), the symbols `\ : , ( ) #`, `"`, `;` (D60: `;` cannot be part of a name)
 const DELIM = String.raw`\s\\:,()#";`;
 
-// 名前などの語: 区切りでない文字の並び
+// Words such as names: a sequence of non-separator characters
 const W = `[^${DELIM}]`;
 const WORD_REST = `${W}*`;
 
-// 数値リテラル (仕様「数値リテラル」)。数字と数字の間に `_` を1つ置ける
+// Number literals (spec "Number literals"). A single `_` may be placed between digits
 const dec = '[0-9]+(_[0-9]+)*';
 const hex = '0x[0-9a-fA-F]+(_[0-9a-fA-F]+)*';
 const bin = '0b[01]+(_[01]+)*';
-// 負の数の印: `-` と `~` (同じ意味。D45)
+// Negative sign: `-` and `~` (same meaning; D45)
 const neg = '[-~]?';
 
 module.exports = grammar({
   name: 'ranuncula',
 
-  // 空白は4つだけ (スペース、タブ、改行、復帰)
+  // Only 4 whitespace characters (space, tab, line feed, carriage return)
   extras: $ => [/[ \t\r\n]/, $.comment, $.doc_comment],
 
-  // トークンの選び方: 優先度は付けず、最も長く合うものを選ぶ (`1abc` は invalid_number、`_x` は identifier)。
-  // 同じ長さなら、下で先に書いた規則を選ぶ (`0xff` は integer、`%1` は positional)
+  // Token choice: no precedences; the longest match wins (`1abc` is invalid_number, `_x` is identifier).
+  // On equal length, the rule written earlier below wins (`0xff` is integer, `%1` is positional)
 
-  // 束縛の名前に使える atom (識別子、分解のパターンの括弧) は、後ろの `:` を見て決める
+  // Atoms usable as binding names (identifiers, destructuring parentheses) are decided by the following `:`
   conflicts: $ => [],
 
   supertypes: $ => [],
 
   rules: {
-    // 先頭の `#!` の行はコメント (D50)
+    // A leading `#!` line is a comment (D50)
     source_file: $ => seq(optional($.shebang), optional($._block)),
     shebang: _ => token(/#![^\n]*/),
 
-    // 束縛の並び。最後は式か束縛 (名前空間の項目の並びは束縛で終わる)
+    // A binding sequence. It ends with an expression or a binding (a sequence of namespace items ends with a binding)
     _block: $ => choice(
       prec.right(1, seq($._binding_like, ',', optional($._block))),
       $._binding_like,
       $.expression,
     ),
 
-    // 束縛で始まる並び (構文糖の中の atom の後ろ)
+    // A sequence starting with a binding (after the atoms inside a sugar)
     _chain: $ => choice(
       prec.right(1, seq($._binding_like, ',', optional($._block))),
       $._binding_like,
@@ -63,20 +63,20 @@ module.exports = grammar({
 
     _binding_like: $ => choice($.binding, $.parameters, $.declaration),
 
-    // 名前 : 式。名前の位置には分解のパターン (括弧) も書ける
+    // name : expr. A destructuring pattern (parentheses) may be written in the name position
     binding: $ => prec.right(seq(
       field('name', choice($.identifier, $.list, $.reserved)),
       ':',
       optional(field('value', $.body)),
     )),
 
-    // 束縛の右辺と、アームの本体 (束縛の並び)。局所的な名前の範囲になる
+    // The right-hand side of a binding and the body of an arm (binding sequences). These are the scopes of locals
     body: $ => $._block,
 
-    // \ 型... (ラムダの引数)
+    // \ types... (lambda parameters)
     parameters: $ => seq($.lambda, repeat($._atom)),
 
-    // 束縛の位置の構文糖: #sum #derive #ns #as #deprecated #extern #project
+    // Sugars in binding position: #sum #derive #ns #as #deprecated #extern #project
     declaration: $ => seq(
       '#',
       field('name', alias(token.immediate(choice('sum', 'derive', 'ns', 'as', 'deprecated', 'extern', 'project')), $.sugar_name)),
@@ -86,7 +86,7 @@ module.exports = grammar({
       ')',
     ),
 
-    // 関数適用 (atom の並び)
+    // Function application (a sequence of atoms)
     expression: $ => repeat1($._atom),
 
     _atom: $ => choice(
@@ -103,14 +103,14 @@ module.exports = grammar({
       $.identifier,
     ),
 
-    // ラムダの `\`
+    // The `\` of a lambda
     lambda: _ => '\\',
 
-    // ( ... ) と、#case のアーム (パターン , 本体)
+    // ( ... ) and #case arms (pattern , body)
     list: $ => seq('(', optional(choice($._block, $.arm)), ')'),
     arm: $ => seq(field('pattern', $.expression), ',', optional(field('body', $.body))),
 
-    // #name( ... ) と #( ... )。`#` と名前と `(` の間に空白は置けない
+    // #name( ... ) and #( ... ). No whitespace is allowed between `#`, the name and `(`
     sugar: $ => seq(
       '#',
       optional(field('name', alias(token.immediate(new RegExp(`[^${DELIM}]+`)), $.sugar_name))),
@@ -119,7 +119,7 @@ module.exports = grammar({
       optional($._chain),
       ')',
     ),
-    // #fmt("... {名前} ...")。文字列の中の {名前} を埋め込みの節にする (D41)。括弧の中は文字列リテラル1つ
+    // #fmt("... {name} ..."). A {name} inside the string becomes an interpolation node (D41). The parentheses hold a single string literal
     fmt: $ => seq(
       '#',
       field('name', alias(token.immediate('fmt'), $.sugar_name)),
@@ -133,7 +133,7 @@ module.exports = grammar({
       token.immediate('"'),
     ),
     fmt_content: _ => token.immediate(prec(1, /[^"\\{}]+/)),
-    // {{ と }} は文字の { と }
+    // {{ and }} are the characters { and }
     brace_escape: _ => token.immediate(choice('{{', '}}')),
     interpolation: $ => seq(
       token.immediate('{'),
@@ -141,7 +141,7 @@ module.exports = grammar({
       token.immediate('}'),
     ),
 
-    // 文字列。エスケープは別の節にする
+    // Strings. Escapes are separate nodes
     string: $ => seq(
       '"',
       repeat(choice($.string_content, $.escape_sequence)),
@@ -150,34 +150,34 @@ module.exports = grammar({
     string_content: _ => token.immediate(prec(1, /[^"\\]+/)),
     escape_sequence: _ => token.immediate(seq('\\', choice(/[ntr"\\]/, /u\{[0-9a-fA-F]{1,6}\}/))),
 
-    // 整数: 10 進数、16 進数 (0x)、2 進数 (0b)。`-` か `~` の直後に続けると負の数
+    // Integers: decimal, hexadecimal (0x), binary (0b). Directly after `-` or `~` they are negative
     integer: _ => token(new RegExp(`${neg}(${hex}|${bin}|${dec})`)),
 
-    // Num の小数の形、指数表記、分数の形 (D61: f がなければ正確な数)。`e` は小文字だけ、`+` は書けない。
-    // 分数は 10 進数の整数の形を `/` でつなぐ (空白を挟まない)
+    // Num decimals, exponent notation and fractions (D61: exact numbers without f). `e` is lower case only; `+` is not allowed.
+    // A fraction joins decimal integers with `/` (no whitespace in between)
     rational: _ => token(new RegExp(`${neg}${dec}((\\.${dec})(e-?${dec})?|e-?${dec}|/${dec})`)),
 
-    // Float: 10 進数の整数の形、小数の形、指数表記の末尾に接尾辞 `f` (D61)。16 進数、2 進数、分数には付けられない
+    // Float: the suffix `f` after a decimal integer, decimal or exponent notation (D61). Not allowed on hexadecimal, binary or fractions
     float: _ => token(new RegExp(`${neg}${dec}((\\.${dec})(e-?${dec})?|e-?${dec})?f`)),
 
-    // 数字 (または `-` や `~` と数字) で始まるが、数値の形でない語 (Rana では構文エラー)
+    // Words that start with a digit (or `-` or `~` and a digit) but are not a number (a syntax error in Rana)
     invalid_number: _ => token(new RegExp(`${neg}[0-9]${WORD_REST}`)),
 
-    // %n: ラムダの n 番目の引数
+    // %n: the n-th parameter of a lambda
     positional: _ => token(/%[1-9][0-9]*/),
 
-    // _ (予約された記号)
+    // _ (a reserved symbol)
     reserved: _ => '_',
 
-    // 名前: 数字で始まらず、`-` や `~` の直後に数字が続かない語 (`-`、`->`、`~` は名前)
+    // Names: words that do not start with a digit and do not have a digit right after `-` or `~` (`-`, `->`, `~` are names)
     identifier: _ => token(new RegExp(
       `([-~]|[-~][^${DELIM}0-9]${WORD_REST}|[^${DELIM}\\-~0-9]${WORD_REST})`,
     )),
 
-    // `;;;` から行末まで (文書のためのコメント。rana doc が拾う)
+    // From `;;;` to the end of the line (a documentation comment; picked up by rana doc)
     doc_comment: _ => token(prec(1, /;;;[^\n]*/)),
 
-    // 文字列の外の `;` から行末まで (D60)
+    // From `;` outside strings to the end of the line (D60)
     comment: _ => token(/;[^\n]*/),
   },
 });

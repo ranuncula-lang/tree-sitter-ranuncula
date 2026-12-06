@@ -1,34 +1,34 @@
-; Ranuncula の強調表示 (Helix 向け)
+; Ranuncula highlighting (for Helix)
 ;
-; 1つの節には、多くても1つのパターンだけが合うように書いている (述語 #match? / #not-match? と
-; 右辺の先頭の場合分けで重なりを除く)。そのため、パターンの順序による優先の決め方
-; (先に書いたものか、後に書いたものか) が編集器ごとに違っても、結果は変わらない。
+; Each node is matched by at most one pattern (overlaps are removed with the predicates #match? / #not-match?
+; and with case analysis on the head of the right-hand side). So even if editors differ in how pattern order
+; decides priority (first or last written wins), the result is the same.
 ;
-; 型の世界の名前: ASCII の大文字で始まる名前 (`geo.Shape` のように `.` で区切った最後の部分が
-; 大文字で始まるものを含む) と `->`。
+; Names of the type world: names starting with an ASCII upper-case letter (including names whose last `.`-separated
+; part starts with an upper-case letter, as in `geo.Shape`) and `->`.
 
-; ---- コメント ----
+; ---- Comments ----
 (doc_comment) @comment.line.documentation
 (comment) @comment
 (shebang) @keyword.directive
 
-; ---- 文字列 ----
+; ---- Strings ----
 (escape_sequence) @constant.character.escape
 (brace_escape) @constant.character.escape
 (string) @string
 (fmt_string) @string
-; #fmt の {名前}
+; {name} in #fmt
 (interpolation
   "{" @punctuation.special
   "}" @punctuation.special)
 (interpolation (identifier) @variable)
 
-; ---- 数 ----
+; ---- Numbers ----
 (integer) @constant.numeric.integer
 (rational) @constant.numeric
 (float) @constant.numeric.float
 
-; ---- 構文糖の名前 (#name) ----
+; ---- Sugar names (#name) ----
 (sugar
   "#" @function.macro
   name: (sugar_name) @function.macro)
@@ -38,27 +38,27 @@
 (fmt
   "#" @function.macro
   name: (sugar_name) @function.macro)
-; 名前のない `#( ... )`
+; Unnamed `#( ... )`
 (sugar
   !name
   "#" @punctuation.special)
 
-; `#ns(名前 ...)` の名前空間の名前
+; The namespace name of `#ns(name ...)`
 (declaration
   name: (sugar_name) @_sugar
   .
   (identifier) @namespace
   (#eq? @_sugar "ns"))
 
-; ---- 型の世界 ----
+; ---- Type world ----
 ((identifier) @type
   (#match? @type "^(->$|([^.]*[.])*[A-Z])"))
 
-; ---- 定義される名前 (束縛の名前) ----
-; 右辺の先頭の名前も捕まえて述語で調べる。先頭の名前には、ほかのパターンと同じ捕捉の名前を付け、
-; 1つの節に違う捕捉の名前が付かないようにする。
+; ---- Defined names (binding names) ----
+; The head name of the right-hand side is also captured and tested with predicates. It gets the same capture name as
+; the other patterns, so that one node never gets different capture names.
 
-; 右辺が型の世界で始まる束縛 (型注釈) の名前。例: `f : -> Num Num ,`、`x : (Maybe Num) ,`
+; Names of bindings whose right-hand side starts with the type world (type annotations). Example: `f : -> Num Num ,`, `x : (Maybe Num) ,`
 (binding
   name: (identifier) @label
   value: (body
@@ -72,7 +72,7 @@
   (#match? @type "^(->$|([^.]*[.])*[A-Z])")
   (#not-match? @label "^_|^(->$|([^.]*[.])*[A-Z])"))
 
-; それ以外の束縛の名前 (定義)。右辺の先頭が `_` で始まる名前の場合
+; Other binding names (definitions). When the head of the right-hand side is a name starting with `_`
 (binding
   name: (identifier) @function
   value: (body
@@ -86,7 +86,7 @@
   (#match? @variable.other.member.private "^_")
   (#not-match? @function "^_|^(->$|([^.]*[.])*[A-Z])"))
 
-; 右辺の先頭がほかの名前の場合 (@_plain は判定のためだけの捕捉で、色は付けない)
+; When the head of the right-hand side is another name (@_plain is a capture used only for the test; it gets no color)
 (binding
   name: (identifier) @function
   value: (body
@@ -100,7 +100,7 @@
   (#not-match? @_plain "^_|^(->$|([^.]*[.])*[A-Z])")
   (#not-match? @function "^_|^(->$|([^.]*[.])*[A-Z])"))
 
-; 右辺の先頭が名前でない場合 (ラムダ、束縛、構文糖、リテラルなど)
+; When the head of the right-hand side is not a name (lambda, binding, sugar, literal, etc.)
 (binding
   name: (identifier) @function
   value: (body
@@ -126,24 +126,24 @@
   ])
   (#not-match? @function "^_|^(->$|([^.]*[.])*[A-Z])"))
 
-; 右辺のない束縛 (書きかけ)
+; Bindings without a right-hand side (incomplete)
 (binding
   name: (identifier) @function
   !value
   (#not-match? @function "^_|^(->$|([^.]*[.])*[A-Z])"))
 
-; ---- %n と _ ----
+; ---- %n and _ ----
 (positional) @variable.parameter
 (reserved) @variable.builtin
 
-; ---- 名前 ----
-; `_` で始まる名前 (名前空間の外から見えない名前)。定義の位置でもこちらになる
+; ---- Names ----
+; Names starting with `_` (names invisible outside their namespace). Also used in definition position
 ((identifier) @variable.other.member.private
   (#match? @variable.other.member.private "^_"))
 
-; ほかの名前 (コンストラクタや関数) は色を付けない
+; Other names (constructors and functions) get no color
 
-; ---- 記号 ----
+; ---- Symbols ----
 ["(" ")"] @punctuation.bracket
 [":" ","] @punctuation.delimiter
 (lambda) @punctuation.special

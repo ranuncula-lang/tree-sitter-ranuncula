@@ -1,15 +1,15 @@
-; Ranuncula のテキストオブジェクト (Helix 向け)
-;   mf / ]f: 関数 (束縛 `名前 : 式`)。inside は右辺
-;   ma / ]a: ラムダの引数の型 (`\ Num Num ,` の Num)
-;   me / ]e: #case のアーム `(パターン , 本体)`。inside は本体
-;   mt / ]t: 型の定義 (#sum)
-;   mc / ]c: コメント
+; Ranuncula text objects (for Helix)
+;   mf / ]f: function (binding `name : expr`). inside is the right-hand side
+;   ma / ]a: lambda parameter types (the Num in `\ Num Num ,`)
+;   me / ]e: #case arm `(pattern , body)`. inside is the body
+;   mt / ]t: type definition (#sum)
+;   mc / ]c: comment
 
-; 束縛。右辺がラムダで始まるものも、値の定義も、関数として選ぶ
+; Bindings. Both those whose right-hand side starts with a lambda and value definitions are selected as functions
 (binding
   value: (body) @function.inside) @function.around
 
-; ラムダの引数
+; Lambda parameters
 (parameters
   [
     (identifier)
@@ -18,19 +18,19 @@
     (reserved)
   ] @parameter.inside @parameter.around)
 
-; #case のアーム
+; #case arms
 (list
   (arm
     body: (body) @entry.inside)) @entry.around
 
-; 型の定義
+; Type definitions
 ((declaration
   name: (sugar_name) @_name
   (binding
     value: (body) @class.inside)) @class.around
   (#eq? @_name "sum"))
 
-; コメント
+; Comments
 (comment) @comment.inside
 (comment)+ @comment.around
 (doc_comment) @comment.inside
