@@ -1,6 +1,6 @@
 # tree-sitter-ranuncula
 
-A tree-sitter grammar for the language Ranuncula (language specification Draft 0.27), with queries for Helix (highlighting, indentation, text objects, locals).
+A tree-sitter grammar for the language Ranuncula (language specification Draft 0.28), with queries for Helix (highlighting, indentation, text objects, locals).
 
 It reads the lexical elements (comments, strings, numbers, names, symbols), binding sequences, `#case` arms and nested sugars. It has no meaning such as type checking. Tokenization follows the lexer of the standard implementation Rana (`src/lexer.ml`), and binding sequences are read as in the spec section "Grammar". No external scanner (C) is used.
 
@@ -10,6 +10,7 @@ It reads the lexical elements (comments, strings, numbers, names, symbols), bind
 - Sugars in binding position (`#sum` `#derive` `#ns` `#as` `#deprecated` `#extern` `#project`) are `declaration` nodes and take a `,` just like bindings.
 - Inside a sugar: "a sequence of atoms, followed by a sequence starting with a binding" (`main` in `#ns(main f : 1 , g : 2)` and the bindings after it).
 - Brackets whose contents have the form `expr , body` become an `arm` node (a `#case` arm).
+- The `,` directly inside a namespace (and in single-source mode) only separates bindings, while the `,` inside an expression stacks the context (spec 0.28, D67). The grammar reads both with the same rule, and the tree is the same flat list of bindings: the difference is in the meaning (scopes), not in the syntax tree. `queries/locals.scm` gives scopes only to bindings inside expressions.
 
 ## Node types
 

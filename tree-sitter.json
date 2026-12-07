@@ -14,8 +14,8 @@
     }
   ],
   "metadata": {
-    "version": "0.27.2",
-    "description": "Grammar for Ranuncula (Draft 0.27), for highlighting, indentation and text objects in Helix and other editors",
+    "version": "0.28.0",
+    "description": "Grammar for Ranuncula (Draft 0.28), for highlighting, indentation and text objects in Helix and other editors",
     "links": {
       "repository": "https://github.com/rei78-4e/tree-sitter-ranuncula"
     }

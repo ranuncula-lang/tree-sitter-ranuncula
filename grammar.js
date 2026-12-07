@@ -1,7 +1,7 @@
 /**
  * @file The Ranuncula grammar, for highlighting, indentation, text objects and locals
  *
- * It targets the lexical rules and grammar of the language specification Draft 0.27. Tokenization follows
+ * It targets the lexical rules and grammar of the language specification Draft 0.28. Tokenization follows
  * the standard implementation Rana (src/lexer.ml in rei78-4e/tmep_lang).
  *
  * - Binding sequences (spec "Grammar"): the `,` of `binding , expr` is taken by "the innermost binding that has not
