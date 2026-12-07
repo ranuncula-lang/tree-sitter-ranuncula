@@ -1,10 +1,10 @@
 /**
  * @file The Ranuncula grammar, for highlighting, indentation, text objects and locals
  *
- * It targets the lexical rules and grammar of the language specification Draft 0.28. Tokenization follows
- * the standard implementation Rana (src/lexer.ml in rei78-4e/tmep_lang).
+ * It targets the lexical rules and grammar of the Ranuncula reference 0.1. Tokenization follows
+ * Rana (src/lexer.ml in ranuncula-lang/Ranuncula).
  *
- * - Binding sequences (spec "Grammar"): the `,` of `binding , expr` is taken by "the innermost binding that has not
+ * - Binding sequences (reference "Grammar"): the `,` of `binding , expr` is taken by "the innermost binding that has not
  *   yet taken a `,`". Preferring the LR shift (prec.right) gives exactly this rule.
  * - Sugars in binding position (#sum #derive #ns #as #deprecated #extern #project) take a `,` just like bindings.
  * - `(pattern , body)` (a #case arm) becomes an arm node.
@@ -22,7 +22,7 @@ const DELIM = String.raw`\s\\:,()#";`;
 const W = `[^${DELIM}]`;
 const WORD_REST = `${W}*`;
 
-// Number literals (spec "Number literals"). A single `_` may be placed between digits
+// Number literals (reference "Number literals"). A single `_` may be placed between digits
 const dec = '[0-9]+(_[0-9]+)*';
 const hex = '0x[0-9a-fA-F]+(_[0-9a-fA-F]+)*';
 const bin = '0b[01]+(_[01]+)*';

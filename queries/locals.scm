@@ -2,7 +2,7 @@
 ;
 ; Scopes:
 ; - The right-hand side of a binding (body). A binding inside an expression is visible in its right-hand side and in the following expressions of the same sequence
-;   (spec "Bindings": a binding's name is visible in its own right-hand side (recursion) and in the following body)
+;   (reference "Bindings": a binding's name is visible in its own right-hand side (recursion) and in the following body)
 ; - #case arms. Pattern variables are visible in the arm body
 ; - Parentheses containing bindings `(x : 1 , + x 1)`
 ; Namespace names (top-level definitions) are names outside any scope (the whole file), so they are not handled here.
