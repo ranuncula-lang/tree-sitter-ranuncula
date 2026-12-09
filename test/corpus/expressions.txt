@@ -1,0 +1,278 @@
+============================================================
+Application and pipeline
+============================================================
+
+r: xs
+  |> List.map (\x -> + x 1)
+  >> List.sum
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (operator)
+      (identifier)
+      (parenthesized
+        (expression
+          (lambda
+            (identifier)
+            (expression
+              (operator)
+              (identifier)
+              (integer)))))
+      (operator)
+      (identifier))))
+
+============================================================
+Lambda with typed and destructuring parameters
+============================================================
+
+f: \(x Num) (Pair a b) _ -> + x a
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (lambda
+        (parenthesized
+          (expression
+            (identifier)
+            (type_name)))
+        (parenthesized
+          (expression
+            (type_name)
+            (identifier)
+            (identifier)))
+        (wildcard)
+        (expression
+          (operator)
+          (identifier)
+          (identifier))))))
+
+============================================================
+Case with guards and list patterns
+============================================================
+
+g: \xs -> case xs
+  | [] -> 0
+  | [x] if (> x 0) -> x
+  | [x ..rest] -> + x (g rest)
+  | [..init last] -> last
+  | _ -> 0
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (lambda
+        (identifier)
+        (expression
+          (case
+            (expression
+              (identifier))
+            (arm
+              (pattern
+                (list))
+              (expression
+                (integer)))
+            (arm
+              (pattern
+                (list
+                  (identifier)))
+              (expression
+                (parenthesized
+                  (expression
+                    (operator)
+                    (identifier)
+                    (integer))))
+              (expression
+                (identifier)))
+            (arm
+              (pattern
+                (list
+                  (identifier)
+                  (spread
+                    (identifier))))
+              (expression
+                (operator)
+                (identifier)
+                (parenthesized
+                  (expression
+                    (identifier)
+                    (identifier)))))
+            (arm
+              (pattern
+                (list
+                  (spread
+                    (identifier))
+                  (identifier)))
+              (expression
+                (identifier)))
+            (arm
+              (pattern
+                (wildcard))
+              (expression
+                (integer)))))))))
+
+============================================================
+Block with unordered bindings
+============================================================
+
+v: {
+  y: + x 1
+  x: 2
+  * x y
+}
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (block
+        (block_body
+          (binding
+            (identifier)
+            (expression
+              (operator)
+              (identifier)
+              (integer)))
+          (binding
+            (identifier)
+            (expression
+              (integer)))
+          (expression
+            (operator)
+            (identifier)
+            (identifier)))))))
+
+============================================================
+Do block
+============================================================
+
+main: do {
+  line <- Io.read-line
+  n: String.length line
+  Io.println "{n}"
+}
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (do
+        (block_body
+          (bind_step
+            (identifier)
+            (expression
+              (identifier)))
+          (binding
+            (identifier)
+            (expression
+              (identifier)
+              (identifier)))
+          (expression
+            (identifier)
+            (string
+              (interpolation
+                (expression
+                  (identifier))))))))))
+
+============================================================
+Lists, maps and records
+============================================================
+
+a: [1 2
+    3]
+m: %{"a" 1 "b" 2}
+p: #record(User (name "rei") (age 20))
+q: #copy(User p (age 21))
+r: #re("a+b")
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (list
+        (integer)
+        (integer)
+        (integer))))
+  (binding
+    (identifier)
+    (expression
+      (map
+        (string
+          (string_content))
+        (integer)
+        (string
+          (string_content))
+        (integer))))
+  (binding
+    (identifier)
+    (expression
+      (record
+        (sugar_name)
+        (type_name)
+        (parenthesized
+          (expression
+            (identifier)
+            (string
+              (string_content))))
+        (parenthesized
+          (expression
+            (identifier)
+            (integer))))))
+  (binding
+    (identifier)
+    (expression
+      (record
+        (sugar_name)
+        (type_name)
+        (identifier)
+        (parenthesized
+          (expression
+            (identifier)
+            (integer))))))
+  (binding
+    (identifier)
+    (expression
+      (record
+        (sugar_name)
+        (string
+          (string_content))))))
+
+============================================================
+Type argument and holes
+============================================================
+
+e: empty @List
+size: _m Num -> Num
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (type_argument
+        (type_name))))
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (type_name)
+      (operator)
+      (type_name))))

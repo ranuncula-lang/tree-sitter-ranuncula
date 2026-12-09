@@ -1,9 +1,27 @@
-#ns(main
-  ;; comment
-  f : \ #(xs _) Num ,
-    total : + %2 1 ,
-    (pair a b) : g xs ,
-    #case(xs (cons x r , + x total)
-             (nil , 0)) ,
-  #sum(Shape : (sq Num) (rect Num Num))
-)
+; queries sample: indents, text objects and locals
+ns Main {
+  ;;; sum of a list
+  total: List Num -> Num
+  total: \xs -> case xs
+    | [] -> 0
+    | [x ..rest] -> + x (total rest)
+  type Shape:
+    | Square Num
+    | Rect Num Num
+    derive show
+  area: \(s Shape) -> {
+    k: 2
+    case s
+      | Square n -> * n n
+      | Rect w h -> * (* w h) k
+  }
+  xs: [1 2
+       3]
+  main: do {
+    line <- Io.read-line
+    Io.println line
+  }
+  piped: xs
+    |> List.map (\(x Num) -> + x 1)
+    |> List.sum
+}

@@ -1,29 +1,25 @@
-; Ranuncula indentation (for Helix). Follows the rules of rana fmt:
-; - After a line break inside brackets, the indent is the indent of the line that opened the bracket + 2. A `)` at the start of a line aligns with the line that opened the bracket
-; - Sugars with parallel elements align the second and later elements with the column of the first element
-;   (the value of #case, the constructor of #new and the original value of #copy come first, and alignment is with the element after them)
+; Ranuncula 0.2 indentation (for Helix). Follows the rules of rana fmt:
+; - Directly in a file, a namespace or `{ }`, a line that continues the previous one (`where`, `derive`, `deprecated`, `|>`, `>>`,
+;   `|`) is indented 2 more than the line it continues: the binding or definition is an indent node. Several indent nodes that
+;   start on the same line count once (Helix), so `f: \x -> case x` indents its arms once.
+; - Inside brackets, a line is indented 2 more than the line with the opening bracket. A closing bracket at the start of a line
+;   aligns with the line that opened it
+; - Inside `[ ]` and `%{ }`, when the first element is on the line of the opening bracket, the following elements align with it
 
 [
+  (binding)
+  (type_definition)
+  (alias_definition)
+  (bind_step)
+  (block_body)
+  (project)
+  (parenthesized)
   (list)
-  (sugar)
-  (declaration)
-  (fmt)
+  (map)
+  (record)
 ] @indent
 
-")" @outdent
+[")" "]" "}"] @outdent
 
-; Element sequences: #list #array #set #bytes #map #pipe #pipef #then #io
-((sugar
-  name: (sugar_name) @_name
-  .
-  (_) @anchor) @align
-  (#any-of? @_name "list" "array" "set" "bytes" "map" "pipe" "pipef" "then" "io"))
-
-; A value first, followed by the sequence: #case arms, #new #copy fields
-((sugar
-  name: (sugar_name) @_name
-  .
-  (_)
-  .
-  (_) @anchor) @align
-  (#any-of? @_name "case" "new" "copy"))
+((list . "[" . (_) @anchor) @align)
+((map . "%{" . (_) @anchor) @align)

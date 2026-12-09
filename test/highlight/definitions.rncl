@@ -1,47 +1,31 @@
-#ns(geo
-;; <- function.macro
-;;  ^ namespace
-  a : 1 ,
-;;^ function
-  b : "s" ,
-;;^ function
-;;    ^ string
-  c : #list(1) ,
-;;^ function
-  d : \ Num , %1 ,
-;;^ function
-;;    ^ punctuation.special
-;;      ^ type
-;;            ^ variable.parameter
-  e : (f 1) ,
-;;^ function
-  g : f 1 ,
-;;^ function
-  h : _x ,
-;;^ function
-;;    ^ variable.other.member.private
-  i : (-> Num Num) ,
-;;^ label
-;;     ^ type
-  j : geo.Shape ,
-;;^ label
-;;    ^ type
-  k : ((f)) ,
-;;^ function
-  l : 1.5e-3 ,
-;;^ function
-;;    ^ constant.numeric
-  m : \ #(p _) , p ,
-;;^ function
-;;      ^ punctuation.special
-;;          ^ variable.builtin
-  o : x;;c;;y ,
-;;^ function
-;;     ^ comment
-  ;;; doc
-;;^ comment.line.documentation
-  q : 0b1_0 ~0xff ,
-;;    ^ constant.numeric.integer
-;;          ^ constant.numeric.integer
-)
-;; <- punctuation.bracket
+project {
+; <- keyword
+  entry: Main.main
+; ^ variable.other.member
+}
+ns Main {
+; <- keyword
+;  ^ namespace
+  type Shape:
+; ^ keyword
+;      ^ type
+    | Circle Num
+;     ^ constructor
+    derive show
+;   ^ keyword
+  show@Shape: \_ -> "shape"
+; ^ function
+;     ^ punctuation.special
+;      ^ type
+;              ^ variable.builtin
+  _hidden: 1
+; ^ variable.other.member.private
+  main: do {
+;       ^ keyword
+    line <- Io.read-line
+;   ^ variable
+;        ^ operator
+    Io.println #copy(Main.Shape line)
+;              ^ function.macro
+  }
+}

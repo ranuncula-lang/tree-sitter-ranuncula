@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build the tree-sitter tests (test/corpus/reference_all.txt) from the code examples in the Ranuncula reference (docs/reference.typ).
+"""Build the tree-sitter tests (test/corpus/spec_examples.txt) from the code examples in the Ranuncula 0.2 syntax
+specification (docs/ranuncula-0.2-syntax.typ in the Ranuncula repository).
 
-  python3 scripts/gen_reference_examples.py <reference.typ> <rana>
+  python3 scripts/gen_spec_examples.py <ranuncula-0.2-syntax.typ> <rana>
 
 Only examples that rana fmt (Rana) accepts without a syntax error (readable in single-source mode) are included.
 Fragments such as type lists (which Rana cannot read either) are excluded. The expected trees are left empty;
@@ -28,6 +29,6 @@ for i, b in enumerate(blocks, 1):
     if r.returncode != 0:
         continue
     n += 1
-    out.append('=' * 60 + f'\nreference.typ code example {i}\n' + '=' * 60 + '\n\n' + src + '\n---\n\n(source_file)\n')
-open('test/corpus/reference_all.txt', 'w', encoding='utf-8').write('\n'.join(out))
+    out.append('=' * 60 + f'\nspecification code example {i}\n' + '=' * 60 + '\n\n' + src + '\n---\n\n(source_file)\n')
+open('test/corpus/spec_examples.txt', 'w', encoding='utf-8').write('\n'.join(out))
 print(f'{n} / {len(blocks)} examples')

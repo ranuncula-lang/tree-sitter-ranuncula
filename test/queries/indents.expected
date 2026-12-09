@@ -1,21 +1,35 @@
-capture: indent, start: (0, 0), end: (8, 1)
-capture: indent, start: (2, 8), end: (2, 15), text: `#(xs _)`
-capture: outdent, start: (2, 14), end: (2, 15), text: `)`
-capture: indent, start: (4, 4), end: (4, 14), text: `(pair a b)`
-capture: outdent, start: (4, 13), end: (4, 14), text: `)`
-capture: indent, start: (5, 4), end: (6, 23)
-capture: align, start: (5, 4), end: (6, 23)
-capture: _name, start: (5, 5), end: (5, 9), text: `case`
-capture: anchor, start: (5, 13), end: (5, 35), text: `(cons x r , + x total)`
-capture: indent, start: (5, 13), end: (5, 35), text: `(cons x r , + x total)`
-capture: outdent, start: (5, 34), end: (5, 35), text: `)`
-capture: indent, start: (6, 13), end: (6, 22), text: `(nil , 0)`
-capture: outdent, start: (6, 21), end: (6, 22), text: `)`
-capture: outdent, start: (6, 22), end: (6, 23), text: `)`
-capture: indent, start: (7, 2), end: (7, 39), text: `#sum(Shape : (sq Num) (rect Num Num))`
-capture: indent, start: (7, 15), end: (7, 23), text: `(sq Num)`
-capture: outdent, start: (7, 22), end: (7, 23), text: `)`
-capture: indent, start: (7, 24), end: (7, 38), text: `(rect Num Num)`
-capture: outdent, start: (7, 37), end: (7, 38), text: `)`
-capture: outdent, start: (7, 38), end: (7, 39), text: `)`
-capture: outdent, start: (8, 0), end: (8, 1), text: `)`
+capture: indent, start: (1, 8), end: (26, 1)
+capture: indent, start: (3, 2), end: (3, 24), text: `total: List Num -> Num`
+capture: indent, start: (4, 2), end: (6, 36)
+capture: indent, start: (5, 6), end: (5, 8), text: `[]`
+capture: outdent, start: (5, 7), end: (5, 8), text: `]`
+capture: indent, start: (6, 6), end: (6, 16), text: `[x ..rest]`
+capture: align, start: (6, 6), end: (6, 16), text: `[x ..rest]`
+capture: anchor, start: (6, 7), end: (6, 8), text: `x`
+capture: outdent, start: (6, 15), end: (6, 16), text: `]`
+capture: indent, start: (6, 24), end: (6, 36), text: `(total rest)`
+capture: outdent, start: (6, 35), end: (6, 36), text: `)`
+capture: indent, start: (7, 2), end: (10, 15)
+capture: indent, start: (11, 2), end: (16, 3)
+capture: indent, start: (11, 9), end: (11, 18), text: `(s Shape)`
+capture: outdent, start: (11, 17), end: (11, 18), text: `)`
+capture: indent, start: (11, 22), end: (16, 3)
+capture: indent, start: (12, 4), end: (12, 8), text: `k: 2`
+capture: indent, start: (15, 22), end: (15, 29), text: `(* w h)`
+capture: outdent, start: (15, 28), end: (15, 29), text: `)`
+capture: outdent, start: (16, 2), end: (16, 3), text: `}`
+capture: indent, start: (17, 2), end: (18, 9)
+capture: indent, start: (17, 6), end: (18, 9)
+capture: align, start: (17, 6), end: (18, 9)
+capture: anchor, start: (17, 7), end: (17, 8), text: `1`
+capture: outdent, start: (18, 8), end: (18, 9), text: `]`
+capture: indent, start: (19, 2), end: (22, 3)
+capture: indent, start: (19, 11), end: (22, 3)
+capture: indent, start: (20, 4), end: (20, 24), text: `line <- Io.read-line`
+capture: outdent, start: (22, 2), end: (22, 3), text: `}`
+capture: indent, start: (23, 2), end: (25, 15)
+capture: indent, start: (24, 16), end: (24, 35), text: `(\(x Num) -> + x 1)`
+capture: indent, start: (24, 18), end: (24, 25), text: `(x Num)`
+capture: outdent, start: (24, 24), end: (24, 25), text: `)`
+capture: outdent, start: (24, 34), end: (24, 35), text: `)`
+capture: outdent, start: (26, 0), end: (26, 1), text: `}`

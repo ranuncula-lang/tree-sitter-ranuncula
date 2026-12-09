@@ -1,0 +1,282 @@
+============================================================
+Bindings with type and value
+============================================================
+
+fact: Num -> Num
+fact: \n -> case n
+  | 0 -> 1
+  | n if (< 0 n) -> * n (fact (- n 1))
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (type_name)
+      (operator)
+      (type_name)))
+  (binding
+    (identifier)
+    (expression
+      (lambda
+        (identifier)
+        (expression
+          (case
+            (expression
+              (identifier))
+            (arm
+              (pattern
+                (integer))
+              (expression
+                (integer)))
+            (arm
+              (pattern
+                (identifier))
+              (expression
+                (parenthesized
+                  (expression
+                    (operator)
+                    (integer)
+                    (identifier))))
+              (expression
+                (operator)
+                (identifier)
+                (parenthesized
+                  (expression
+                    (identifier)
+                    (parenthesized
+                      (expression
+                        (operator)
+                        (identifier)
+                        (integer)))))))))))))
+
+============================================================
+Where clause
+============================================================
+
+show-all: List a -> Text
+  where a has show
+eq-all: List a -> Bool where a has = show
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (type_name)
+      (identifier)
+      (operator)
+      (type_name))
+    (where_clause
+      (identifier)
+      (identifier)))
+  (binding
+    (identifier)
+    (expression
+      (type_name)
+      (identifier)
+      (operator)
+      (type_name))
+    (where_clause
+      (identifier)
+      (operator)
+      (identifier))))
+
+============================================================
+Type definition with derive
+============================================================
+
+type Shape:
+  | Circle Num
+  | Rect Num Num
+  derive show eq
+
+---
+
+(source_file
+  (type_definition
+    (type_name)
+    (constructor
+      (constructor_name)
+      (type_name))
+    (constructor
+      (constructor_name)
+      (type_name)
+      (type_name))
+    (derive_clause
+      (identifier)
+      (identifier))))
+
+============================================================
+Type with parameters and alias
+============================================================
+
+type Tree a:
+  | Leaf
+  | Node (Tree a) a (Tree a)
+alias Point: Pair Num Num
+
+---
+
+(source_file
+  (type_definition
+    (type_name)
+    (identifier)
+    (constructor
+      (constructor_name))
+    (constructor
+      (constructor_name)
+      (parenthesized
+        (expression
+          (type_name)
+          (identifier)))
+      (identifier)
+      (parenthesized
+        (expression
+          (type_name)
+          (identifier)))))
+  (alias_definition
+    (type_name)
+    (expression
+      (type_name)
+      (type_name)
+      (type_name))))
+
+============================================================
+Namespace and alias
+============================================================
+
+ns Geo {
+  pi: 3.14159
+  ns Shapes {
+    unit: 1
+  }
+}
+ns G: Geo.Shapes
+
+---
+
+(source_file
+  (namespace
+    (namespace_name)
+    (block_body
+      (binding
+        (identifier)
+        (expression
+          (rational)))
+      (namespace
+        (namespace_name)
+        (block_body
+          (binding
+            (identifier)
+            (expression
+              (integer)))))))
+  (namespace_alias
+    (namespace_name)
+    (namespace_name)))
+
+============================================================
+Project
+============================================================
+
+project {
+  entry: Main.main
+  spec: 0.2
+}
+
+---
+
+(source_file
+  (project
+    (project_item
+      (property)
+      (expression
+        (identifier)))
+    (project_item
+      (property)
+      (expression
+        (rational)))))
+
+============================================================
+Implementation for a type
+============================================================
+
+show@Point: \p -> "point"
+
+---
+
+(source_file
+  (binding
+    (implementation_name
+      (identifier)
+      (type_argument
+        (type_name)))
+    (expression
+      (lambda
+        (identifier)
+        (expression
+          (string
+            (string_content)))))))
+
+============================================================
+Deprecated
+============================================================
+
+old: 1
+  deprecated "use new"
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (integer))
+    (deprecated_clause
+      (string
+        (string_content)))))
+
+============================================================
+Destructuring binding
+============================================================
+
+(Pair a b): Pair 1 2
+
+---
+
+(source_file
+  (binding
+    (parenthesized
+      (expression
+        (type_name)
+        (identifier)
+        (identifier)))
+    (expression
+      (type_name)
+      (integer)
+      (integer))))
+
+============================================================
+Extern
+============================================================
+
+now: Num
+now: extern "time" "now"
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (type_name)))
+  (binding
+    (identifier)
+    (expression
+      (extern
+        (string
+          (string_content))
+        (string
+          (string_content))))))

@@ -1,183 +1,209 @@
 /**
  * @file The Ranuncula grammar, for highlighting, indentation, text objects and locals
  *
- * It targets the lexical rules and grammar of the Ranuncula reference 0.1. Tokenization follows
- * Rana (src/lexer.ml in ranuncula-lang/Ranuncula).
+ * It targets Ranuncula 0.2 (docs/ranuncula-0.2-syntax.typ in ranuncula-lang/Ranuncula). Tokenization follows
+ * Rana (src/lexer.ml).
  *
- * - Binding sequences (reference "Grammar"): the `,` of `binding , expr` is taken by "the innermost binding that has not
- *   yet taken a `,`". Preferring the LR shift (prec.right) gives exactly this rule.
- * - Sugars in binding position (#sum #derive #ns #as #deprecated #extern #project) take a `,` just like bindings.
- * - `(pattern , body)` (a #case arm) becomes an arm node.
- * - Inside a sugar: "a sequence of atoms, followed by a sequence starting with a binding" (`#ns(main f : 1 , g : 2)` etc.).
+ * - Line breaks: directly in a file, `ns { }`, `{ }` and `do { }` a line break separates bindings (lines). Inside `( )`, `[ ]`,
+ *   `%{ }` and the `#record(` family a line break is whitespace. The external scanner (src/scanner.c) produces the separating
+ *   `_newline` only where the grammar expects one, and not before a line that continues the previous one (a line starting with
+ *   `where`, `derive`, `deprecated`, `|>`, `>>` or `|`) or before a closing bracket.
+ * - The right side of a binding is not classified (type annotation or value): both are parsed as an expression, where `->` of
+ *   a type is an operator. Names whose last part starts with an uppercase letter are type_name nodes.
  * - It has no meaning such as type checking. It also accepts some inputs that Rana rejects as syntax errors.
  */
 
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-// Characters that separate tokens: whitespace (4 kinds), the symbols `\ : , ( ) #`, `"`, `;` (D60: `;` cannot be part of a name)
-const DELIM = String.raw`\s\\:,()#";`;
+// Characters that end a word: whitespace, brackets, `"`, `;`, `,`, `:`, `\`, `@`
+const D = String.raw`\s()\[\]{}";,:\\@`;
 
-// Words such as names: a sequence of non-separator characters
-const W = `[^${DELIM}]`;
-const WORD_REST = `${W}*`;
-
-// Number literals (reference "Number literals"). A single `_` may be placed between digits
+// Number literals. A single `_` may be placed between digits
 const dec = '[0-9]+(_[0-9]+)*';
 const hex = '0x[0-9a-fA-F]+(_[0-9a-fA-F]+)*';
 const bin = '0b[01]+(_[01]+)*';
-// Negative sign: `-` and `~` (same meaning; D45)
-const neg = '[-~]?';
+const neg = '-?';
+// Symbol characters that operator names are made of (a word starting with them and then a letter, such as ?a or -x, is an identifier)
+const SYM = String.raw`!$%&*+\-/<=>?^|~`;
 
 module.exports = grammar({
   name: 'ranuncula',
 
-  // Only 4 whitespace characters (space, tab, line feed, carriage return)
-  extras: $ => [/[ \t\r\n]/, $.comment, $.doc_comment],
+  externals: $ => [$._newline, $._error_sentinel],
 
-  // Token choice: no precedences; the longest match wins (`1abc` is invalid_number, `_x` is identifier).
-  // On equal length, the rule written earlier below wins (`0xff` is integer, `%1` is positional)
+  // Whitespace (4 characters), comments and `,` (a separator with no meaning of its own)
+  extras: $ => [/[ \t\r\n]/, $.comment, $.doc_comment, ','],
 
-  // Atoms usable as binding names (identifiers, destructuring parentheses) are decided by the following `:`
-  conflicts: $ => [],
+  word: $ => $.identifier,
 
-  supertypes: $ => [],
+  conflicts: $ => [
+    [$.implementation_name, $._atom],
+  ],
 
   rules: {
     // A leading `#!` line is a comment (D50)
-    source_file: $ => seq(optional($.shebang), optional($._block)),
+    source_file: $ => seq(optional($.shebang), optional($._lines)),
     shebang: _ => token(/#![^\n]*/),
 
-    // A binding sequence. It ends with an expression or a binding (a sequence of namespace items ends with a binding)
-    _block: $ => choice(
-      prec.right(1, seq($._binding_like, ',', optional($._block))),
-      $._binding_like,
+    // Lines separated by line breaks
+    _lines: $ => choice(
+      seq($._newline, optional($._lines)),
+      seq($._line, optional(seq($._newline, optional($._lines)))),
+    ),
+
+    _line: $ => choice(
+      $.binding,
+      $.type_definition,
+      $.alias_definition,
+      $.namespace,
+      $.namespace_alias,
+      $.project,
+      $.bind_step,
       $.expression,
     ),
 
-    // A sequence starting with a binding (after the atoms inside a sugar)
-    _chain: $ => choice(
-      prec.right(1, seq($._binding_like, ',', optional($._block))),
-      $._binding_like,
-    ),
-
-    _binding_like: $ => choice($.binding, $.parameters, $.declaration),
-
-    // name : expr. A destructuring pattern (parentheses) may be written in the name position
+    // name: value. The name may be an operator, `name @Type` (an implementation), `_` or a destructuring pattern in parentheses
     binding: $ => prec.right(seq(
-      field('name', choice($.identifier, $.list, $.reserved)),
+      field('name', choice($.identifier, $.operator, $.wildcard, $.parenthesized, $.implementation_name)),
       ':',
-      optional(field('value', $.body)),
+      optional(field('value', $.expression)),
+      repeat(choice($.where_clause, $.deprecated_clause)),
+    )),
+    implementation_name: $ => seq(field('name', choice($.identifier, $.operator)), $.type_argument),
+
+    // where a has show eq (a continuation line of a type annotation)
+    where_clause: $ => prec.right(seq('where', repeat1(choice($.identifier, $.type_name, $.operator, 'has')))),
+    deprecated_clause: $ => seq('deprecated', $.string),
+
+    // type Name params: Ctor fields | Ctor fields ...  (with optional `derive` and `deprecated` lines)
+    type_definition: $ => prec.right(seq(
+      'type',
+      field('name', $.type_name),
+      repeat($.identifier),
+      ':',
+      optional('|'),
+      $.constructor,
+      repeat(seq('|', $.constructor)),
+      repeat(choice($.derive_clause, $.deprecated_clause)),
+    )),
+    constructor: $ => prec.right(seq(field('name', alias($.type_name, $.constructor_name)), repeat(choice($.type_name, $.identifier, $.parenthesized)))),
+    derive_clause: $ => prec.right(seq('derive', repeat1(choice($.identifier, $.operator)))),
+
+    alias_definition: $ => prec.right(seq(
+      'alias',
+      field('name', $.type_name),
+      repeat($.identifier),
+      ':',
+      $.expression,
+      repeat($.deprecated_clause),
     )),
 
-    // The right-hand side of a binding and the body of an arm (binding sequences). These are the scopes of locals
-    body: $ => $._block,
-
-    // \ types... (lambda parameters)
-    parameters: $ => seq($.lambda, repeat($._atom)),
-
-    // Sugars in binding position: #sum #derive #ns #as #deprecated #extern #project
-    declaration: $ => seq(
-      '#',
-      field('name', alias(token.immediate(choice('sum', 'derive', 'ns', 'as', 'deprecated', 'extern', 'project')), $.sugar_name)),
-      token.immediate('('),
-      repeat($._atom),
-      optional($._chain),
-      ')',
+    namespace: $ => seq('ns', field('name', alias($.type_name, $.namespace_name)), $.block_body),
+    namespace_alias: $ => seq('ns', field('name', alias($.type_name, $.namespace_name)), ':', field('target', alias($.type_name, $.namespace_name))),
+    // project { entry: Main.main  spec: 0.2 }: settings, one per line
+    project: $ => seq('project', '{', optional($._project_lines), '}'),
+    _project_lines: $ => choice(
+      seq($._newline, optional($._project_lines)),
+      seq($.project_item, optional(seq($._newline, optional($._project_lines)))),
     ),
+    project_item: $ => seq(field('name', alias($.identifier, $.property)), ':', optional(field('value', $.expression))),
 
-    // Function application (a sequence of atoms)
-    expression: $ => repeat1($._atom),
+    // { lines }: the body of ns, project, a block and do
+    block_body: $ => seq('{', optional($._lines), '}'),
+
+    // x <- e (a step of do { })
+    bind_step: $ => seq(field('name', choice($.identifier, $.wildcard)), '<-', $.expression),
+
+    // Function application (a sequence of atoms), optionally ending with a lambda, case, do or extern
+    expression: $ => prec.right(choice(
+      seq(repeat1($._atom), optional($._tail)),
+      $._tail,
+    )),
+    _tail: $ => choice($.lambda, $.case, $.do, $.extern),
+
+    lambda: $ => prec.right(seq('\\', repeat1($._parameter), '->', optional(field('body', $.expression)))),
+    _parameter: $ => choice($.identifier, $.wildcard, $.parenthesized),
+
+    // case e | pattern -> body | ... . An arm may have a guard `if e`
+    case: $ => prec.right(seq('case', optional(field('subject', $.expression)), repeat1($.arm))),
+    arm: $ => prec.right(seq(
+      '|',
+      field('pattern', $.pattern),
+      optional(seq('if', field('guard', $.expression))),
+      '->',
+      optional(field('body', $.expression)),
+    )),
+    pattern: $ => repeat1($._atom),
+
+    do: $ => seq('do', $.block_body),
+    extern: $ => prec.right(seq('extern', repeat($.string))),
 
     _atom: $ => choice(
+      $.parenthesized,
       $.list,
-      $.fmt,
-      $.sugar,
+      $.map,
+      $.block,
+      $.record,
       $.string,
       $.integer,
       $.rational,
       $.float,
+      $.version,
       $.invalid_number,
-      $.positional,
-      $.reserved,
+      $.type_argument,
+      $.spread,
+      $.wildcard,
+      $.type_name,
+      $.operator,
       $.identifier,
     ),
 
-    // The `\` of a lambda
-    lambda: _ => '\\',
+    parenthesized: $ => seq('(', optional($.expression), ')'),
+    list: $ => seq('[', repeat($._atom), ']'),
+    map: $ => seq('%{', repeat($._atom), '}'),
+    block: $ => $.block_body,
+    // #record( #copy( #re(
+    record: $ => seq(field('name', alias(choice('#record(', '#copy(', '#re('), $.sugar_name)), repeat($._atom), ')'),
+    // @Type after a name with per-type implementations
+    type_argument: $ => seq('@', choice($.type_name, $.identifier, $.parenthesized)),
+    // ..rest in a list pattern
+    spread: $ => seq('..', choice($.identifier, $.wildcard)),
+    wildcard: _ => '_',
 
-    // ( ... ) and #case arms (pattern , body)
-    list: $ => seq('(', optional(choice($._block, $.arm)), ')'),
-    arm: $ => seq(field('pattern', $.expression), ',', optional(field('body', $.body))),
-
-    // #name( ... ) and #( ... ). No whitespace is allowed between `#`, the name and `(`
-    sugar: $ => seq(
-      '#',
-      optional(field('name', alias(token.immediate(new RegExp(`[^${DELIM}]+`)), $.sugar_name))),
-      token.immediate('('),
-      repeat($._atom),
-      optional($._chain),
-      ')',
-    ),
-    // #fmt("... {name} ..."). A {name} inside the string becomes an interpolation node (D41). The parentheses hold a single string literal
-    fmt: $ => seq(
-      '#',
-      field('name', alias(token.immediate('fmt'), $.sugar_name)),
-      token.immediate('('),
-      optional($.fmt_string),
-      ')',
-    ),
-    fmt_string: $ => seq(
-      '"',
-      repeat(choice($.fmt_content, $.escape_sequence, $.brace_escape, $.interpolation)),
-      token.immediate('"'),
-    ),
-    fmt_content: _ => token.immediate(prec(1, /[^"\\{}]+/)),
-    // {{ and }} are the characters { and }
-    brace_escape: _ => token.immediate(choice('{{', '}}')),
-    interpolation: $ => seq(
-      token.immediate('{'),
-      optional(alias(token.immediate(new RegExp(`[^${DELIM}{}]+`)), $.identifier)),
-      token.immediate('}'),
-    ),
-
-    // Strings. Escapes are separate nodes
+    // Strings. Escapes and `{ }` interpolations are separate nodes. `}` outside an interpolation is an ordinary character
     string: $ => seq(
       '"',
-      repeat(choice($.string_content, $.escape_sequence)),
+      repeat(choice($.string_content, $.escape_sequence, $.interpolation)),
       token.immediate('"'),
     ),
-    string_content: _ => token.immediate(prec(1, /[^"\\]+/)),
-    escape_sequence: _ => token.immediate(seq('\\', choice(/[ntr"\\]/, /u\{[0-9a-fA-F]{1,6}\}/))),
+    string_content: _ => token.immediate(prec(1, /[^"\\{]+/)),
+    escape_sequence: _ => token.immediate(seq('\\', choice(/[ntr"\\{]/, /u\{[0-9a-fA-F]{1,6}\}/))),
+    // The inside of an interpolation is a block: bindings and line breaks, then the last expression (A26)
+    interpolation: $ => seq(token.immediate('{'), optional($._lines), '}'),
 
-    // Integers: decimal, hexadecimal (0x), binary (0b). Directly after `-` or `~` they are negative
+    // Integers: decimal, hexadecimal (0x), binary (0b). Directly after `-` they are negative
     integer: _ => token(new RegExp(`${neg}(${hex}|${bin}|${dec})`)),
-
-    // Num decimals, exponent notation and fractions (D61: exact numbers without f). `e` is lower case only; `+` is not allowed.
-    // A fraction joins decimal integers with `/` (no whitespace in between)
+    // Num decimals, exponent notation and fractions
     rational: _ => token(new RegExp(`${neg}${dec}((\\.${dec})(e-?${dec})?|e-?${dec}|/${dec})`)),
-
-    // Float: the suffix `f` after a decimal integer, decimal or exponent notation (D61). Not allowed on hexadecimal, binary or fractions
+    // Float: the suffix `f`
     float: _ => token(new RegExp(`${neg}${dec}((\\.${dec})(e-?${dec})?|e-?${dec})?f`)),
+    // The version form 0.2.1 (only the value of `spec` in project { })
+    version: _ => token(/[0-9]+\.[0-9]+\.[0-9]+/),
+    // Words that start with a digit (or `-` and a digit) but are not a number (a syntax error in Rana)
+    invalid_number: _ => token(new RegExp(`${neg}[0-9][^${D}]*`)),
 
-    // Words that start with a digit (or `-` or `~` and a digit) but are not a number (a syntax error in Rana)
-    invalid_number: _ => token(new RegExp(`${neg}[0-9]${WORD_REST}`)),
-
-    // %n: the n-th parameter of a lambda
-    positional: _ => token(/%[1-9][0-9]*/),
-
-    // _ (a reserved symbol)
-    reserved: _ => '_',
-
-    // Names: words that do not start with a digit and do not have a digit right after `-` or `~` (`-`, `->`, `~` are names)
-    identifier: _ => token(new RegExp(
-      `([-~]|[-~][^${DELIM}0-9]${WORD_REST}|[^${DELIM}\\-~0-9]${WORD_REST})`,
-    )),
+    // Names. A name whose last `.`-separated part starts with an uppercase letter (a type, constructor or namespace,
+    // such as Maybe or People.User) is a type_name; other names (x, List.map, even?) are identifiers
+    type_name: _ => token(new RegExp(`([A-Z][^${D}.]*\\.)*[A-Z][^${D}.]*`)),
+    // (a lowercase letter, `_`, a symbol or a non-ASCII character first; not a digit, and not a digit right after `-`)
+    identifier: _ => token(new RegExp(`([A-Z][^${D}.]*\\.)*([^${D}A-Z0-9.#${SYM}][^${D}]*|[${SYM}][${SYM}.]*[^${D}0-9.${SYM}][^${D}]*)`)),
+    // Operator names: words of symbol characters only, such as + -> |> >> = <= ~ (a word such as ?a or -x is an identifier)
+    operator: _ => token(new RegExp(`[${SYM}][${SYM}.]*`)),
 
     // From `;;;` to the end of the line (a documentation comment; picked up by rana doc)
     doc_comment: _ => token(prec(1, /;;;[^\n]*/)),
-
-    // From `;` outside strings to the end of the line (D60)
+    // From `;` outside strings to the end of the line
     comment: _ => token(/;[^\n]*/),
   },
 });

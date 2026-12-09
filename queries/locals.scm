@@ -1,52 +1,64 @@
-; Ranuncula locals (for Helix)
+; Ranuncula 0.2 locals (for Helix)
 ;
-; Scopes:
-; - The right-hand side of a binding (body). A binding inside an expression is visible in its right-hand side and in the following expressions of the same sequence
-;   (reference "Bindings": a binding's name is visible in its own right-hand side (recursion) and in the following body)
-; - #case arms. Pattern variables are visible in the arm body
-; - Parentheses containing bindings `(x : 1 , + x 1)`
-; Namespace names (top-level definitions) are names outside any scope (the whole file), so they are not handled here.
+; Scopes: a lambda, a case arm, a block `{ }` and `do { }`. Bindings in a block are visible in the whole block (the order does not
+; matter; A1), parameters in the lambda, pattern variables in the arm, and `x <-` in the rest of the do block.
+; Names directly in a file or a namespace are visible everywhere, so they are not handled here.
 
-(body) @local.scope
+(lambda) @local.scope
 (arm) @local.scope
-((list
-  (binding)) @local.scope)
+(block) @local.scope
+(do) @local.scope
 
-; Bindings inside expressions (only bindings in right-hand sides and parentheses; definitions directly in a namespace are excluded)
-(body
-  (binding
-    name: (identifier) @local.definition.variable))
-(list
-  (binding
-    name: (identifier) @local.definition.variable))
+; Bindings in a block and in do { }
+(block
+  (block_body
+    (binding
+      name: (identifier) @local.definition.variable)))
+(do
+  (block_body
+    (binding
+      name: (identifier) @local.definition.variable)))
+(bind_step
+  name: (identifier) @local.definition.variable)
 
-; Destructuring bindings `(constructor variable...) : expr`
+; Destructuring bindings `(Constructor x y): value` (the names after the constructor)
 (binding
-  name: (list
+  name: (parenthesized
     (expression
-      .
-      (identifier)
       (identifier) @local.definition.variable)))
 
-; Named lambda parameters `\ #(name type) ,`
-(parameters
-  (sugar
-    !name
-    .
-    (identifier) @local.definition.variable.parameter))
+; Lambda parameters: `\x y`, `\(x Num)` and destructuring `\(Pair a b)`
+(lambda
+  (identifier) @local.definition.variable.parameter)
+(lambda
+  (parenthesized
+    (expression
+      .
+      (identifier) @local.definition.variable.parameter)))
+(lambda
+  (parenthesized
+    (expression
+      .
+      (type_name)
+      (identifier) @local.definition.variable.parameter)))
 
-; Variables in #case patterns (names after the constructor, including nested patterns)
+; Variables in case patterns (also inside constructor patterns, lists and `..rest`)
 (arm
-  pattern: (expression
-    .
-    (identifier)
+  pattern: (pattern
     (identifier) @local.definition.variable))
 (arm
-  pattern: (expression
-    (list
+  pattern: (pattern
+    (parenthesized
       (expression
-        .
-        (identifier)
+        (identifier) @local.definition.variable))))
+(arm
+  pattern: (pattern
+    (list
+      (identifier) @local.definition.variable)))
+(arm
+  pattern: (pattern
+    (list
+      (spread
         (identifier) @local.definition.variable))))
 
 (identifier) @local.reference

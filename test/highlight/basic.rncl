@@ -1,46 +1,23 @@
-;;; A documentation comment
-;; <- comment.line.documentation
-#ns(main
-;; <- function.macro
-;;  ^ namespace
-  fact : -> Num Num ,
-;;^ label
-;;       ^ type
-;;          ^ type
-;;                  ^ punctuation.delimiter
-  fact : \ _ , if (= %1 0) 1 (* %1 (fact (- %1 1))) ,
-;;^ function
-;;     ^ punctuation.delimiter
-;;       ^ punctuation.special
-;;         ^ variable.builtin
-;;                   ^ variable.parameter
-;;                      ^ constant.numeric.integer
-;;                ^ punctuation.bracket
-  m : (Maybe Num) ,
-;;^ label
-;;     ^ type
-  x : #list(0xff 1.5e-3 ~2 "a\n") ,
-;;^ function
-;;    ^ function.macro
-;;          ^ constant.numeric.integer
-;;               ^ constant.numeric
-;;                      ^ constant.numeric.integer
-;;                         ^ string
-;;                           ^ constant.character.escape
-  f : \ Num , + %1 1 , ; argument Num
-;;      ^ type
-;;                     ^ comment
-;;                              ^ comment
-  _sq : \ Num , * %1 %1 ,
-;;^ variable.other.member.private
-  g : \ #(m _) , _sq m ,
-;;      ^ punctuation.special
-;;               ^ variable.other.member.private
-  #sum(Shape : (rect (w Float))) ,
-;;     ^ type
-;;           ^ punctuation.delimiter
-;;             ^ punctuation.bracket
-;;                      ^ type
-  main : geo.Shape
-;;       ^ type
-)
+#!/usr/bin/env rana
+; <- comment
+;;; Factorial
+; <- comment.line.documentation
+fact: Num -> Num
+; <- function
+;   ^ punctuation.delimiter
+;     ^ type
+;         ^ operator
+fact: \n -> case n
+;     ^ punctuation.special
+;      ^ variable.parameter
+;           ^ keyword
+  | 0 -> 1
+; ^ punctuation.delimiter
+;   ^ constant.numeric.integer
+  | n if (< 0 n) -> * n (fact (- n 1))
+;     ^ keyword
+;         ^ operator
+msg: "fact is {fact 5}\n"
+;    ^ string
+;             ^ punctuation.special
+;                     ^ constant.character.escape
