@@ -9,7 +9,7 @@ capture: function.inside, start: (4, 9), end: (6, 36)
 capture: parameter.inside, start: (4, 10), end: (4, 12), text: `xs`
 capture: parameter.around, start: (4, 10), end: (4, 12), text: `xs`
 capture: function.around, start: (4, 9), end: (6, 36)
-capture: function.inside, start: (4, 16), end: (6, 36)
+capture: function.inside, start: (4, 14), end: (6, 36)
 capture: entry.around, start: (5, 4), end: (5, 13), text: `| [] -> 0`
 capture: entry.inside, start: (5, 12), end: (5, 13), text: `0`
 capture: entry.around, start: (6, 4), end: (6, 36), text: `| [x ..rest] -> + x (total rest)`
@@ -23,7 +23,7 @@ capture: function.inside, start: (11, 8), end: (16, 3)
 capture: parameter.inside, start: (11, 9), end: (11, 18), text: `(s Shape)`
 capture: parameter.around, start: (11, 9), end: (11, 18), text: `(s Shape)`
 capture: function.around, start: (11, 8), end: (16, 3)
-capture: function.inside, start: (11, 22), end: (16, 3)
+capture: function.inside, start: (11, 20), end: (16, 3)
 capture: function.around, start: (12, 4), end: (12, 8), text: `k: 2`
 capture: function.inside, start: (12, 7), end: (12, 8), text: `2`
 capture: entry.around, start: (14, 6), end: (14, 25), text: `| Square n -> * n n`
@@ -36,7 +36,21 @@ capture: function.around, start: (19, 2), end: (22, 3)
 capture: function.inside, start: (19, 8), end: (22, 3)
 capture: function.around, start: (23, 2), end: (25, 15)
 capture: function.inside, start: (23, 9), end: (25, 15)
-capture: parameter.inside, start: (24, 18), end: (24, 25), text: `(x Num)`
-capture: parameter.around, start: (24, 18), end: (24, 25), text: `(x Num)`
-capture: function.around, start: (24, 17), end: (24, 34), text: `\(x Num) -> + x 1`
-capture: function.inside, start: (24, 29), end: (24, 34), text: `+ x 1`
+capture: parameter.inside, start: (24, 13), end: (24, 20), text: `(x Num)`
+capture: parameter.around, start: (24, 13), end: (24, 20), text: `(x Num)`
+capture: function.around, start: (24, 12), end: (24, 27), text: `\(x Num). + x 1`
+capture: function.inside, start: (24, 22), end: (24, 27), text: `+ x 1`
+capture: function.around, start: (27, 4), end: (27, 18), text: `ask: Unit -> a`
+capture: function.inside, start: (27, 9), end: (27, 18), text: `Unit -> a`
+capture: function.around, start: (29, 2), end: (31, 17)
+capture: function.inside, start: (29, 13), end: (31, 17)
+capture: parameter.inside, start: (29, 14), end: (29, 15), text: `v`
+capture: parameter.around, start: (29, 14), end: (29, 15), text: `v`
+capture: parameter.inside, start: (29, 16), end: (29, 17), text: `c`
+capture: parameter.around, start: (29, 16), end: (29, 17), text: `c`
+capture: function.around, start: (29, 13), end: (31, 17)
+capture: function.inside, start: (29, 19), end: (31, 17)
+capture: entry.around, start: (30, 4), end: (30, 27), text: `| Ask.ask _ -> resume v`
+capture: entry.inside, start: (30, 19), end: (30, 27), text: `resume v`
+capture: entry.around, start: (31, 4), end: (31, 17), text: `| pure x -> x`
+capture: entry.inside, start: (31, 16), end: (31, 17), text: `x`

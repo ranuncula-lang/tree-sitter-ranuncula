@@ -13,7 +13,7 @@ ns Main {
 ;     ^ constructor
     derive show
 ;   ^ keyword
-  show@Shape: \_ -> "shape"
+  show@Shape: \_. "shape"
 ; ^ function
 ;     ^ punctuation.special
 ;      ^ type
@@ -28,4 +28,17 @@ ns Main {
     Io.println #copy(Main.Shape line)
 ;              ^ function.macro
   }
+  effect Ask a {
+; ^ keyword
+;        ^ type
+    ask: Unit -> a
+;   ^ function
+  }
+  with-name: \v c. handle c
+;                   ^ keyword
+    | Ask.ask _ -> resume v
+;     ^ function
+;                  ^ keyword
+    | pure x -> x
+;     ^ keyword
 }

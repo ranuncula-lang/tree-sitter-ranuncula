@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build the tree-sitter tests (test/corpus/spec_examples.txt) from the code examples in the Ranuncula 0.2 syntax
-specification (docs/ranuncula-0.2-syntax.typ in the Ranuncula repository).
+"""Build the tree-sitter tests (test/corpus/spec_examples.txt) from the code examples in the Ranuncula 0.4
+specification (docs/ranuncula-0.4-spec.typ in the Ranuncula repository).
 
-  python3 scripts/gen_spec_examples.py <ranuncula-0.2-syntax.typ> <rana>
+  python3 scripts/gen_spec_examples.py <ranuncula-0.4-spec.typ> <rana>
 
 Only examples that rana fmt (Rana) accepts without a syntax error (readable in single-source mode) are included.
 Fragments such as type lists (which Rana cannot read either) are excluded. The expected trees are left empty;

@@ -3,7 +3,7 @@ Bindings with type and value
 ============================================================
 
 fact: Num -> Num
-fact: \n -> case n
+fact: \n. case n
   | 0 -> 1
   | n if (< 0 n) -> * n (fact (- n 1))
 
@@ -183,7 +183,7 @@ Project
 
 project {
   entry: Main.main
-  spec: 0.2
+  spec: 0.4
 }
 
 ---
@@ -203,7 +203,7 @@ project {
 Implementation for a type
 ============================================================
 
-show@Point: \p -> "point"
+show@Point: \p. "point"
 
 ---
 
@@ -280,3 +280,51 @@ now: extern "time" "now"
           (string_content))
         (string
           (string_content))))))
+
+============================================================
+Effect definition and handler
+============================================================
+
+effect Ask a {
+  ask: Unit -> a
+}
+with-name: \v c. handle c
+  | Ask.ask _ -> resume v
+  | pure x -> x
+
+---
+
+(source_file
+  (effect_definition
+    (type_name)
+    (identifier)
+    (block_body
+      (binding
+        (identifier)
+        (expression
+          (type_name)
+          (operator)
+          (identifier)))))
+  (binding
+    (identifier)
+    (expression
+      (lambda
+        (identifier)
+        (identifier)
+        (expression
+          (handle
+            (expression
+              (identifier))
+            (handler_arm
+              (identifier)
+              (pattern
+                (wildcard))
+              (expression
+                (resume
+                  (identifier))))
+            (handler_arm
+              (identifier)
+              (pattern
+                (identifier))
+              (expression
+                (identifier)))))))))

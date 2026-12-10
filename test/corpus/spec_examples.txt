@@ -2,45 +2,18 @@
 specification code example 2
 ============================================================
 
-msg: "x is {x}, next is {+ x 1}"
-lit: "braces: \{ and }"
-
----
-
-(source_file
-  (binding
-    (identifier)
-    (expression
-      (string
-        (string_content)
-        (interpolation
-          (expression
-            (identifier)))
-        (string_content)
-        (interpolation
-          (expression
-            (operator)
-            (identifier)
-            (integer))))))
-  (binding
-    (identifier)
-    (expression
-      (string
-        (string_content)
-        (escape_sequence)
-        (string_content)))))
-
-============================================================
-specification code example 3
-============================================================
-
 total: xs
-  |> List.map (+ 1)
-  |> List.sum
+  |> map (\x. * x x)
+  |> fold + 0
 
-describe: \n -> case n
+area @Circle: \(Circle r).
+  * (* r r) 355/113
+
+describe: \n. case n
   | 0 -> "zero"
   | n -> "other"
+
+small: { a: 1, b: 2, + a b }
 
 ---
 
@@ -53,10 +26,35 @@ describe: \n -> case n
       (identifier)
       (parenthesized
         (expression
-          (operator)
-          (integer)))
+          (lambda
+            (identifier)
+            (expression
+              (operator)
+              (identifier)
+              (identifier)))))
       (operator)
-      (identifier)))
+      (identifier)
+      (operator)
+      (integer)))
+  (binding
+    (implementation_name
+      (identifier)
+      (type_argument
+        (type_name)))
+    (expression
+      (lambda
+        (parenthesized
+          (expression
+            (type_name)
+            (identifier)))
+        (expression
+          (operator)
+          (parenthesized
+            (expression
+              (operator)
+              (identifier)
+              (identifier)))
+          (rational)))))
   (binding
     (identifier)
     (expression
@@ -77,15 +75,32 @@ describe: \n -> case n
                 (identifier))
               (expression
                 (string
-                  (string_content))))))))))
+                  (string_content)))))))))
+  (binding
+    (identifier)
+    (expression
+      (block
+        (block_body
+          (binding
+            (identifier)
+            (expression
+              (integer)))
+          (binding
+            (identifier)
+            (expression
+              (integer)))
+          (expression
+            (operator)
+            (identifier)
+            (identifier)))))))
 
 ============================================================
-specification code example 4
+specification code example 3
 ============================================================
 
 project {
   entry: Main.main
-  spec: 0.2
+  spec: 0.4
 }
 
 ---
@@ -102,11 +117,14 @@ project {
         (rational)))))
 
 ============================================================
-specification code example 5
+specification code example 4
 ============================================================
 
-add: Num -> Num -> Num
-add: \x y -> + x y
+ones: Cons 1 ones                       ; よい
+fibs: Cons 0 (Cons 1 (List.zip-with + fibs (List.drop 1 fibs)))   ; よい
+go: \n. + n (go (- n 1))                ; よい
+f: Maybe.get-or (\x. x) (Some f)        ; エラー
+x: + x 1                                ; エラー
 
 ---
 
@@ -115,213 +133,82 @@ add: \x y -> + x y
     (identifier)
     (expression
       (type_name)
-      (operator)
+      (integer)
+      (identifier)))
+  (comment)
+  (binding
+    (identifier)
+    (expression
       (type_name)
-      (operator)
-      (type_name)))
+      (integer)
+      (parenthesized
+        (expression
+          (type_name)
+          (integer)
+          (parenthesized
+            (expression
+              (identifier)
+              (operator)
+              (identifier)
+              (parenthesized
+                (expression
+                  (identifier)
+                  (integer)
+                  (identifier)))))))))
+  (comment)
   (binding
     (identifier)
     (expression
       (lambda
         (identifier)
-        (identifier)
         (expression
           (operator)
           (identifier)
-          (identifier))))))
+          (parenthesized
+            (expression
+              (identifier)
+              (parenthesized
+                (expression
+                  (operator)
+                  (identifier)
+                  (integer)))))))))
+  (comment)
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (parenthesized
+        (expression
+          (lambda
+            (identifier)
+            (expression
+              (identifier)))))
+      (parenthesized
+        (expression
+          (type_name)
+          (identifier)))))
+  (comment)
+  (binding
+    (identifier)
+    (expression
+      (operator)
+      (identifier)
+      (integer)))
+  (comment))
 
 ============================================================
 specification code example 6
 ============================================================
 
-type Point: Point Num Num
-origin: Point              ; 型注釈
-p: (Point 0 0)             ; 値。構成子が型と同じ名前なので括弧が要る
-c: Red                     ; 値(Red は構成子で、型ではない)
-xs: List Num               ; 型注釈
-ys: List.of [1 2]          ; 値
-
----
-
-(source_file
-  (type_definition
-    (type_name)
-    (constructor
-      (constructor_name)
-      (type_name)
-      (type_name)))
-  (binding
-    (identifier)
-    (expression
-      (type_name)))
-  (comment)
-  (binding
-    (identifier)
-    (expression
-      (parenthesized
-        (expression
-          (type_name)
-          (integer)
-          (integer)))))
-  (comment)
-  (binding
-    (identifier)
-    (expression
-      (type_name)))
-  (comment)
-  (binding
-    (identifier)
-    (expression
-      (type_name)
-      (type_name)))
-  (comment)
-  (binding
-    (identifier)
-    (expression
-      (identifier)
-      (list
-        (integer)
-        (integer))))
-  (comment))
-
-============================================================
-specification code example 7
-============================================================
-
-len2: \p -> {
-  total: + (sq x) (+ (sq y) (sq z))
-  sq: \n -> * n n
-  (Three x y z): p
-  total
-}
-
----
-
-(source_file
-  (binding
-    (identifier)
-    (expression
-      (lambda
-        (identifier)
-        (expression
-          (block
-            (block_body
-              (binding
-                (identifier)
-                (expression
-                  (operator)
-                  (parenthesized
-                    (expression
-                      (identifier)
-                      (identifier)))
-                  (parenthesized
-                    (expression
-                      (operator)
-                      (parenthesized
-                        (expression
-                          (identifier)
-                          (identifier)))
-                      (parenthesized
-                        (expression
-                          (identifier)
-                          (identifier)))))))
-              (binding
-                (identifier)
-                (expression
-                  (lambda
-                    (identifier)
-                    (expression
-                      (operator)
-                      (identifier)
-                      (identifier)))))
-              (binding
-                (parenthesized
-                  (expression
-                    (type_name)
-                    (identifier)
-                    (identifier)
-                    (identifier)))
-                (expression
-                  (identifier)))
-              (expression
-                (identifier)))))))))
-
-============================================================
-specification code example 8
-============================================================
-
-|>: a -> (a -> b) -> b
-|>: \x f -> f x
->>: (a -> b) -> (b -> c) -> a -> c
->>: \f g x -> g (f x)
-
----
-
-(source_file
-  (binding
-    (operator)
-    (expression
-      (identifier)
-      (operator)
-      (parenthesized
-        (expression
-          (identifier)
-          (operator)
-          (identifier)))
-      (operator)
-      (identifier)))
-  (binding
-    (operator)
-    (expression
-      (lambda
-        (identifier)
-        (identifier)
-        (expression
-          (identifier)
-          (identifier)))))
-  (binding
-    (operator)
-    (expression
-      (parenthesized
-        (expression
-          (identifier)
-          (operator)
-          (identifier)))
-      (operator)
-      (parenthesized
-        (expression
-          (identifier)
-          (operator)
-          (identifier)))
-      (operator)
-      (identifier)
-      (operator)
-      (identifier)))
-  (binding
-    (operator)
-    (expression
-      (lambda
-        (identifier)
-        (identifier)
-        (identifier)
-        (expression
-          (identifier)
-          (parenthesized
-            (expression
-              (identifier)
-              (identifier))))))))
-
-============================================================
-specification code example 10
-============================================================
-
-xs: [1 2 3]                 ; List
-e: []                       ; 空の List
-m: %{"a" 1, "b" 2}          ; Map。キーと値を交互に並べる
+xs: [1 2 3]
+e: []
+r1: [1 .. 5]           ; [1 2 3 4]
+r2: [1 ..= 5]          ; [1 2 3 4 5]
+m: %{"a" 1 "b" 2}
 s: Set.of [1 2 3]
 a: Array.of [1 2 3]
 b: Bytes.of [0 255]
-r: #re("a+")                ; 正規表現。パターンの誤りは検査の段階のエラー
+re: #re("a+")
 
 ---
 
@@ -333,11 +220,25 @@ r: #re("a+")                ; 正規表現。パターンの誤りは検査の�
         (integer)
         (integer)
         (integer))))
-  (comment)
   (binding
     (identifier)
     (expression
       (list)))
+  (binding
+    (identifier)
+    (expression
+      (list
+        (integer)
+        (range_operator)
+        (integer))))
+  (comment)
+  (binding
+    (identifier)
+    (expression
+      (list
+        (integer)
+        (range_operator)
+        (integer))))
   (comment)
   (binding
     (identifier)
@@ -349,7 +250,6 @@ r: #re("a+")                ; 正規表現。パターンの誤りは検査の�
         (string
           (string_content))
         (integer))))
-  (comment)
   (binding
     (identifier)
     (expression
@@ -379,14 +279,13 @@ r: #re("a+")                ; 正規表現。パターンの誤りは検査の�
       (record
         (sugar_name)
         (string
-          (string_content)))))
-  (comment))
+          (string_content))))))
 
 ============================================================
-specification code example 11
+specification code example 7
 ============================================================
 
-describe: \n -> case n
+describe: \n. case n
   | 0 -> "zero"
   | 1 | 2 -> "small"
   | n if (< n 0) -> "negative"
@@ -438,19 +337,13 @@ describe: \n -> case n
                   (string_content))))))))))
 
 ============================================================
-specification code example 12
+specification code example 8
 ============================================================
 
-add-texts: \a b -> do {
+add-texts: \a b. do {
   x <- Text.to-num a
   y <- Text.to-num b
-  Ok (+ x y)
-}
-
-main: do {
-  line <- Io.read-line
-  name: Maybe.get-or "nobody" line
-  Io.println "hello, {name}"
+  pure (+ x y)
 }
 
 ---
@@ -476,45 +369,22 @@ main: do {
                   (identifier)
                   (identifier)))
               (expression
-                (type_name)
+                (identifier)
                 (parenthesized
                   (expression
                     (operator)
                     (identifier)
-                    (identifier))))))))))
-  (binding
-    (identifier)
-    (expression
-      (do
-        (block_body
-          (bind_step
-            (identifier)
-            (expression
-              (identifier)))
-          (binding
-            (identifier)
-            (expression
-              (identifier)
-              (string
-                (string_content))
-              (identifier)))
-          (expression
-            (identifier)
-            (string
-              (string_content)
-              (interpolation
-                (expression
-                  (identifier))))))))))
+                    (identifier)))))))))))
 
 ============================================================
-specification code example 13
+specification code example 9
 ============================================================
 
 type User: User (name Text) (age Num)
-u: #record(User (name "rei") (age 20))   ; 名前で作る。すべてのフィールドが要る
-v: (User "rei" 20)                        ; 位置でも作れる
-w: #copy(User u (age 21))                 ; 一部を変えた写し
-n: User.name u                            ; 取り出す
+u: #record(User (name "rei") (age 20))
+v: (User "rei" 20)
+w: #copy(User u (age 21))
+n: User.name u
 
 ---
 
@@ -546,7 +416,6 @@ n: User.name u                            ; 取り出す
           (expression
             (identifier)
             (integer))))))
-  (comment)
   (binding
     (identifier)
     (expression
@@ -556,7 +425,6 @@ n: User.name u                            ; 取り出す
           (string
             (string_content))
           (integer)))))
-  (comment)
   (binding
     (identifier)
     (expression
@@ -568,57 +436,14 @@ n: User.name u                            ; 取り出す
           (expression
             (identifier)
             (integer))))))
-  (comment)
   (binding
     (identifier)
     (expression
       (identifier)
-      (identifier)))
-  (comment))
+      (identifier))))
 
 ============================================================
-specification code example 14
-============================================================
-
-id: a -> a
-show-all: List a -> Text where a has show
-eq-show: a -> a -> Text
-  where a has show =
-
----
-
-(source_file
-  (binding
-    (identifier)
-    (expression
-      (identifier)
-      (operator)
-      (identifier)))
-  (binding
-    (identifier)
-    (expression
-      (type_name)
-      (identifier)
-      (operator)
-      (type_name))
-    (where_clause
-      (identifier)
-      (identifier)))
-  (binding
-    (identifier)
-    (expression
-      (identifier)
-      (operator)
-      (identifier)
-      (operator)
-      (type_name))
-    (where_clause
-      (identifier)
-      (identifier)
-      (operator))))
-
-============================================================
-specification code example 15
+specification code example 10
 ============================================================
 
 type Maybe a: | None | Some a
@@ -626,8 +451,9 @@ type Color:
   | Red
   | Green
   derive show =
-type Point: Point Num Num        ; 構成子が1つなら | を省ける
+type Point: Point Num Num
 type User: User (name Text) (age Num)
+type Positive: _Positive Num          ; 外に見せない構成子
 alias Pos: Pair Num Num
 
 ---
@@ -656,7 +482,6 @@ alias Pos: Pair Num Num
       (constructor_name)
       (type_name)
       (type_name)))
-  (comment)
   (type_definition
     (type_name)
     (constructor
@@ -669,6 +494,12 @@ alias Pos: Pair Num Num
         (expression
           (identifier)
           (type_name)))))
+  (type_definition
+    (type_name)
+    (constructor
+      (constructor_name)
+      (type_name)))
+  (comment)
   (alias_definition
     (type_name)
     (expression
@@ -677,54 +508,122 @@ alias Pos: Pair Num Num
       (type_name))))
 
 ============================================================
-specification code example 19
+specification code example 11
 ============================================================
 
-ns Main {
-  ns S: Geo.Shapes
-  a: S.area s
+area: _a -> Num
+area @Rect: \(Rect w h). * w h
+then @(Result e): \f r. case r
+  | Ok x -> f x
+  | Err e -> Err e
+n: fold + 0 (pure @List 5)
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (operator)
+      (type_name)))
+  (binding
+    (implementation_name
+      (identifier)
+      (type_argument
+        (type_name)))
+    (expression
+      (lambda
+        (parenthesized
+          (expression
+            (type_name)
+            (identifier)
+            (identifier)))
+        (expression
+          (operator)
+          (identifier)
+          (identifier)))))
+  (binding
+    (implementation_name
+      (identifier)
+      (type_argument
+        (parenthesized
+          (expression
+            (type_name)
+            (identifier)))))
+    (expression
+      (lambda
+        (identifier)
+        (identifier)
+        (expression
+          (case
+            (expression
+              (identifier))
+            (arm
+              (pattern
+                (type_name)
+                (identifier))
+              (expression
+                (identifier)
+                (identifier)))
+            (arm
+              (pattern
+                (type_name)
+                (identifier))
+              (expression
+                (type_name)
+                (identifier))))))))
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (operator)
+      (integer)
+      (parenthesized
+        (expression
+          (identifier)
+          (type_argument
+            (type_name))
+          (integer))))))
+
+============================================================
+specification code example 12
+============================================================
+
+effect Ask a {
+  ask: Unit -> a
+}
+
+effect Fail e {
+  fail: e -> a
 }
 
 ---
 
 (source_file
-  (namespace
-    (namespace_name)
+  (effect_definition
+    (type_name)
+    (identifier)
     (block_body
-      (namespace_alias
-        (namespace_name)
-        (namespace_name))
+      (binding
+        (identifier)
+        (expression
+          (type_name)
+          (operator)
+          (identifier)))))
+  (effect_definition
+    (type_name)
+    (identifier)
+    (block_body
       (binding
         (identifier)
         (expression
           (identifier)
+          (operator)
           (identifier))))))
 
 ============================================================
-specification code example 20
-============================================================
-
-ns Util {
-  fold: Util.fold-left
-    deprecated "use Util.fold-left"
-}
-
----
-
-(source_file
-  (namespace
-    (namespace_name)
-    (block_body
-      (binding
-        (identifier)
-        (expression
-          (identifier))
-        (deprecated_clause
-          (string
-            (string_content)))))))
-
-============================================================
-specification code example 21
+specification code example 14
 ============================================================
 
 ns Crypto {
@@ -754,73 +653,196 @@ ns Crypto {
               (string_content))))))))
 
 ============================================================
-specification code example 22
+specification code example 15
 ============================================================
 
-ns Main {
-  fact-5: Test.eq "fact 5" (fact 5) 120
-  sum-empty: Test.check "empty sum is 0" (= (List.sum []) 0)
-}
+fact-5: Test.eq "fact 5" (fact 5) 120
+greet-test: Test.eq "greet" (Test.run-io ["rei"] greet) (Pair ["hello, rei"] Unit)
 
 ---
 
 (source_file
-  (namespace
-    (namespace_name)
-    (block_body
-      (binding
-        (identifier)
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (string
+        (string_content))
+      (parenthesized
         (expression
           (identifier)
-          (string
-            (string_content))
-          (parenthesized
-            (expression
-              (identifier)
-              (integer)))
           (integer)))
-      (binding
-        (identifier)
+      (integer)))
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (string
+        (string_content))
+      (parenthesized
         (expression
           (identifier)
-          (string
-            (string_content))
-          (parenthesized
-            (expression
-              (operator)
-              (parenthesized
-                (expression
-                  (identifier)
-                  (list)))
-              (integer))))))))
+          (list
+            (string
+              (string_content)))
+          (identifier)))
+      (parenthesized
+        (expression
+          (type_name)
+          (list
+            (string
+              (string_content)))
+          (type_name))))))
 
 ============================================================
-specification code example 24
+specification code example 16
 ============================================================
 
-; calc.rncl(単独のソース)
-project {
-  entry: Main.main
-}
+map: (a -> b) -> _m a -> _m b
+fold: (b -> a -> b) -> b -> _m a -> b
+then: (a -> _m b) -> _m a -> _m b
+pure: a -> _m a
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (parenthesized
+        (expression
+          (identifier)
+          (operator)
+          (identifier)))
+      (operator)
+      (identifier)
+      (identifier)
+      (operator)
+      (identifier)
+      (identifier)))
+  (binding
+    (identifier)
+    (expression
+      (parenthesized
+        (expression
+          (identifier)
+          (operator)
+          (identifier)
+          (operator)
+          (identifier)))
+      (operator)
+      (identifier)
+      (operator)
+      (identifier)
+      (identifier)
+      (operator)
+      (identifier)))
+  (binding
+    (identifier)
+    (expression
+      (parenthesized
+        (expression
+          (identifier)
+          (operator)
+          (identifier)
+          (identifier)))
+      (operator)
+      (identifier)
+      (identifier)
+      (operator)
+      (identifier)
+      (identifier)))
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (operator)
+      (identifier)
+      (identifier))))
+
+============================================================
+specification code example 18
+============================================================
+
+type Error:
+  | InvalidNumber
+  | OutOfRange
+  | DivisionByZero
+  | FileNotFound Text
+  | PermissionDenied Text
+  | IoError Text
+  | InvalidRegex Text
+  | InvalidUtf8
+  derive show =
+
+---
+
+(source_file
+  (type_definition
+    (type_name)
+    (constructor
+      (constructor_name))
+    (constructor
+      (constructor_name))
+    (constructor
+      (constructor_name))
+    (constructor
+      (constructor_name)
+      (type_name))
+    (constructor
+      (constructor_name)
+      (type_name))
+    (constructor
+      (constructor_name)
+      (type_name))
+    (constructor
+      (constructor_name)
+      (type_name))
+    (constructor
+      (constructor_name))
+    (derive_clause
+      (identifier)
+      (operator))))
+
+============================================================
+specification code example 20
+============================================================
+
+; main.rncl(ns の外に束縛を書く唯一のファイル)
+project { entry: Main.main }
 
 ;;; Area of a circle, using 355/113 as pi.
-circle-area: \r -> * (* r r) 355/113
+circle-area: \r. * (* r r) 355/113
 
 fact: Num -> Num
-fact: \n -> case n
+fact: \n. case n
   | 0 -> 1
   | n if (< 0 n) -> * n (fact (- n 1))
   | _ -> 0
 
-squares: [1 2 3 4]
-  |> List.map (\x -> * x x)
-  |> List.sum
+squares: [1 ..= 4]
+  |> map (\x. * x x)
+  |> fold + 0
 
-main: {
-  a: fact 10
-  b: circle-area 2
-  + a (+ b squares)
+ones: Cons 1 ones
+
+read-number: do {
+  line <- Io.read-line
+  s <- Fail.from-maybe (IoError "no input") line
+  n <- Text.to-num s
+  pure (* n 2)
 }
+
+main: do {
+  n <- Fail.catch (\e. 0) read-number
+  Io.println "double: {n}, fact: {fact 5}, squares: {squares}"
+}
+
+fact-5: Test.eq "fact 5" (fact 5) 120
+first-three: Test.eq "ones" (List.take 3 ones) [1 1 1]
+read-test: Test.eq "read"
+  (Test.run-io ["21"] (Fail.to-result read-number))
+  (Pair [] (Ok 42))
 
 ---
 
@@ -895,8 +917,7 @@ main: {
     (expression
       (list
         (integer)
-        (integer)
-        (integer)
+        (range_operator)
         (integer))
       (operator)
       (identifier)
@@ -909,33 +930,131 @@ main: {
               (identifier)
               (identifier)))))
       (operator)
+      (identifier)
+      (operator)
+      (integer)))
+  (binding
+    (identifier)
+    (expression
+      (type_name)
+      (integer)
       (identifier)))
   (binding
     (identifier)
     (expression
-      (block
+      (do
         (block_body
-          (binding
+          (bind_step
+            (identifier)
+            (expression
+              (identifier)))
+          (bind_step
             (identifier)
             (expression
               (identifier)
-              (integer)))
-          (binding
+              (parenthesized
+                (expression
+                  (type_name)
+                  (string
+                    (string_content))))
+              (identifier)))
+          (bind_step
             (identifier)
             (expression
               (identifier)
-              (integer)))
+              (identifier)))
           (expression
-            (operator)
             (identifier)
             (parenthesized
               (expression
                 (operator)
                 (identifier)
-                (identifier)))))))))
+                (integer))))))))
+  (binding
+    (identifier)
+    (expression
+      (do
+        (block_body
+          (bind_step
+            (identifier)
+            (expression
+              (identifier)
+              (parenthesized
+                (expression
+                  (lambda
+                    (identifier)
+                    (expression
+                      (integer)))))
+              (identifier)))
+          (expression
+            (identifier)
+            (string
+              (string_content)
+              (interpolation
+                (expression
+                  (identifier)))
+              (string_content)
+              (interpolation
+                (expression
+                  (identifier)
+                  (integer)))
+              (string_content)
+              (interpolation
+                (expression
+                  (identifier)))))))))
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (string
+        (string_content))
+      (parenthesized
+        (expression
+          (identifier)
+          (integer)))
+      (integer)))
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (string
+        (string_content))
+      (parenthesized
+        (expression
+          (identifier)
+          (integer)
+          (identifier)))
+      (list
+        (integer)
+        (integer)
+        (integer))))
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (string
+        (string_content))
+      (parenthesized
+        (expression
+          (identifier)
+          (list
+            (string
+              (string_content)))
+          (parenthesized
+            (expression
+              (identifier)
+              (identifier)))))
+      (parenthesized
+        (expression
+          (type_name)
+          (list)
+          (parenthesized
+            (expression
+              (type_name)
+              (integer))))))))
 
 ============================================================
-specification code example 25
+specification code example 21
 ============================================================
 
 ; geo.rncl
@@ -944,11 +1063,14 @@ ns Geo {
   type Circle: Circle (r Num)
 
   area: _a -> Num
-  area @Rect: \(Rect w h) -> * w h
-  area @Circle: \(Circle r) -> * (* r r) 355/113
+  area @Rect: \(Rect w h). * w h
+  area @Circle: \(Circle r).
+    * (* r r) 355/113
 
   total-area: List a -> Num where a has area
-  total-area: \xs -> xs |> List.map area |> List.sum
+  total-area: \xs. xs
+    |> map area
+    |> fold + 0
 }
 
 ---
@@ -1040,10 +1162,91 @@ ns Geo {
               (identifier)
               (identifier)
               (operator)
+              (identifier)
+              (operator)
+              (integer))))))))
+
+============================================================
+specification code example 22
+============================================================
+
+; pos.rncl
+ns Pos {
+  type Positive: _Positive Num
+    derive show =
+
+  make: Num -> Maybe Positive
+  make: \n. case n
+    | n if (< 0 n) -> Some (_Positive n)
+    | _ -> None
+
+  value: \(_Positive n). n
+}
+
+---
+
+(source_file
+  (comment)
+  (namespace
+    (namespace_name)
+    (block_body
+      (type_definition
+        (type_name)
+        (constructor
+          (constructor_name)
+          (type_name))
+        (derive_clause
+          (identifier)
+          (operator)))
+      (binding
+        (identifier)
+        (expression
+          (type_name)
+          (operator)
+          (type_name)
+          (type_name)))
+      (binding
+        (identifier)
+        (expression
+          (lambda
+            (identifier)
+            (expression
+              (case
+                (expression
+                  (identifier))
+                (arm
+                  (pattern
+                    (identifier))
+                  (expression
+                    (parenthesized
+                      (expression
+                        (operator)
+                        (integer)
+                        (identifier))))
+                  (expression
+                    (type_name)
+                    (parenthesized
+                      (expression
+                        (type_name)
+                        (identifier)))))
+                (arm
+                  (pattern
+                    (wildcard))
+                  (expression
+                    (type_name))))))))
+      (binding
+        (identifier)
+        (expression
+          (lambda
+            (parenthesized
+              (expression
+                (type_name)
+                (identifier)))
+            (expression
               (identifier))))))))
 
 ============================================================
-specification code example 26
+specification code example 23
 ============================================================
 
 ; people.rncl
@@ -1052,17 +1255,14 @@ ns People {
     derive =
 
   ns User {
-    adult?: \(User (age a)) -> <= 20 a
-    greet: \u -> "hello, {User.name u}"
+    adult?: \(User (age a)). <= 20 a
+    greet: \u. "hello, {User.name u}"
     hello: greet
       deprecated "use People.User.greet"
   }
 
-  show @User: \(User (name n) (age a)) -> "{n} ({a})"
-
   _default-age: 20
-  make: \n -> #record(User (name n) (age _default-age))
-  birthday: \u -> #copy(User u (age (+ (User.age u) 1)))
+  make: \n. #record(User (name n) (age _default-age))
 }
 
 ---
@@ -1124,34 +1324,6 @@ ns People {
               (string
                 (string_content))))))
       (binding
-        (implementation_name
-          (identifier)
-          (type_argument
-            (type_name)))
-        (expression
-          (lambda
-            (parenthesized
-              (expression
-                (type_name)
-                (parenthesized
-                  (expression
-                    (identifier)
-                    (identifier)))
-                (parenthesized
-                  (expression
-                    (identifier)
-                    (identifier)))))
-            (expression
-              (string
-                (interpolation
-                  (expression
-                    (identifier)))
-                (string_content)
-                (interpolation
-                  (expression
-                    (identifier)))
-                (string_content))))))
-      (binding
         (identifier)
         (expression
           (integer)))
@@ -1171,376 +1343,156 @@ ns People {
                 (parenthesized
                   (expression
                     (identifier)
-                    (identifier))))))))
-      (binding
-        (identifier)
-        (expression
-          (lambda
-            (identifier)
-            (expression
-              (record
-                (sugar_name)
-                (type_name)
-                (identifier)
-                (parenthesized
-                  (expression
-                    (identifier)
-                    (parenthesized
-                      (expression
-                        (operator)
-                        (parenthesized
-                          (expression
-                            (identifier)
-                            (identifier)))
-                        (integer)))))))))))))
-
-============================================================
-specification code example 27
-============================================================
-
-; lists.rncl
-ns Lists {
-  describe: List Num -> Text
-  describe: \xs -> case xs
-    | [] -> "empty"
-    | [x] -> "one: {x}"
-    | [a b] -> "two: {a} and {b}"
-    | [first ..mid last] -> "{first} to {last}, {List.length mid} between"
-
-  sum-pairs: List Num -> List Num
-  sum-pairs: \xs -> case xs
-    | [a b ..rest] -> Cons (+ a b) (sum-pairs rest)
-    | rest -> rest
-}
-
----
-
-(source_file
-  (comment)
-  (namespace
-    (namespace_name)
-    (block_body
-      (binding
-        (identifier)
-        (expression
-          (type_name)
-          (type_name)
-          (operator)
-          (type_name)))
-      (binding
-        (identifier)
-        (expression
-          (lambda
-            (identifier)
-            (expression
-              (case
-                (expression
-                  (identifier))
-                (arm
-                  (pattern
-                    (list))
-                  (expression
-                    (string
-                      (string_content))))
-                (arm
-                  (pattern
-                    (list
-                      (identifier)))
-                  (expression
-                    (string
-                      (string_content)
-                      (interpolation
-                        (expression
-                          (identifier))))))
-                (arm
-                  (pattern
-                    (list
-                      (identifier)
-                      (identifier)))
-                  (expression
-                    (string
-                      (string_content)
-                      (interpolation
-                        (expression
-                          (identifier)))
-                      (string_content)
-                      (interpolation
-                        (expression
-                          (identifier))))))
-                (arm
-                  (pattern
-                    (list
-                      (identifier)
-                      (spread
-                        (identifier))
-                      (identifier)))
-                  (expression
-                    (string
-                      (interpolation
-                        (expression
-                          (identifier)))
-                      (string_content)
-                      (interpolation
-                        (expression
-                          (identifier)))
-                      (string_content)
-                      (interpolation
-                        (expression
-                          (identifier)
-                          (identifier)))
-                      (string_content)))))))))
-      (binding
-        (identifier)
-        (expression
-          (type_name)
-          (type_name)
-          (operator)
-          (type_name)
-          (type_name)))
-      (binding
-        (identifier)
-        (expression
-          (lambda
-            (identifier)
-            (expression
-              (case
-                (expression
-                  (identifier))
-                (arm
-                  (pattern
-                    (list
-                      (identifier)
-                      (identifier)
-                      (spread
-                        (identifier))))
-                  (expression
-                    (type_name)
-                    (parenthesized
-                      (expression
-                        (operator)
-                        (identifier)
-                        (identifier)))
-                    (parenthesized
-                      (expression
-                        (identifier)
-                        (identifier)))))
-                (arm
-                  (pattern
-                    (identifier))
-                  (expression
                     (identifier)))))))))))
 
 ============================================================
-specification code example 28
+specification code example 24
 ============================================================
 
-; main.rncl
-project {
-  entry: Main.main
-}
-
-ns Main {
-  ns U: People.User
-
-  prices: %{"apple" 120, "pear" 90}
-
-  add-texts: Text -> Text -> Result Error Num
-  add-texts: \a b -> do {
-    x <- Text.to-num a
-    y <- Text.to-num b
-    Ok (+ x y)
+; ask.rncl(利用者の効果)
+ns Greet {
+  effect Ask a {
+    ask: Unit -> a
   }
 
-  report: \r -> case r
-    | Ok n -> Io.println "sum: {n}"
-    | Err e -> Io.println "error: {e}"
-
-  main: do {
-    rei: People.make "rei"
-    Io.println (U.greet rei)
-    Io.println (show (Map.get "apple" prices))
-    report (add-texts "1/3" "2/3")
+  greet: do {
+    name <- Ask.ask Unit
+    pure "hello, {name}"
   }
 
-  rect-area: Test.eq "rect" (Geo.area (Geo.Rect 2 3)) 6
-  adult: Test.check "rei is adult" (U.adult? (People.make "rei"))
-  pairs: Test.eq "pairs" (Lists.sum-pairs [1 2 3 4 5]) [3 7 5]
+  with-name: \v c. handle c
+    | Ask.ask _ -> resume v
+
+  r: Eff.run (with-name "rei" greet)     ; "hello, rei"
 }
 
 ---
 
 (source_file
   (comment)
-  (project
-    (project_item
-      (property)
-      (expression
-        (identifier))))
   (namespace
     (namespace_name)
     (block_body
-      (namespace_alias
-        (namespace_name)
-        (namespace_name))
-      (binding
+      (effect_definition
+        (type_name)
         (identifier)
-        (expression
-          (map
-            (string
-              (string_content))
-            (integer)
-            (string
-              (string_content))
-            (integer))))
-      (binding
-        (identifier)
-        (expression
-          (type_name)
-          (operator)
-          (type_name)
-          (operator)
-          (type_name)
-          (type_name)
-          (type_name)))
-      (binding
-        (identifier)
-        (expression
-          (lambda
-            (identifier)
+        (block_body
+          (binding
             (identifier)
             (expression
-              (do
-                (block_body
-                  (bind_step
-                    (identifier)
-                    (expression
-                      (identifier)
-                      (identifier)))
-                  (bind_step
-                    (identifier)
-                    (expression
-                      (identifier)
-                      (identifier)))
-                  (expression
-                    (type_name)
-                    (parenthesized
-                      (expression
-                        (operator)
-                        (identifier)
-                        (identifier))))))))))
-      (binding
-        (identifier)
-        (expression
-          (lambda
-            (identifier)
-            (expression
-              (case
-                (expression
-                  (identifier))
-                (arm
-                  (pattern
-                    (type_name)
-                    (identifier))
-                  (expression
-                    (identifier)
-                    (string
-                      (string_content)
-                      (interpolation
-                        (expression
-                          (identifier))))))
-                (arm
-                  (pattern
-                    (type_name)
-                    (identifier))
-                  (expression
-                    (identifier)
-                    (string
-                      (string_content)
-                      (interpolation
-                        (expression
-                          (identifier)))))))))))
+              (type_name)
+              (operator)
+              (identifier)))))
       (binding
         (identifier)
         (expression
           (do
             (block_body
-              (binding
+              (bind_step
                 (identifier)
                 (expression
                   (identifier)
-                  (string
-                    (string_content))))
+                  (type_name)))
               (expression
                 (identifier)
-                (parenthesized
+                (string
+                  (string_content)
+                  (interpolation
+                    (expression
+                      (identifier)))))))))
+      (binding
+        (identifier)
+        (expression
+          (lambda
+            (identifier)
+            (identifier)
+            (expression
+              (handle
+                (expression
+                  (identifier))
+                (handler_arm
+                  (identifier)
+                  (pattern
+                    (wildcard))
                   (expression
-                    (identifier)
-                    (identifier))))
-              (expression
-                (identifier)
-                (parenthesized
-                  (expression
-                    (identifier)
-                    (parenthesized
-                      (expression
-                        (identifier)
-                        (string
-                          (string_content))
-                        (identifier))))))
-              (expression
-                (identifier)
-                (parenthesized
-                  (expression
-                    (identifier)
-                    (string
-                      (string_content))
-                    (string
-                      (string_content)))))))))
+                    (resume
+                      (identifier)))))))))
       (binding
         (identifier)
         (expression
           (identifier)
-          (string
-            (string_content))
           (parenthesized
             (expression
               (identifier)
-              (parenthesized
+              (string
+                (string_content))
+              (identifier)))))
+      (comment))))
+
+============================================================
+specification code example 25
+============================================================
+
+; errors.rncl(失敗の型をそろえる)
+ns App {
+  type AppError:
+    | NoInput
+    | Bad Error
+    derive show =
+
+  read-number: do {
+    line <- Io.read-line
+    s <- Fail.from-maybe NoInput line
+    n <- Result.map-err Bad (Text.to-num s)
+    pure (* n 2)
+  }
+}
+
+---
+
+(source_file
+  (comment)
+  (namespace
+    (namespace_name)
+    (block_body
+      (type_definition
+        (type_name)
+        (constructor
+          (constructor_name))
+        (constructor
+          (constructor_name)
+          (type_name))
+        (derive_clause
+          (identifier)
+          (operator)))
+      (binding
+        (identifier)
+        (expression
+          (do
+            (block_body
+              (bind_step
+                (identifier)
                 (expression
+                  (identifier)))
+              (bind_step
+                (identifier)
+                (expression
+                  (identifier)
                   (type_name)
-                  (integer)
-                  (integer)))))
-          (integer)))
-      (binding
-        (identifier)
-        (expression
-          (identifier)
-          (string
-            (string_content))
-          (parenthesized
-            (expression
-              (identifier)
-              (parenthesized
+                  (identifier)))
+              (bind_step
+                (identifier)
                 (expression
                   (identifier)
-                  (string
-                    (string_content))))))))
-      (binding
-        (identifier)
-        (expression
-          (identifier)
-          (string
-            (string_content))
-          (parenthesized
-            (expression
-              (identifier)
-              (list
-                (integer)
-                (integer)
-                (integer)
-                (integer)
-                (integer))))
-          (list
-            (integer)
-            (integer)
-            (integer)))))))
+                  (type_name)
+                  (parenthesized
+                    (expression
+                      (identifier)
+                      (identifier)))))
+              (expression
+                (identifier)
+                (parenthesized
+                  (expression
+                    (operator)
+                    (identifier)
+                    (integer)))))))))))

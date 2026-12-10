@@ -7,10 +7,11 @@ fact: Num -> Num
 ;   ^ punctuation.delimiter
 ;     ^ type
 ;         ^ operator
-fact: \n -> case n
+fact: \n. case n
 ;     ^ punctuation.special
 ;      ^ variable.parameter
-;           ^ keyword
+;       ^ punctuation.special
+;         ^ keyword
   | 0 -> 1
 ; ^ punctuation.delimiter
 ;   ^ constant.numeric.integer
@@ -21,3 +22,5 @@ msg: "fact is {fact 5}\n"
 ;    ^ string
 ;             ^ punctuation.special
 ;                     ^ constant.character.escape
+xs: [1 ..= 5]
+;       ^ punctuation.special

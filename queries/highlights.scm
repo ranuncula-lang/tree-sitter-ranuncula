@@ -1,4 +1,4 @@
-; Ranuncula 0.2 highlighting (for Helix)
+; Ranuncula 0.4 highlighting (for Helix)
 ;
 ; Each node is matched by at most one pattern (overlaps are removed with the predicates #match? / #not-match?),
 ; so the result does not depend on how an editor orders patterns.
@@ -38,7 +38,12 @@
   "ns"
   "project"
   "extern"
+  "effect"
+  "handle"
+  "resume"
 ] @keyword
+
+
 
 ; ---- Type world ----
 (namespace_name) @namespace
@@ -57,6 +62,13 @@
 (property) @variable.other.member
 (bind_step name: (identifier) @variable)
 
+; The operation an arm of handle handles (Ask.ask)
+(handler_arm operation: (identifier) @function
+  (#not-eq? @function "pure"))
+; `pure` in the arm of handle for the final value
+(handler_arm operation: (identifier) @keyword
+  (#eq? @keyword "pure"))
+
 ; Lambda parameters
 (lambda (identifier) @variable.parameter
   (#not-match? @variable.parameter "^_"))
@@ -72,7 +84,7 @@
 ; ---- Operators and punctuation ----
 (operator) @operator
 ["->" "<-"] @operator
-["\\" "@" ".."] @punctuation.special
+["\\" "." "@" ".." "..="] @punctuation.special
 ["(" ")" "[" "]"] @punctuation.bracket
 (block_body ["{" "}"] @punctuation.bracket)
 (project ["{" "}"] @punctuation.bracket)

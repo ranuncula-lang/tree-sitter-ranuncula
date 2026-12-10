@@ -3,7 +3,7 @@ Application and pipeline
 ============================================================
 
 r: xs
-  |> List.map (\x -> + x 1)
+  |> map (\x. + x 1)
   >> List.sum
 
 ---
@@ -30,7 +30,7 @@ r: xs
 Lambda with typed and destructuring parameters
 ============================================================
 
-f: \(x Num) (Pair a b) _ -> + x a
+f: \(x Num) (Pair a b) _. + x a
 
 ---
 
@@ -58,7 +58,7 @@ f: \(x Num) (Pair a b) _ -> + x a
 Case with guards and list patterns
 ============================================================
 
-g: \xs -> case xs
+g: \xs. case xs
   | [] -> 0
   | [x] if (> x 0) -> x
   | [x ..rest] -> + x (g rest)
@@ -276,3 +276,57 @@ size: _m Num -> Num
       (type_name)
       (operator)
       (type_name))))
+
+============================================================
+Layout: items on lines and separated by commas
+============================================================
+
+r: {
+  a: 1, b: 2
+  c: + a
+    b
+  * c 2
+}
+s: [1 .. 5]
+t: [a ..= b]
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (block
+        (block_body
+          (binding
+            (identifier)
+            (expression
+              (integer)))
+          (binding
+            (identifier)
+            (expression
+              (integer)))
+          (binding
+            (identifier)
+            (expression
+              (operator)
+              (identifier)
+              (identifier)))
+          (expression
+            (operator)
+            (identifier)
+            (integer))))))
+  (binding
+    (identifier)
+    (expression
+      (list
+        (integer)
+        (range_operator)
+        (integer))))
+  (binding
+    (identifier)
+    (expression
+      (list
+        (identifier)
+        (range_operator)
+        (identifier)))))

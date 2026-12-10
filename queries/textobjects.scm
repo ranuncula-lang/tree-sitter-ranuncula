@@ -1,7 +1,7 @@
-; Ranuncula 0.2 text objects (for Helix)
+; Ranuncula 0.4 text objects (for Helix)
 ;   mf / ]f: function (a binding `name: value`, inside is the right side; a lambda, inside is its body)
 ;   ma / ]a: lambda parameter
-;   me / ]e: case arm `| pattern -> body`. inside is the body
+;   me / ]e: arm of case or handle `| pattern -> body`. inside is the body
 ;   mt / ]t: type definition. inside is a constructor
 ;   mc / ]c: comment
 
@@ -18,6 +18,8 @@
   ] @parameter.inside @parameter.around)
 
 (arm
+  body: (expression) @entry.inside) @entry.around
+(handler_arm
   body: (expression) @entry.inside) @entry.around
 
 (type_definition

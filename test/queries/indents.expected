@@ -1,4 +1,4 @@
-capture: indent, start: (1, 8), end: (26, 1)
+capture: indent, start: (1, 8), end: (32, 1)
 capture: indent, start: (3, 2), end: (3, 24), text: `total: List Num -> Num`
 capture: indent, start: (4, 2), end: (6, 36)
 capture: indent, start: (5, 6), end: (5, 8), text: `[]`
@@ -13,7 +13,7 @@ capture: indent, start: (7, 2), end: (10, 15)
 capture: indent, start: (11, 2), end: (16, 3)
 capture: indent, start: (11, 9), end: (11, 18), text: `(s Shape)`
 capture: outdent, start: (11, 17), end: (11, 18), text: `)`
-capture: indent, start: (11, 22), end: (16, 3)
+capture: indent, start: (11, 20), end: (16, 3)
 capture: indent, start: (12, 4), end: (12, 8), text: `k: 2`
 capture: indent, start: (15, 22), end: (15, 29), text: `(* w h)`
 capture: outdent, start: (15, 28), end: (15, 29), text: `)`
@@ -28,8 +28,13 @@ capture: indent, start: (19, 11), end: (22, 3)
 capture: indent, start: (20, 4), end: (20, 24), text: `line <- Io.read-line`
 capture: outdent, start: (22, 2), end: (22, 3), text: `}`
 capture: indent, start: (23, 2), end: (25, 15)
-capture: indent, start: (24, 16), end: (24, 35), text: `(\(x Num) -> + x 1)`
-capture: indent, start: (24, 18), end: (24, 25), text: `(x Num)`
-capture: outdent, start: (24, 24), end: (24, 25), text: `)`
-capture: outdent, start: (24, 34), end: (24, 35), text: `)`
-capture: outdent, start: (26, 0), end: (26, 1), text: `}`
+capture: indent, start: (24, 11), end: (24, 28), text: `(\(x Num). + x 1)`
+capture: indent, start: (24, 13), end: (24, 20), text: `(x Num)`
+capture: outdent, start: (24, 19), end: (24, 20), text: `)`
+capture: outdent, start: (24, 27), end: (24, 28), text: `)`
+capture: indent, start: (26, 2), end: (28, 3)
+capture: indent, start: (26, 15), end: (28, 3)
+capture: indent, start: (27, 4), end: (27, 18), text: `ask: Unit -> a`
+capture: outdent, start: (28, 2), end: (28, 3), text: `}`
+capture: indent, start: (29, 2), end: (31, 17)
+capture: outdent, start: (32, 0), end: (32, 1), text: `}`

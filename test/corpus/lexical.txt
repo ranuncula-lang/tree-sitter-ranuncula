@@ -2,7 +2,7 @@
 Kinds of names
 ============================================================
 
-x: [add + <= even? fold-left fact-5 _hidden Maybe Geo.Shapes.area List.map ~]
+x: [add + <= even? fold-left fact-5 _hidden Maybe Geo.Shapes.area map ~]
 y: xs |> f >> g
 
 ---
@@ -36,7 +36,7 @@ y: xs |> f >> g
 Colon is not part of a symbol name
 ============================================================
 
-=: \a b -> a
+=: \a b. a
 
 ---
 
@@ -70,10 +70,10 @@ f: 1 ; trailing
   (comment))
 
 ============================================================
-Comma is whitespace
+Comma separates block items
 ============================================================
 
-xs: [1, 2, 3]
+xs: { a: 1, b: 2, + a b }
 
 ---
 
@@ -81,10 +81,20 @@ xs: [1, 2, 3]
   (binding
     (identifier)
     (expression
-      (list
-        (integer)
-        (integer)
-        (integer)))))
+      (block
+        (block_body
+          (binding
+            (identifier)
+            (expression
+              (integer)))
+          (binding
+            (identifier)
+            (expression
+              (integer)))
+          (expression
+            (operator)
+            (identifier)
+            (identifier)))))))
 
 ============================================================
 Numbers
@@ -117,8 +127,7 @@ Strings and interpolation
 
 msg: "x is {x}, next is {+ x 1}"
 lit: "braces: \{ and } \n \u{1F600}"
-blk: "{ y: 2
-  * y 3 }"
+blk: "{ y: 2, * y 3 }"
 
 ---
 
@@ -166,7 +175,7 @@ Version
 ============================================================
 
 project {
-  spec: 0.2.1
+  spec: 0.4.0
 }
 
 ---

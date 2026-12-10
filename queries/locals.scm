@@ -1,11 +1,12 @@
-; Ranuncula 0.2 locals (for Helix)
+; Ranuncula 0.4 locals (for Helix)
 ;
-; Scopes: a lambda, a case arm, a block `{ }` and `do { }`. Bindings in a block are visible in the whole block (the order does not
+; Scopes: a lambda, a case arm, an arm of handle, a block `{ }` and `do { }`. Bindings in a block are visible in the whole block (the order does not
 ; matter; A1), parameters in the lambda, pattern variables in the arm, and `x <-` in the rest of the do block.
 ; Names directly in a file or a namespace are visible everywhere, so they are not handled here.
 
 (lambda) @local.scope
 (arm) @local.scope
+(handler_arm) @local.scope
 (block) @local.scope
 (do) @local.scope
 
@@ -59,6 +60,16 @@
   pattern: (pattern
     (list
       (spread
+        (identifier) @local.definition.variable))))
+
+; Variables in the patterns of the arms of handle (`| Ask.ask x -> ...`, `| pure x -> ...`)
+(handler_arm
+  pattern: (pattern
+    (identifier) @local.definition.variable))
+(handler_arm
+  pattern: (pattern
+    (parenthesized
+      (expression
         (identifier) @local.definition.variable))))
 
 (identifier) @local.reference

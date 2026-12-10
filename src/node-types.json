@@ -191,6 +191,10 @@
           "named": true
         },
         {
+          "type": "effect_definition",
+          "named": true
+        },
+        {
           "type": "expression",
           "named": true
         },
@@ -323,6 +327,36 @@
     }
   },
   {
+    "type": "effect_definition",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_name",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "block_body",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "expression",
     "named": true,
     "fields": {},
@@ -348,6 +382,10 @@
         },
         {
           "type": "float",
+          "named": true
+        },
+        {
+          "type": "handle",
           "named": true
         },
         {
@@ -391,6 +429,10 @@
           "named": true
         },
         {
+          "type": "resume",
+          "named": true
+        },
+        {
           "type": "spread",
           "named": true
         },
@@ -430,6 +472,68 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "handle",
+    "named": true,
+    "fields": {
+      "subject": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "handler_arm",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "handler_arm",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      },
+      "operation": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "pattern": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "pattern",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -480,6 +584,10 @@
         },
         {
           "type": "binding",
+          "named": true
+        },
+        {
+          "type": "effect_definition",
           "named": true
         },
         {
@@ -581,6 +689,10 @@
         },
         {
           "type": "parenthesized",
+          "named": true
+        },
+        {
+          "type": "range_operator",
           "named": true
         },
         {
@@ -885,6 +997,11 @@
     }
   },
   {
+    "type": "range_operator",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "record",
     "named": true,
     "fields": {
@@ -901,6 +1018,85 @@
     },
     "children": {
       "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "float",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "invalid_number",
+          "named": true
+        },
+        {
+          "type": "list",
+          "named": true
+        },
+        {
+          "type": "map",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parenthesized",
+          "named": true
+        },
+        {
+          "type": "rational",
+          "named": true
+        },
+        {
+          "type": "record",
+          "named": true
+        },
+        {
+          "type": "spread",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "type_argument",
+          "named": true
+        },
+        {
+          "type": "type_name",
+          "named": true
+        },
+        {
+          "type": "version",
+          "named": true
+        },
+        {
+          "type": "wildcard",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "resume",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
       "required": false,
       "types": [
         {
@@ -993,6 +1189,10 @@
         },
         {
           "type": "binding",
+          "named": true
+        },
+        {
+          "type": "effect_definition",
           "named": true
         },
         {
@@ -1169,7 +1369,15 @@
     "named": false
   },
   {
+    "type": ".",
+    "named": false
+  },
+  {
     "type": "..",
+    "named": false
+  },
+  {
+    "type": "..=",
     "named": false
   },
   {
@@ -1231,6 +1439,10 @@
     "extra": true
   },
   {
+    "type": "effect",
+    "named": false
+  },
+  {
     "type": "escape_sequence",
     "named": true
   },
@@ -1241,6 +1453,10 @@
   {
     "type": "float",
     "named": true
+  },
+  {
+    "type": "handle",
+    "named": false
   },
   {
     "type": "has",
@@ -1285,6 +1501,10 @@
   {
     "type": "rational",
     "named": true
+  },
+  {
+    "type": "resume",
+    "named": false
   },
   {
     "type": "shebang",
