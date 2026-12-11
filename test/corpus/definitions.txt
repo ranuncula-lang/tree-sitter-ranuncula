@@ -2,10 +2,10 @@
 Bindings with type and value
 ============================================================
 
-fact: Num -> Num
+fact: Num -> Num,
 fact: \n. case n
   | 0 -> 1
-  | n if (< 0 n) -> * n (fact (- n 1))
+  | n if (< 0 n) -> * n (fact (- n 1)),
 
 ---
 
@@ -55,9 +55,9 @@ fact: \n. case n
 Where clause
 ============================================================
 
-show-all: List a -> Text
-  where a has show
-eq-all: List a -> Bool where a has = show
+inspect-all: List a -> Text
+  where a has inspect,
+eq-all: List a -> Bool where a has = inspect,
 
 ---
 
@@ -91,7 +91,7 @@ Type definition with derive
 type Shape:
   | Circle Num
   | Rect Num Num
-  derive show eq
+  derive inspect eq,
 
 ---
 
@@ -115,8 +115,8 @@ Type with parameters and alias
 
 type Tree a:
   | Leaf
-  | Node (Tree a) a (Tree a)
-alias Point: Pair Num Num
+  | Node (Tree a) a (Tree a),
+alias Point: Pair Num Num,
 
 ---
 
@@ -148,13 +148,13 @@ alias Point: Pair Num Num
 Namespace and alias
 ============================================================
 
-ns Geo {
-  pi: 3.14159
-  ns Shapes {
-    unit: 1
-  }
-}
-ns G: Geo.Shapes
+Geo: {
+  pi: 3.14159,
+  Shapes: {
+    unit: 1,
+  },
+},
+G: Geo.Shapes,
 
 ---
 
@@ -182,9 +182,9 @@ Project
 ============================================================
 
 project {
-  entry: Main.main
-  spec: 0.4
-}
+  entry: Main.main,
+  spec: 0.5,
+},
 
 ---
 
@@ -203,7 +203,7 @@ project {
 Implementation for a type
 ============================================================
 
-show@Point: \p. "point"
+inspect@Point: \p. "point",
 
 ---
 
@@ -225,7 +225,7 @@ Deprecated
 ============================================================
 
 old: 1
-  deprecated "use new"
+  deprecated "use new",
 
 ---
 
@@ -242,7 +242,7 @@ old: 1
 Destructuring binding
 ============================================================
 
-(Pair a b): Pair 1 2
+(Pair a b): Pair 1 2,
 
 ---
 
@@ -262,8 +262,8 @@ Destructuring binding
 Extern
 ============================================================
 
-now: Num
-now: extern "time" "now"
+now: Num,
+now: extern "time" "now",
 
 ---
 
@@ -286,11 +286,11 @@ Effect definition and handler
 ============================================================
 
 effect Ask a {
-  ask: Unit -> a
-}
+  ask: Unit -> a,
+},
 with-name: \v c. handle c
   | Ask.ask _ -> resume v
-  | pure x -> x
+  | pure x -> x,
 
 ---
 
@@ -328,3 +328,124 @@ with-name: \v c. handle c
                 (identifier))
               (expression
                 (identifier)))))))))
+
+============================================================
+Effect rows
+============================================================
+
+f: Eff {Io (Fail Error)} Num,
+g: (e -> a) -> Eff {(Fail e) ..r} a -> Eff {..r} a,
+h: Eff {} Num,
+r: Eff.run (pure 1),
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (effect_type
+        (type_name)
+        (effect_row
+          (type_name)
+          (parenthesized
+            (expression
+              (type_name)
+              (type_name)))))
+      (type_name)))
+  (binding
+    (identifier)
+    (expression
+      (parenthesized
+        (expression
+          (identifier)
+          (operator)
+          (identifier)))
+      (operator)
+      (effect_type
+        (type_name)
+        (effect_row
+          (parenthesized
+            (expression
+              (type_name)
+              (identifier)))
+          (spread
+            (identifier))))
+      (identifier)
+      (operator)
+      (effect_type
+        (type_name)
+        (effect_row
+          (spread
+            (identifier))))
+      (identifier)))
+  (binding
+    (identifier)
+    (expression
+      (effect_type
+        (type_name)
+        (effect_row))
+      (type_name)))
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (parenthesized
+        (expression
+          (identifier)
+          (integer))))))
+
+============================================================
+Namespace with a type and an alias inside
+============================================================
+
+People: {
+  type User: | User (name Text) (age Num)
+    derive =,
+  User: {
+    adult?: \(User (age a)). <= 20 a,
+  },
+  U: People.User,
+},
+
+---
+
+(source_file
+  (namespace
+    (namespace_name)
+    (block_body
+      (type_definition
+        (type_name)
+        (constructor
+          (constructor_name)
+          (parenthesized
+            (expression
+              (identifier)
+              (type_name)))
+          (parenthesized
+            (expression
+              (identifier)
+              (type_name))))
+        (derive_clause
+          (operator)))
+      (namespace
+        (namespace_name)
+        (block_body
+          (binding
+            (identifier)
+            (expression
+              (lambda
+                (parenthesized
+                  (expression
+                    (type_name)
+                    (parenthesized
+                      (expression
+                        (identifier)
+                        (identifier)))))
+                (expression
+                  (operator)
+                  (integer)
+                  (identifier)))))))
+      (namespace_alias
+        (namespace_name)
+        (namespace_name)))))

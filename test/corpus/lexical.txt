@@ -2,8 +2,8 @@
 Kinds of names
 ============================================================
 
-x: [add + <= even? fold-left fact-5 _hidden Maybe Geo.Shapes.area map ~]
-y: xs |> f >> g
+x: [add + <= even? fold-left fact-5 _hidden Maybe Geo.Shapes.area map ~],
+y: xs |> f >> g,
 
 ---
 
@@ -36,7 +36,7 @@ y: xs |> f >> g
 Colon is not part of a symbol name
 ============================================================
 
-=: \a b. a
+=: \a b. a,
 
 ---
 
@@ -56,7 +56,7 @@ Comments and documentation comments
 
 ; a comment
 ;;; doc for f
-f: 1 ; trailing
+f: 1, ; trailing
 
 ---
 
@@ -70,10 +70,10 @@ f: 1 ; trailing
   (comment))
 
 ============================================================
-Comma separates block items
+Comma ends block items
 ============================================================
 
-xs: { a: 1, b: 2, + a b }
+xs: { a: 1, b: 2, + a b, },
 
 ---
 
@@ -100,7 +100,7 @@ xs: { a: 1, b: 2, + a b }
 Numbers
 ============================================================
 
-nums: [10 3.14 1e10 0x1F 0b101 1_000 1/3 0.5f -3 ~ 3]
+nums: [10 3.14 1e10 0x1F 0b101 1_000 1/3 0.5f -3 ~ 3],
 
 ---
 
@@ -125,9 +125,9 @@ nums: [10 3.14 1e10 0x1F 0b101 1_000 1/3 0.5f -3 ~ 3]
 Strings and interpolation
 ============================================================
 
-msg: "x is {x}, next is {+ x 1}"
-lit: "braces: \{ and } \n \u{1F600}"
-blk: "{ y: 2, * y 3 }"
+msg: "x is \(x), next is \(+ x 1)",
+lit: "braces: { and } \n \u{1F600}",
+blk: "\({ y: 2, * y 3, })",
 
 ---
 
@@ -153,30 +153,31 @@ blk: "{ y: 2, * y 3 }"
         (string_content)
         (escape_sequence)
         (string_content)
-        (escape_sequence)
-        (string_content)
         (escape_sequence))))
   (binding
     (identifier)
     (expression
       (string
         (interpolation
-          (binding
-            (identifier)
-            (expression
-              (integer)))
           (expression
-            (operator)
-            (identifier)
-            (integer)))))))
+            (block
+              (block_body
+                (binding
+                  (identifier)
+                  (expression
+                    (integer)))
+                (expression
+                  (operator)
+                  (identifier)
+                  (integer))))))))))
 
 ============================================================
 Version
 ============================================================
 
 project {
-  spec: 0.4.0
-}
+  spec: 0.5.0,
+},
 
 ---
 
@@ -186,3 +187,53 @@ project {
       (property)
       (expression
         (version)))))
+
+============================================================
+Missing comma is an error
+:error
+============================================================
+
+a: 1
+b: 2,
+
+---
+
+(source_file)
+
+============================================================
+Comma inside brackets is an error
+:error
+============================================================
+
+x: [1, 2],
+
+---
+
+(source_file)
+
+============================================================
+Interpolation with nested parentheses and strings
+============================================================
+
+t: "a\((f (g 1)) "in")b",
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (string
+        (string_content)
+        (interpolation
+          (expression
+            (parenthesized
+              (expression
+                (identifier)
+                (parenthesized
+                  (expression
+                    (identifier)
+                    (integer)))))
+            (string
+              (string_content))))
+        (string_content)))))

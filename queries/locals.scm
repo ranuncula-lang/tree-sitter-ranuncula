@@ -1,4 +1,4 @@
-; Ranuncula 0.4 locals (for Helix)
+; Ranuncula 0.5 locals (for Helix)
 ;
 ; Scopes: a lambda, a case arm, an arm of handle, a block `{ }` and `do { }`. Bindings in a block are visible in the whole block (the order does not
 ; matter; A1), parameters in the lambda, pattern variables in the arm, and `x <-` in the rest of the do block.

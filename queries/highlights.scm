@@ -1,4 +1,4 @@
-; Ranuncula 0.4 highlighting (for Helix)
+; Ranuncula 0.5 highlighting (for Helix)
 ;
 ; Each node is matched by at most one pattern (overlaps are removed with the predicates #match? / #not-match?),
 ; so the result does not depend on how an editor orders patterns.
@@ -15,8 +15,8 @@
 (escape_sequence) @constant.character.escape
 (string) @string
 (interpolation
-  "{" @punctuation.special
-  "}" @punctuation.special)
+  "\\(" @punctuation.special
+  ")" @punctuation.special)
 
 ; ---- Numbers ----
 (integer) @constant.numeric.integer
@@ -35,7 +35,6 @@
   "derive"
   "deprecated"
   "do"
-  "ns"
   "project"
   "extern"
   "effect"
@@ -85,8 +84,12 @@
 (operator) @operator
 ["->" "<-"] @operator
 ["\\" "." "@" ".." "..="] @punctuation.special
-["(" ")" "[" "]"] @punctuation.bracket
+["(" "[" "]"] @punctuation.bracket
+; `)` of parentheses and of `#record(`; the `)` of an interpolation is punctuation.special (above)
+(parenthesized ")" @punctuation.bracket)
+(record ")" @punctuation.bracket)
 (block_body ["{" "}"] @punctuation.bracket)
 (project ["{" "}"] @punctuation.bracket)
+(effect_row ["{" "}"] @punctuation.bracket)
 (map ["%{" "}"] @punctuation.bracket)
-[":" "|"] @punctuation.delimiter
+[":" "|" ","] @punctuation.delimiter

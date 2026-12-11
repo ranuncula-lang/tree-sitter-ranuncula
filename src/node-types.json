@@ -357,6 +357,115 @@
     }
   },
   {
+    "type": "effect_row",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "effect_type",
+          "named": true
+        },
+        {
+          "type": "float",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "invalid_number",
+          "named": true
+        },
+        {
+          "type": "list",
+          "named": true
+        },
+        {
+          "type": "map",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "parenthesized",
+          "named": true
+        },
+        {
+          "type": "rational",
+          "named": true
+        },
+        {
+          "type": "record",
+          "named": true
+        },
+        {
+          "type": "spread",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "type_argument",
+          "named": true
+        },
+        {
+          "type": "type_name",
+          "named": true
+        },
+        {
+          "type": "version",
+          "named": true
+        },
+        {
+          "type": "wildcard",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_name",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "effect_row",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "expression",
     "named": true,
     "fields": {},
@@ -374,6 +483,10 @@
         },
         {
           "type": "do",
+          "named": true
+        },
+        {
+          "type": "effect_type",
           "named": true
         },
         {
@@ -571,43 +684,11 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": false,
       "types": [
         {
-          "type": "alias_definition",
-          "named": true
-        },
-        {
-          "type": "bind_step",
-          "named": true
-        },
-        {
-          "type": "binding",
-          "named": true
-        },
-        {
-          "type": "effect_definition",
-          "named": true
-        },
-        {
           "type": "expression",
-          "named": true
-        },
-        {
-          "type": "namespace",
-          "named": true
-        },
-        {
-          "type": "namespace_alias",
-          "named": true
-        },
-        {
-          "type": "project",
-          "named": true
-        },
-        {
-          "type": "type_definition",
           "named": true
         }
       ]
@@ -657,6 +738,10 @@
       "types": [
         {
           "type": "block",
+          "named": true
+        },
+        {
+          "type": "effect_type",
           "named": true
         },
         {
@@ -740,6 +825,10 @@
       "types": [
         {
           "type": "block",
+          "named": true
+        },
+        {
+          "type": "effect_type",
           "named": true
         },
         {
@@ -889,6 +978,10 @@
           "named": true
         },
         {
+          "type": "effect_type",
+          "named": true
+        },
+        {
           "type": "float",
           "named": true
         },
@@ -1025,6 +1118,10 @@
           "named": true
         },
         {
+          "type": "effect_type",
+          "named": true
+        },
+        {
           "type": "float",
           "named": true
         },
@@ -1101,6 +1198,10 @@
       "types": [
         {
           "type": "block",
+          "named": true
+        },
+        {
+          "type": "effect_type",
           "named": true
         },
         {
@@ -1365,6 +1466,10 @@
     "named": false
   },
   {
+    "type": ",",
+    "named": false
+  },
+  {
     "type": "->",
     "named": false
   },
@@ -1398,6 +1503,10 @@
   },
   {
     "type": "\\",
+    "named": false
+  },
+  {
+    "type": "\\(",
     "named": false
   },
   {
@@ -1481,10 +1590,6 @@
   {
     "type": "namespace_name",
     "named": true
-  },
-  {
-    "type": "ns",
-    "named": false
   },
   {
     "type": "operator",

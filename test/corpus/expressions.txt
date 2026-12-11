@@ -4,7 +4,7 @@ Application and pipeline
 
 r: xs
   |> map (\x. + x 1)
-  >> List.sum
+  >> List.sum,
 
 ---
 
@@ -30,7 +30,7 @@ r: xs
 Lambda with typed and destructuring parameters
 ============================================================
 
-f: \(x Num) (Pair a b) _. + x a
+f: \(x Num) (Pair a b) _. + x a,
 
 ---
 
@@ -63,7 +63,7 @@ g: \xs. case xs
   | [x] if (> x 0) -> x
   | [x ..rest] -> + x (g rest)
   | [..init last] -> last
-  | _ -> 0
+  | _ -> 0,
 
 ---
 
@@ -126,10 +126,10 @@ Block with unordered bindings
 ============================================================
 
 v: {
-  y: + x 1
-  x: 2
-  * x y
-}
+  y: + x 1,
+  x: 2,
+  * x y,
+},
 
 ---
 
@@ -159,10 +159,10 @@ Do block
 ============================================================
 
 main: do {
-  line <- Io.read-line
-  n: String.length line
-  Io.println "{n}"
-}
+  line <- Io.read-line,
+  n: String.length line,
+  Io.println "\(n)",
+},
 
 ---
 
@@ -193,11 +193,11 @@ Lists, maps and records
 ============================================================
 
 a: [1 2
-    3]
-m: %{"a" 1 "b" 2}
-p: #record(User (name "rei") (age 20))
-q: #copy(User p (age 21))
-r: #re("a+b")
+    3],
+m: %{"a" 1 "b" 2},
+p: #record(User (name "rei") (age 20)),
+q: #copy(User p (age 21)),
+r: #re("a+b"),
 
 ---
 
@@ -257,8 +257,8 @@ r: #re("a+b")
 Type argument and holes
 ============================================================
 
-e: empty @List
-size: _m Num -> Num
+e: empty @List,
+size: _m Num -> Num,
 
 ---
 
@@ -278,17 +278,17 @@ size: _m Num -> Num
       (type_name))))
 
 ============================================================
-Layout: items on lines and separated by commas
+Items end with commas; line breaks have no meaning
 ============================================================
 
 r: {
-  a: 1, b: 2
+  a: 1, b: 2,
   c: + a
-    b
-  * c 2
-}
-s: [1 .. 5]
-t: [a ..= b]
+    b,
+  * c 2,
+},
+s: [1 .. 5],
+t: [a ..= b],
 
 ---
 
@@ -330,3 +330,43 @@ t: [a ..= b]
         (identifier)
         (range_operator)
         (identifier)))))
+
+============================================================
+Case in a binding of a block
+============================================================
+
+v: {
+  y: case x
+    | 1 -> 2
+    | _ -> 3,
+  + y 1,
+},
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (block
+        (block_body
+          (binding
+            (identifier)
+            (expression
+              (case
+                (expression
+                  (identifier))
+                (arm
+                  (pattern
+                    (integer))
+                  (expression
+                    (integer)))
+                (arm
+                  (pattern
+                    (wildcard))
+                  (expression
+                    (integer))))))
+          (expression
+            (operator)
+            (identifier)
+            (integer)))))))

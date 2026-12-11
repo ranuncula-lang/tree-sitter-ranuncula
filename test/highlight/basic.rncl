@@ -2,11 +2,12 @@
 ; <- comment
 ;;; Factorial
 ; <- comment.line.documentation
-fact: Num -> Num
+fact: Num -> Num,
 ; <- function
 ;   ^ punctuation.delimiter
 ;     ^ type
 ;         ^ operator
+;               ^ punctuation.delimiter
 fact: \n. case n
 ;     ^ punctuation.special
 ;      ^ variable.parameter
@@ -15,12 +16,24 @@ fact: \n. case n
   | 0 -> 1
 ; ^ punctuation.delimiter
 ;   ^ constant.numeric.integer
-  | n if (< 0 n) -> * n (fact (- n 1))
+  | n if (< 0 n) -> * n (fact (- n 1)),
 ;     ^ keyword
 ;         ^ operator
-msg: "fact is {fact 5}\n"
+msg: "fact is \(fact 5) {braces}\n",
 ;    ^ string
 ;             ^ punctuation.special
-;                     ^ constant.character.escape
-xs: [1 ..= 5]
+;                     ^ punctuation.special
+;                         ^ string
+;                               ^ constant.character.escape
+xs: [1 ..= 5],
 ;       ^ punctuation.special
+f: Eff {Io (Fail Error)} Num,
+;  ^ type
+;      ^ punctuation.bracket
+;       ^ type
+;           ^ type
+project {
+; <- keyword
+  entry: Main.main,
+; ^ variable.other.member
+},

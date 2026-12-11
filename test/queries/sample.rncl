@@ -1,33 +1,33 @@
 ; queries sample: indents, text objects and locals
-ns Main {
+Main: {
   ;;; sum of a list
-  total: List Num -> Num
+  total: List Num -> Num,
   total: \xs. case xs
     | [] -> 0
-    | [x ..rest] -> + x (total rest)
+    | [x ..rest] -> + x (total rest),
   type Shape:
     | Square Num
     | Rect Num Num
-    derive show
+    derive inspect,
   area: \(s Shape). {
-    k: 2
+    k: 2,
     case s
       | Square n -> * n n
-      | Rect w h -> * (* w h) k
-  }
+      | Rect w h -> * (* w h) k,
+  },
   xs: [1 2
-       3]
+       3],
   main: do {
-    line <- Io.read-line
-    Io.println line
-  }
+    line <- Io.read-line,
+    Io.println line,
+  },
   piped: xs
     |> map (\(x Num). + x 1)
-    |> List.sum
+    |> List.sum,
   effect Ask a {
-    ask: Unit -> a
-  }
+    ask: Unit -> a,
+  },
   with-name: \v c. handle c
     | Ask.ask _ -> resume v
-    | pure x -> x
-}
+    | pure x -> x,
+},

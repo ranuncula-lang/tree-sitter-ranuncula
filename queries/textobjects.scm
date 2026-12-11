@@ -1,4 +1,4 @@
-; Ranuncula 0.4 text objects (for Helix)
+; Ranuncula 0.5 text objects (for Helix)
 ;   mf / ]f: function (a binding `name: value`, inside is the right side; a lambda, inside is its body)
 ;   ma / ]a: lambda parameter
 ;   me / ]e: arm of case or handle `| pattern -> body`. inside is the body

@@ -2,18 +2,69 @@
 specification code example 2
 ============================================================
 
+msg: "x is \(x), next is \(+ x 1)",
+total: "total: \({ s: + a b, * s 2, })",
+json: "{\"a\": 1}",
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (string
+        (string_content)
+        (interpolation
+          (expression
+            (identifier)))
+        (string_content)
+        (interpolation
+          (expression
+            (operator)
+            (identifier)
+            (integer))))))
+  (binding
+    (identifier)
+    (expression
+      (string
+        (string_content)
+        (interpolation
+          (expression
+            (block
+              (block_body
+                (binding
+                  (identifier)
+                  (expression
+                    (operator)
+                    (identifier)
+                    (identifier)))
+                (expression
+                  (operator)
+                  (identifier)
+                  (integer)))))))))
+  (binding
+    (identifier)
+    (expression
+      (string
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (escape_sequence)
+        (string_content)))))
+
+============================================================
+specification code example 3
+============================================================
+
 total: xs
   |> map (\x. * x x)
-  |> fold + 0
-
-area @Circle: \(Circle r).
-  * (* r r) 355/113
+  |> fold + 0,
 
 describe: \n. case n
   | 0 -> "zero"
-  | n -> "other"
+  | n -> "other",
 
-small: { a: 1, b: 2, + a b }
+small: { a: 1, b: 2, + a b, },
 
 ---
 
@@ -36,25 +87,6 @@ small: { a: 1, b: 2, + a b }
       (identifier)
       (operator)
       (integer)))
-  (binding
-    (implementation_name
-      (identifier)
-      (type_argument
-        (type_name)))
-    (expression
-      (lambda
-        (parenthesized
-          (expression
-            (type_name)
-            (identifier)))
-        (expression
-          (operator)
-          (parenthesized
-            (expression
-              (operator)
-              (identifier)
-              (identifier)))
-          (rational)))))
   (binding
     (identifier)
     (expression
@@ -95,13 +127,10 @@ small: { a: 1, b: 2, + a b }
             (identifier)))))))
 
 ============================================================
-specification code example 3
+specification code example 4
 ============================================================
 
-project {
-  entry: Main.main
-  spec: 0.4
-}
+project { entry: Main.main, spec: 0.5, },
 
 ---
 
@@ -117,14 +146,13 @@ project {
         (rational)))))
 
 ============================================================
-specification code example 4
+specification code example 5
 ============================================================
 
-ones: Cons 1 ones                       ; よい
-fibs: Cons 0 (Cons 1 (List.zip-with + fibs (List.drop 1 fibs)))   ; よい
-go: \n. + n (go (- n 1))                ; よい
-f: Maybe.get-or (\x. x) (Some f)        ; エラー
-x: + x 1                                ; エラー
+ones: Cons 1 ones,                     ; よい
+go: \n. + n (go (- n 1)),              ; よい
+f: Maybe.get-or (\x. x) (Some f),      ; エラー
+x: + x 1,                              ; エラー
 
 ---
 
@@ -135,26 +163,6 @@ x: + x 1                                ; エラー
       (type_name)
       (integer)
       (identifier)))
-  (comment)
-  (binding
-    (identifier)
-    (expression
-      (type_name)
-      (integer)
-      (parenthesized
-        (expression
-          (type_name)
-          (integer)
-          (parenthesized
-            (expression
-              (identifier)
-              (operator)
-              (identifier)
-              (parenthesized
-                (expression
-                  (identifier)
-                  (integer)
-                  (identifier)))))))))
   (comment)
   (binding
     (identifier)
@@ -200,15 +208,80 @@ x: + x 1                                ; エラー
 specification code example 6
 ============================================================
 
-xs: [1 2 3]
-e: []
-r1: [1 .. 5]           ; [1 2 3 4]
-r2: [1 ..= 5]          ; [1 2 3 4 5]
-m: %{"a" 1 "b" 2}
-s: Set.of [1 2 3]
-a: Array.of [1 2 3]
-b: Bytes.of [0 255]
-re: #re("a+")
+add: \x y. + x y,
+area: \(w Num) (h Num). * w h,
+dist: \(Pair x y). + (* x x) (* y y),
+const: \x _. x,
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (lambda
+        (identifier)
+        (identifier)
+        (expression
+          (operator)
+          (identifier)
+          (identifier)))))
+  (binding
+    (identifier)
+    (expression
+      (lambda
+        (parenthesized
+          (expression
+            (identifier)
+            (type_name)))
+        (parenthesized
+          (expression
+            (identifier)
+            (type_name)))
+        (expression
+          (operator)
+          (identifier)
+          (identifier)))))
+  (binding
+    (identifier)
+    (expression
+      (lambda
+        (parenthesized
+          (expression
+            (type_name)
+            (identifier)
+            (identifier)))
+        (expression
+          (operator)
+          (parenthesized
+            (expression
+              (operator)
+              (identifier)
+              (identifier)))
+          (parenthesized
+            (expression
+              (operator)
+              (identifier)
+              (identifier)))))))
+  (binding
+    (identifier)
+    (expression
+      (lambda
+        (identifier)
+        (wildcard)
+        (expression
+          (identifier))))))
+
+============================================================
+specification code example 7
+============================================================
+
+xs: [1 2 3],
+r1: [1 .. 5],          ; [1 2 3 4]
+r2: [1 ..= 5],         ; [1 2 3 4 5]
+m: %{"a" 1 "b" 2},
+s: Set.of [1 2 3],
+re: #re("a+"),
 
 ---
 
@@ -220,10 +293,6 @@ re: #re("a+")
         (integer)
         (integer)
         (integer))))
-  (binding
-    (identifier)
-    (expression
-      (list)))
   (binding
     (identifier)
     (expression
@@ -261,35 +330,20 @@ re: #re("a+")
   (binding
     (identifier)
     (expression
-      (identifier)
-      (list
-        (integer)
-        (integer)
-        (integer))))
-  (binding
-    (identifier)
-    (expression
-      (identifier)
-      (list
-        (integer)
-        (integer))))
-  (binding
-    (identifier)
-    (expression
       (record
         (sugar_name)
         (string
           (string_content))))))
 
 ============================================================
-specification code example 7
+specification code example 8
 ============================================================
 
 describe: \n. case n
   | 0 -> "zero"
   | 1 | 2 -> "small"
   | n if (< n 0) -> "negative"
-  | n -> "other"
+  | n -> "other",
 
 ---
 
@@ -337,14 +391,14 @@ describe: \n. case n
                   (string_content))))))))))
 
 ============================================================
-specification code example 8
+specification code example 9
 ============================================================
 
 add-texts: \a b. do {
-  x <- Text.to-num a
-  y <- Text.to-num b
-  pure (+ x y)
-}
+  x <- Text.to-num a,
+  y <- Text.to-num b,
+  pure (+ x y),
+},
 
 ---
 
@@ -377,30 +431,16 @@ add-texts: \a b. do {
                     (identifier)))))))))))
 
 ============================================================
-specification code example 9
+specification code example 10
 ============================================================
 
-type User: User (name Text) (age Num)
-u: #record(User (name "rei") (age 20))
-v: (User "rei" 20)
-w: #copy(User u (age 21))
-n: User.name u
+u: #record(User (name "rei") (age 20)),
+w: #copy(User u (age 21)),
+n: User.name u,
 
 ---
 
 (source_file
-  (type_definition
-    (type_name)
-    (constructor
-      (constructor_name)
-      (parenthesized
-        (expression
-          (identifier)
-          (type_name)))
-      (parenthesized
-        (expression
-          (identifier)
-          (type_name)))))
   (binding
     (identifier)
     (expression
@@ -419,15 +459,6 @@ n: User.name u
   (binding
     (identifier)
     (expression
-      (parenthesized
-        (expression
-          (type_name)
-          (string
-            (string_content))
-          (integer)))))
-  (binding
-    (identifier)
-    (expression
       (record
         (sugar_name)
         (type_name)
@@ -443,18 +474,18 @@ n: User.name u
       (identifier))))
 
 ============================================================
-specification code example 10
+specification code example 11
 ============================================================
 
-type Maybe a: | None | Some a
+type Maybe a: | None | Some a,
 type Color:
   | Red
   | Green
-  derive show =
-type Point: Point Num Num
-type User: User (name Text) (age Num)
-type Positive: _Positive Num          ; 外に見せない構成子
-alias Pos: Pair Num Num
+  derive inspect =,
+type Point: | Point Num Num,
+type User: | User (name Text) (age Num),
+type Positive: | _Positive Num,
+alias Pos: Pair Num Num,
 
 ---
 
@@ -499,7 +530,6 @@ alias Pos: Pair Num Num
     (constructor
       (constructor_name)
       (type_name)))
-  (comment)
   (alias_definition
     (type_name)
     (expression
@@ -508,15 +538,12 @@ alias Pos: Pair Num Num
       (type_name))))
 
 ============================================================
-specification code example 11
+specification code example 12
 ============================================================
 
-area: _a -> Num
-area @Rect: \(Rect w h). * w h
-then @(Result e): \f r. case r
-  | Ok x -> f x
-  | Err e -> Err e
-n: fold + 0 (pure @List 5)
+area: _a -> Num,
+area @Rect: \(Rect w h). * w h,
+n: fold + 0 (pure @List 5),
 
 ---
 
@@ -544,36 +571,6 @@ n: fold + 0 (pure @List 5)
           (identifier)
           (identifier)))))
   (binding
-    (implementation_name
-      (identifier)
-      (type_argument
-        (parenthesized
-          (expression
-            (type_name)
-            (identifier)))))
-    (expression
-      (lambda
-        (identifier)
-        (identifier)
-        (expression
-          (case
-            (expression
-              (identifier))
-            (arm
-              (pattern
-                (type_name)
-                (identifier))
-              (expression
-                (identifier)
-                (identifier)))
-            (arm
-              (pattern
-                (type_name)
-                (identifier))
-              (expression
-                (type_name)
-                (identifier))))))))
-  (binding
     (identifier)
     (expression
       (identifier)
@@ -587,16 +584,11 @@ n: fold + 0 (pure @List 5)
           (integer))))))
 
 ============================================================
-specification code example 12
+specification code example 13
 ============================================================
 
-effect Ask a {
-  ask: Unit -> a
-}
-
-effect Fail e {
-  fail: e -> a
-}
+effect Ask a { ask: Unit -> a, },
+effect Fail e { fail: e -> a, },
 
 ---
 
@@ -623,13 +615,13 @@ effect Fail e {
           (identifier))))))
 
 ============================================================
-specification code example 14
+specification code example 16
 ============================================================
 
-ns Crypto {
-  sha256: Text -> Text
-  sha256: extern "ext/hash.wasm" "sha256"
-}
+Crypto: {
+  sha256: Text -> Text,
+  sha256: extern "ext/hash.wasm" "sha256",
+},
 
 ---
 
@@ -653,11 +645,11 @@ ns Crypto {
               (string_content))))))))
 
 ============================================================
-specification code example 15
+specification code example 17
 ============================================================
 
-fact-5: Test.eq "fact 5" (fact 5) 120
-greet-test: Test.eq "greet" (Test.run-io ["rei"] greet) (Pair ["hello, rei"] Unit)
+fact-5: Test.eq "fact 5" (fact 5) 120,
+greet-test: Test.eq "greet" (Test.run-io ["rei"] greet) (Pair ["hello, rei"] Unit),
 
 ---
 
@@ -695,13 +687,13 @@ greet-test: Test.eq "greet" (Test.run-io ["rei"] greet) (Pair ["hello, rei"] Uni
           (type_name))))))
 
 ============================================================
-specification code example 16
+specification code example 18
 ============================================================
 
-map: (a -> b) -> _m a -> _m b
-fold: (b -> a -> b) -> b -> _m a -> b
-then: (a -> _m b) -> _m a -> _m b
-pure: a -> _m a
+map: (a -> b) -> _m a -> _m b,
+fold: (b -> a -> b) -> b -> _m a -> b,
+then: (a -> _m b) -> _m a -> _m b,
+pure: a -> _m a,
 
 ---
 
@@ -761,88 +753,44 @@ pure: a -> _m a
       (identifier))))
 
 ============================================================
-specification code example 18
-============================================================
-
-type Error:
-  | InvalidNumber
-  | OutOfRange
-  | DivisionByZero
-  | FileNotFound Text
-  | PermissionDenied Text
-  | IoError Text
-  | InvalidRegex Text
-  | InvalidUtf8
-  derive show =
-
----
-
-(source_file
-  (type_definition
-    (type_name)
-    (constructor
-      (constructor_name))
-    (constructor
-      (constructor_name))
-    (constructor
-      (constructor_name))
-    (constructor
-      (constructor_name)
-      (type_name))
-    (constructor
-      (constructor_name)
-      (type_name))
-    (constructor
-      (constructor_name)
-      (type_name))
-    (constructor
-      (constructor_name)
-      (type_name))
-    (constructor
-      (constructor_name))
-    (derive_clause
-      (identifier)
-      (operator))))
-
-============================================================
 specification code example 20
 ============================================================
 
-; main.rncl(ns の外に束縛を書く唯一のファイル)
-project { entry: Main.main }
+; main.rncl
+project { entry: Main.main, },
 
 ;;; Area of a circle, using 355/113 as pi.
-circle-area: \r. * (* r r) 355/113
+circle-area: \r. * (* r r) 355/113,
 
-fact: Num -> Num
+fact: Num -> Num,
 fact: \n. case n
   | 0 -> 1
   | n if (< 0 n) -> * n (fact (- n 1))
-  | _ -> 0
+  | _ -> 0,
 
 squares: [1 ..= 4]
   |> map (\x. * x x)
-  |> fold + 0
+  |> fold + 0,
 
-ones: Cons 1 ones
+ones: Cons 1 ones,
 
 read-number: do {
-  line <- Io.read-line
-  s <- Fail.from-maybe (IoError "no input") line
-  n <- Text.to-num s
-  pure (* n 2)
-}
+  line <- Io.read-line,
+  s <- Fail.from-maybe (IoError "no input") line,
+  n <- Text.to-num s,
+  pure (* n 2),
+},
 
 main: do {
-  n <- Fail.catch (\e. 0) read-number
-  Io.println "double: {n}, fact: {fact 5}, squares: {squares}"
-}
+  n <- Fail.catch (\e. 0) read-number,
+  Io.println "double: \(n), fact: \(fact 5), squares: \(squares)",
+},
 
-fact-5: Test.eq "fact 5" (fact 5) 120
-first-three: Test.eq "ones" (List.take 3 ones) [1 1 1]
+fact-5: Test.eq "fact 5" (fact 5) 120,
+first-three: Test.eq "ones" (List.take 3 ones) [1 1 1],
 read-test: Test.eq "read"
   (Test.run-io ["21"] (Fail.to-result read-number))
-  (Pair [] (Ok 42))
+  (Pair [] (Ok 42)),
 
 ---
 
@@ -1058,20 +1006,19 @@ specification code example 21
 ============================================================
 
 ; geo.rncl
-ns Geo {
-  type Rect: Rect (w Num) (h Num)
-  type Circle: Circle (r Num)
+Geo: {
+  type Rect: | Rect (w Num) (h Num),
+  type Circle: | Circle (r Num),
 
-  area: _a -> Num
-  area @Rect: \(Rect w h). * w h
-  area @Circle: \(Circle r).
-    * (* r r) 355/113
+  area: _a -> Num,
+  area @Rect: \(Rect w h). * w h,
+  area @Circle: \(Circle r). * (* r r) 355/113,
 
-  total-area: List a -> Num where a has area
+  total-area: List a -> Num where a has area,
   total-area: \xs. xs
     |> map area
-    |> fold + 0
-}
+    |> fold + 0,
+},
 
 ---
 
@@ -1171,17 +1118,17 @@ specification code example 22
 ============================================================
 
 ; pos.rncl
-ns Pos {
-  type Positive: _Positive Num
-    derive show =
+Pos: {
+  type Positive: | _Positive Num
+    derive inspect =,
 
-  make: Num -> Maybe Positive
+  make: Num -> Maybe Positive,
   make: \n. case n
     | n if (< 0 n) -> Some (_Positive n)
-    | _ -> None
+    | _ -> None,
 
-  value: \(_Positive n). n
-}
+  value: \(_Positive n). n,
+},
 
 ---
 
@@ -1250,20 +1197,20 @@ specification code example 23
 ============================================================
 
 ; people.rncl
-ns People {
-  type User: User (name Text) (age Num)
-    derive =
+People: {
+  type User: | User (name Text) (age Num)
+    derive =,
 
-  ns User {
-    adult?: \(User (age a)). <= 20 a
-    greet: \u. "hello, {User.name u}"
+  User: {
+    adult?: \(User (age a)). <= 20 a,
+    greet: \u. "hello, \(User.name u)",
     hello: greet
-      deprecated "use People.User.greet"
-  }
+      deprecated "use People.User.greet",
+  },
 
-  _default-age: 20
-  make: \n. #record(User (name n) (age _default-age))
-}
+  _default-age: 20,
+  make: \n. #record(User (name n) (age _default-age)),
+},
 
 ---
 
@@ -1349,22 +1296,20 @@ ns People {
 specification code example 24
 ============================================================
 
-; ask.rncl(利用者の効果)
-ns Greet {
-  effect Ask a {
-    ask: Unit -> a
-  }
+; greet.rncl(利用者の効果)
+Greet: {
+  effect Ask a { ask: Unit -> a, },
 
   greet: do {
-    name <- Ask.ask Unit
-    pure "hello, {name}"
-  }
+    name <- Ask.ask Unit,
+    pure "hello, \(name)",
+  },
 
   with-name: \v c. handle c
-    | Ask.ask _ -> resume v
+    | Ask.ask _ -> resume v,
 
-  r: Eff.run (with-name "rei" greet)     ; "hello, rei"
-}
+  r: Eff.run (with-name "rei" greet),
+},
 
 ---
 
@@ -1426,27 +1371,26 @@ ns Greet {
               (identifier)
               (string
                 (string_content))
-              (identifier)))))
-      (comment))))
+              (identifier))))))))
 
 ============================================================
 specification code example 25
 ============================================================
 
-; errors.rncl(失敗の型をそろえる)
-ns App {
+; app.rncl(失敗の型をそろえる)
+App: {
   type AppError:
     | NoInput
     | Bad Error
-    derive show =
+    derive inspect =,
 
   read-number: do {
-    line <- Io.read-line
-    s <- Fail.from-maybe NoInput line
-    n <- Result.map-err Bad (Text.to-num s)
-    pure (* n 2)
-  }
-}
+    line <- Io.read-line,
+    s <- Fail.from-maybe NoInput line,
+    n <- Result.map-err Bad (Text.to-num s),
+    pure (* n 2),
+  },
+},
 
 ---
 

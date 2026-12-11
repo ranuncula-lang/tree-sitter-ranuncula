@@ -1,44 +1,42 @@
-project {
-; <- keyword
-  entry: Main.main
-; ^ variable.other.member
-}
-ns Main {
-; <- keyword
-;  ^ namespace
+Main: {
+; <- namespace
   type Shape:
 ; ^ keyword
 ;      ^ type
     | Circle Num
+;   ^ punctuation.delimiter
 ;     ^ constructor
-    derive show
+    derive inspect,
 ;   ^ keyword
-  show@Shape: \_. "shape"
+  inspect@Shape: \_. "shape",
 ; ^ function
-;     ^ punctuation.special
-;      ^ type
-;              ^ variable.builtin
-  _hidden: 1
+;        ^ punctuation.special
+;         ^ type
+;                 ^ variable.builtin
+  _hidden: 1,
 ; ^ variable.other.member.private
+  S: Main.Shapes,
+; ^ namespace
+;    ^ namespace
   main: do {
 ;       ^ keyword
-    line <- Io.read-line
+    line <- Io.read-line,
 ;   ^ variable
 ;        ^ operator
-    Io.println #copy(Main.Shape line)
+    Io.println #copy(Main.Shape line),
 ;              ^ function.macro
-  }
+  },
   effect Ask a {
 ; ^ keyword
 ;        ^ type
-    ask: Unit -> a
+    ask: Unit -> a,
 ;   ^ function
-  }
+  },
   with-name: \v c. handle c
 ;                   ^ keyword
     | Ask.ask _ -> resume v
 ;     ^ function
 ;                  ^ keyword
-    | pure x -> x
+    | pure x -> x,
 ;     ^ keyword
-}
+},
