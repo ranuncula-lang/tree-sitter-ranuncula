@@ -1,6 +1,6 @@
 # tree-sitter-ranuncula
 
-A tree-sitter grammar for the language Ranuncula 0.5, with queries for Helix (highlighting, indentation, text objects, locals). The language is specified in `docs/ranuncula-0.5-spec.typ` in [ranuncula-lang/Ranuncula](https://github.com/ranuncula-lang/Ranuncula). Ranuncula 0.4 sources (items separated by layout, `ns`, interpolation with `{ }`) are not read.
+A tree-sitter grammar for the language Ranuncula 0.6, with queries for Helix (highlighting, indentation, text objects, locals). The language is specified in `docs/ranuncula-0.6-spec.typ` in [ranuncula-lang/Ranuncula](https://github.com/ranuncula-lang/Ranuncula). Ranuncula 0.4 sources (items separated by layout, `ns`, interpolation with `{ }`) are not read.
 
 It reads the lexical elements, items ended by `,`, definitions, namespaces, effects, `project { }`, expressions, `case` and `handle` arms and patterns. It has no meaning such as type checking.
 
@@ -73,7 +73,7 @@ Indentation is only for the eye (A48). It follows the rules of `rana fmt`.
 
 ## Using with Helix
 
-Add the following to `~/.config/helix/languages.toml`. Put `rana` (Rana 0.5.0 or later) on your `PATH`.
+Add the following to `~/.config/helix/languages.toml`. Put `rana` (Rana 0.6.0 or later) on your `PATH`.
 
 ```toml
 [language-server.rana]
@@ -148,10 +148,10 @@ npm test
 - `scripts/check_no_error.sh`: the syntax trees of the specification examples (`test/corpus/spec_examples.txt`) contain no `ERROR` or `MISSING`
 - `scripts/check_queries.sh`: the captures of the indentation, text object and locals queries on `test/queries/sample.rncl` equal `test/queries/*.expected` (`--update` rewrites them)
 
-`test/corpus/spec_examples.txt` holds the code examples of the 0.5 specification (`docs/ranuncula-0.5-spec.typ` in the Ranuncula repository) that `rana fmt` accepts (21 of 25; the others are fragments such as the list of reserved words). Regenerate it when the specification changes.
+`test/corpus/spec_examples.txt` holds the code examples of the 0.6 specification (`docs/ranuncula-0.6-spec.typ` in the Ranuncula repository) that `rana fmt` accepts (22 of 25; the others are fragments such as the list of reserved words). Regenerate it when the specification changes.
 
 ```bash
-python3 scripts/gen_spec_examples.py ../Ranuncula/docs/ranuncula-0.5-spec.typ rana
+python3 scripts/gen_spec_examples.py ../Ranuncula/docs/ranuncula-0.6-spec.typ rana
 ```
 
 ```bash

@@ -130,7 +130,7 @@ small: { a: 1, b: 2, + a b, },
 specification code example 4
 ============================================================
 
-project { entry: Main.main, spec: 0.5, },
+project { entry: Main.main, spec: 0.6, },
 
 ---
 
@@ -613,6 +613,87 @@ effect Fail e { fail: e -> a, },
           (identifier)
           (operator)
           (identifier))))))
+
+============================================================
+specification code example 15
+============================================================
+
+Geo: {
+  type Rect: | Rect (w Num) (h Num),
+  area: \(Rect w h). * w h,
+  _helper: 1,
+  Shapes: {
+    unit: (Rect 1 1),          ; 構成子が型と同じ名前なので括弧が要る(N104)
+  },
+},
+
+Main: {
+  S: Geo.Shapes,
+  main: Io.println "\(Geo.area S.unit)",
+},
+
+---
+
+(source_file
+  (namespace
+    (namespace_name)
+    (block_body
+      (type_definition
+        (type_name)
+        (constructor
+          (constructor_name)
+          (parenthesized
+            (expression
+              (identifier)
+              (type_name)))
+          (parenthesized
+            (expression
+              (identifier)
+              (type_name)))))
+      (binding
+        (identifier)
+        (expression
+          (lambda
+            (parenthesized
+              (expression
+                (type_name)
+                (identifier)
+                (identifier)))
+            (expression
+              (operator)
+              (identifier)
+              (identifier)))))
+      (binding
+        (identifier)
+        (expression
+          (integer)))
+      (namespace
+        (namespace_name)
+        (block_body
+          (binding
+            (identifier)
+            (expression
+              (parenthesized
+                (expression
+                  (type_name)
+                  (integer)
+                  (integer)))))
+          (comment)))))
+  (namespace
+    (namespace_name)
+    (block_body
+      (namespace_alias
+        (namespace_name)
+        (namespace_name))
+      (binding
+        (identifier)
+        (expression
+          (identifier)
+          (string
+            (interpolation
+              (expression
+                (identifier)
+                (identifier)))))))))
 
 ============================================================
 specification code example 16
