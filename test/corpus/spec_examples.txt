@@ -130,7 +130,7 @@ small: { a: 1, b: 2, + a b, },
 specification code example 4
 ============================================================
 
-project { entry: Main.main, spec: 0.6, },
+project { entry: Main.main, spec: 0.7, },
 
 ---
 
