@@ -1,9 +1,0 @@
-x : "a\r\n" ,
-;; <- function
-;;   ^ string
-;;     ^ constant.character.escape
-f : \ Num , num.quot %1 2 ,
-;; <- function
-;;    ^ type
-main : io.println (show (f x))
-;; <- function
