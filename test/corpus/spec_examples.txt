@@ -130,7 +130,7 @@ small: { a: 1, b: 2, + a b, },
 specification code example 4
 ============================================================
 
-project { entry: Main.main, spec: 0.8, },
+project { entry: Main.main, spec: 0.9, libs: ["../geo-lib" "vendor/json"], },
 
 ---
 
@@ -143,7 +143,15 @@ project { entry: Main.main, spec: 0.8, },
     (project_item
       (property)
       (expression
-        (rational)))))
+        (rational)))
+    (project_item
+      (property)
+      (expression
+        (list
+          (string
+            (string_content))
+          (string
+            (string_content)))))))
 
 ============================================================
 specification code example 5
@@ -587,6 +595,108 @@ n: fold + 0 (pure @List 5),
 specification code example 13
 ============================================================
 
+xs: List (has inspect),
+xs: [1 "a" True],
+lines: map inspect xs,              ; ["1" "\"a\"" "True"]
+
+shapes: List (has area),
+shapes: [(Rect 2 3) (Circle 1)],
+total: fold + 0 (map area shapes),
+
+load: Result (has display) Num,
+load: do {
+  s <- read-config "a.txt",         ; Result FileError Text
+  n <- parse s,                     ; Result ParseError Num
+  pure n,
+},
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (type_name)
+      (has_type
+        (identifier))))
+  (binding
+    (identifier)
+    (expression
+      (list
+        (integer)
+        (string
+          (string_content))
+        (type_name))))
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (identifier)
+      (identifier)))
+  (comment)
+  (binding
+    (identifier)
+    (expression
+      (type_name)
+      (has_type
+        (identifier))))
+  (binding
+    (identifier)
+    (expression
+      (list
+        (parenthesized
+          (expression
+            (type_name)
+            (integer)
+            (integer)))
+        (parenthesized
+          (expression
+            (type_name)
+            (integer))))))
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (operator)
+      (integer)
+      (parenthesized
+        (expression
+          (identifier)
+          (identifier)
+          (identifier)))))
+  (binding
+    (identifier)
+    (expression
+      (type_name)
+      (has_type
+        (identifier))
+      (type_name)))
+  (binding
+    (identifier)
+    (expression
+      (do
+        (block_body
+          (bind_step
+            (identifier)
+            (expression
+              (identifier)
+              (string
+                (string_content))))
+          (comment)
+          (bind_step
+            (identifier)
+            (expression
+              (identifier)
+              (identifier)))
+          (comment)
+          (expression
+            (identifier)
+            (identifier)))))))
+
+============================================================
+specification code example 14
+============================================================
+
 effect Ask a { ask: Unit -> a, },
 effect Fail e { fail: e -> a, },
 
@@ -615,7 +725,7 @@ effect Fail e { fail: e -> a, },
           (identifier))))))
 
 ============================================================
-specification code example 15
+specification code example 16
 ============================================================
 
 Geo: {
@@ -696,7 +806,7 @@ Main: {
                 (identifier)))))))))
 
 ============================================================
-specification code example 16
+specification code example 17
 ============================================================
 
 Crypto: {
@@ -726,7 +836,7 @@ Crypto: {
               (string_content))))))))
 
 ============================================================
-specification code example 17
+specification code example 18
 ============================================================
 
 fact-5: Test.eq "fact 5" (fact 5) 120,
@@ -768,7 +878,7 @@ greet-test: Test.eq "greet" (Test.run-io ["rei"] greet) (Pair ["hello, rei"] Uni
           (type_name))))))
 
 ============================================================
-specification code example 18
+specification code example 19
 ============================================================
 
 map: (a -> b) -> _m a -> _m b,
@@ -834,7 +944,7 @@ pure: a -> _m a,
       (identifier))))
 
 ============================================================
-specification code example 20
+specification code example 21
 ============================================================
 
 ; main.rncl
@@ -1083,7 +1193,7 @@ read-test: Test.eq "read"
               (integer))))))))
 
 ============================================================
-specification code example 21
+specification code example 22
 ============================================================
 
 ; geo.rncl
@@ -1195,7 +1305,7 @@ Geo: {
               (integer))))))))
 
 ============================================================
-specification code example 22
+specification code example 23
 ============================================================
 
 ; pos.rncl
@@ -1274,7 +1384,7 @@ Pos: {
               (identifier))))))))
 
 ============================================================
-specification code example 23
+specification code example 24
 ============================================================
 
 ; people.rncl
@@ -1374,7 +1484,7 @@ People: {
                     (identifier)))))))))))
 
 ============================================================
-specification code example 24
+specification code example 25
 ============================================================
 
 ; greet.rncl(利用者の効果)
@@ -1455,7 +1565,7 @@ Greet: {
               (identifier))))))))
 
 ============================================================
-specification code example 25
+specification code example 26
 ============================================================
 
 ; app.rncl(失敗の型をそろえる)

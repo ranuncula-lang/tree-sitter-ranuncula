@@ -87,6 +87,7 @@
 ["(" "[" "]"] @punctuation.bracket
 ; `)` of parentheses and of `#record(`; the `)` of an interpolation is punctuation.special (above)
 (parenthesized ")" @punctuation.bracket)
+(has_type ")" @punctuation.bracket)
 (record ")" @punctuation.bracket)
 (block_body ["{" "}"] @punctuation.bracket)
 (project ["{" "}"] @punctuation.bracket)

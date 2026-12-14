@@ -377,6 +377,10 @@
           "named": true
         },
         {
+          "type": "has_type",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -499,6 +503,10 @@
         },
         {
           "type": "handle",
+          "named": true
+        },
+        {
+          "type": "has_type",
           "named": true
         },
         {
@@ -650,6 +658,25 @@
     }
   },
   {
+    "type": "has_type",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "implementation_name",
     "named": true,
     "fields": {
@@ -749,6 +776,10 @@
           "named": true
         },
         {
+          "type": "has_type",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -833,6 +864,10 @@
         },
         {
           "type": "float",
+          "named": true
+        },
+        {
+          "type": "has_type",
           "named": true
         },
         {
@@ -986,6 +1021,10 @@
           "named": true
         },
         {
+          "type": "has_type",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -1126,6 +1165,10 @@
           "named": true
         },
         {
+          "type": "has_type",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -1206,6 +1249,10 @@
         },
         {
           "type": "float",
+          "named": true
+        },
+        {
+          "type": "has_type",
           "named": true
         },
         {

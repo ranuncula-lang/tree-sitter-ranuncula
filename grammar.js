@@ -150,6 +150,7 @@ module.exports = grammar({
     extern: $ => prec.right(seq('extern', repeat($.string))),
 
     _atom: $ => choice(
+      $.has_type,
       $.parenthesized,
       $.list,
       $.map,
@@ -171,6 +172,8 @@ module.exports = grammar({
     ),
 
     parenthesized: $ => seq('(', optional($.expression), ')'),
+    // (has inspect display): the type of a value of any type with implementations of the names (A61)
+    has_type: $ => seq('(', 'has', repeat1(choice($.identifier, $.operator)), ')'),
     list: $ => seq('[', repeat(choice($._atom, $.range_operator)), ']'),
     // [a .. b] and [a ..= b] (A34)
     range_operator: _ => choice('..', '..='),

@@ -40,3 +40,7 @@ Main: {
     | pure x -> x,
 ;     ^ keyword
 },
+
+shapes: List (has area display),
+;              ^ keyword
+;       ^ type

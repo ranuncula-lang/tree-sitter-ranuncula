@@ -1014,6 +1014,10 @@
       "members": [
         {
           "type": "SYMBOL",
+          "name": "has_type"
+        },
+        {
+          "type": "SYMBOL",
           "name": "parenthesized"
         },
         {
@@ -1104,6 +1108,39 @@
               "type": "BLANK"
             }
           ]
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
+    "has_type": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "STRING",
+          "value": "has"
+        },
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "operator"
+              }
+            ]
+          }
         },
         {
           "type": "STRING",

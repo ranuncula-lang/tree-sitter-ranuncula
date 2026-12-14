@@ -449,3 +449,51 @@ People: {
       (namespace_alias
         (namespace_name)
         (namespace_name)))))
+
+================================================================================
+(has ...) types (A61)
+================================================================================
+
+shapes: List (has Shape.area display),
+show: (has inspect) -> Text,
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (type_name)
+      (has_type
+        (identifier)
+        (identifier))))
+  (binding
+    (identifier)
+    (expression
+      (has_type
+        (identifier))
+      (operator)
+      (type_name))))
+
+================================================================================
+libs in project { } (A60)
+================================================================================
+
+project { entry: Main.main, libs: ["../geo-lib" "../json"], },
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (project
+    (project_item
+      (property)
+      (expression
+        (identifier)))
+    (project_item
+      (property)
+      (expression
+        (list
+          (string
+            (string_content))
+          (string
+            (string_content)))))))
