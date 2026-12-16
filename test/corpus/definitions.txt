@@ -497,3 +497,30 @@ project { entry: Main.main, libs: ["../geo-lib" "../json"], },
             (string_content))
           (string
             (string_content)))))))
+
+================================================================================
+Strict fields
+================================================================================
+
+type Acc a: | Acc !Num !a (items !(List a)),
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_definition
+    name: (type_name)
+    (identifier)
+    (constructor
+      name: (constructor_name)
+      (strict_field
+        (type_name))
+      (strict_field
+        (identifier))
+      (parenthesized
+        (expression
+          (identifier)
+          (strict_field
+            (parenthesized
+              (expression
+                (type_name)
+                (identifier)))))))))

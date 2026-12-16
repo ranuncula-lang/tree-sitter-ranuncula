@@ -130,7 +130,7 @@ small: { a: 1, b: 2, + a b, },
 specification code example 4
 ============================================================
 
-project { entry: Main.main, spec: 0.9, libs: ["../geo-lib" "vendor/json"], },
+project { entry: Main.main, spec: 0.10, libs: ["../geo-lib" "vendor/json"], },
 
 ---
 
@@ -549,6 +549,51 @@ alias Pos: Pair Num Num,
 specification code example 12
 ============================================================
 
+type Point: | Point !Num !Num,
+type Acc: | Acc (count !Num) (items (List Num)),
+type Box: | Box !(List Num),
+
+---
+
+(source_file
+  (type_definition
+    (type_name)
+    (constructor
+      (constructor_name)
+      (strict_field
+        (type_name))
+      (strict_field
+        (type_name))))
+  (type_definition
+    (type_name)
+    (constructor
+      (constructor_name)
+      (parenthesized
+        (expression
+          (identifier)
+          (strict_field
+            (type_name))))
+      (parenthesized
+        (expression
+          (identifier)
+          (parenthesized
+            (expression
+              (type_name)
+              (type_name)))))))
+  (type_definition
+    (type_name)
+    (constructor
+      (constructor_name)
+      (strict_field
+        (parenthesized
+          (expression
+            (type_name)
+            (type_name)))))))
+
+============================================================
+specification code example 13
+============================================================
+
 area: _a -> Num,
 area @Rect: \(Rect w h). * w h,
 n: fold + 0 (pure @List 5),
@@ -592,7 +637,88 @@ n: fold + 0 (pure @List 5),
           (integer))))))
 
 ============================================================
-specification code example 13
+specification code example 14
+============================================================
+
+convert: _a -> _b,
+convert @Num @Text: \n. display n,
+convert @Text @Num: \s. Result.get-or 0 (Text.to-num s),
+
+s: Text,
+s: convert 3,                       ; _a は Num、_b は Text
+t: convert @Num @Text 3,
+u: display (convert 3),             ; エラー: _b が決まらない
+
+---
+
+(source_file
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (operator)
+      (identifier)))
+  (binding
+    (implementation_name
+      (identifier)
+      (type_argument
+        (type_name))
+      (type_argument
+        (type_name)))
+    (expression
+      (lambda
+        (identifier)
+        (expression
+          (identifier)
+          (identifier)))))
+  (binding
+    (implementation_name
+      (identifier)
+      (type_argument
+        (type_name))
+      (type_argument
+        (type_name)))
+    (expression
+      (lambda
+        (identifier)
+        (expression
+          (identifier)
+          (integer)
+          (parenthesized
+            (expression
+              (identifier)
+              (identifier)))))))
+  (binding
+    (identifier)
+    (expression
+      (type_name)))
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (integer)))
+  (comment)
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (type_argument
+        (type_name))
+      (type_argument
+        (type_name))
+      (integer)))
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (parenthesized
+        (expression
+          (identifier)
+          (integer)))))
+  (comment))
+
+============================================================
+specification code example 15
 ============================================================
 
 xs: List (has inspect),
@@ -694,7 +820,7 @@ load: do {
             (identifier)))))))
 
 ============================================================
-specification code example 14
+specification code example 16
 ============================================================
 
 effect Ask a { ask: Unit -> a, },
@@ -725,7 +851,7 @@ effect Fail e { fail: e -> a, },
           (identifier))))))
 
 ============================================================
-specification code example 16
+specification code example 18
 ============================================================
 
 Geo: {
@@ -806,7 +932,7 @@ Main: {
                 (identifier)))))))))
 
 ============================================================
-specification code example 17
+specification code example 19
 ============================================================
 
 Crypto: {
@@ -836,7 +962,7 @@ Crypto: {
               (string_content))))))))
 
 ============================================================
-specification code example 18
+specification code example 20
 ============================================================
 
 fact-5: Test.eq "fact 5" (fact 5) 120,
@@ -878,13 +1004,16 @@ greet-test: Test.eq "greet" (Test.run-io ["rei"] greet) (Pair ["hello, rei"] Uni
           (type_name))))))
 
 ============================================================
-specification code example 19
+specification code example 21
 ============================================================
 
 map: (a -> b) -> _m a -> _m b,
 fold: (b -> a -> b) -> b -> _m a -> b,
 then: (a -> _m b) -> _m a -> _m b,
 pure: a -> _m a,
+filter: (a -> Bool) -> _m a -> _m a,
+length: _a -> Num,
+to-list: _m a -> List a,
 
 ---
 
@@ -941,10 +1070,38 @@ pure: a -> _m a,
       (identifier)
       (operator)
       (identifier)
+      (identifier)))
+  (binding
+    (identifier)
+    (expression
+      (parenthesized
+        (expression
+          (identifier)
+          (operator)
+          (type_name)))
+      (operator)
+      (identifier)
+      (identifier)
+      (operator)
+      (identifier)
+      (identifier)))
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (operator)
+      (type_name)))
+  (binding
+    (identifier)
+    (expression
+      (identifier)
+      (identifier)
+      (operator)
+      (type_name)
       (identifier))))
 
 ============================================================
-specification code example 21
+specification code example 23
 ============================================================
 
 ; main.rncl
@@ -1193,7 +1350,7 @@ read-test: Test.eq "read"
               (integer))))))))
 
 ============================================================
-specification code example 22
+specification code example 24
 ============================================================
 
 ; geo.rncl
@@ -1305,7 +1462,7 @@ Geo: {
               (integer))))))))
 
 ============================================================
-specification code example 23
+specification code example 25
 ============================================================
 
 ; pos.rncl
@@ -1384,7 +1541,7 @@ Pos: {
               (identifier))))))))
 
 ============================================================
-specification code example 24
+specification code example 26
 ============================================================
 
 ; people.rncl
@@ -1484,7 +1641,7 @@ People: {
                     (identifier)))))))))))
 
 ============================================================
-specification code example 25
+specification code example 27
 ============================================================
 
 ; greet.rncl(利用者の効果)
@@ -1565,7 +1722,7 @@ Greet: {
               (identifier))))))))
 
 ============================================================
-specification code example 26
+specification code example 28
 ============================================================
 
 ; app.rncl(失敗の型をそろえる)

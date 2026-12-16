@@ -4,7 +4,7 @@ Application and pipeline
 
 r: xs
   |> map (\x. + x 1)
-  >> List.sum,
+  |> List.sum,
 
 ---
 

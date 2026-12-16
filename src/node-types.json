@@ -271,6 +271,10 @@
           "named": true
         },
         {
+          "type": "strict_field",
+          "named": true
+        },
+        {
           "type": "type_name",
           "named": true
         }
@@ -421,6 +425,10 @@
           "named": true
         },
         {
+          "type": "strict_field",
+          "named": true
+        },
+        {
           "type": "string",
           "named": true
         },
@@ -555,6 +563,10 @@
         },
         {
           "type": "spread",
+          "named": true
+        },
+        {
+          "type": "strict_field",
           "named": true
         },
         {
@@ -696,7 +708,7 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
@@ -824,6 +836,10 @@
           "named": true
         },
         {
+          "type": "strict_field",
+          "named": true
+        },
+        {
           "type": "string",
           "named": true
         },
@@ -908,6 +924,10 @@
         },
         {
           "type": "spread",
+          "named": true
+        },
+        {
+          "type": "strict_field",
           "named": true
         },
         {
@@ -1065,6 +1085,10 @@
           "named": true
         },
         {
+          "type": "strict_field",
+          "named": true
+        },
+        {
           "type": "string",
           "named": true
         },
@@ -1209,6 +1233,10 @@
           "named": true
         },
         {
+          "type": "strict_field",
+          "named": true
+        },
+        {
           "type": "string",
           "named": true
         },
@@ -1293,6 +1321,10 @@
         },
         {
           "type": "spread",
+          "named": true
+        },
+        {
+          "type": "strict_field",
           "named": true
         },
         {
@@ -1384,6 +1416,29 @@
         },
         {
           "type": "wildcard",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "strict_field",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "parenthesized",
+          "named": true
+        },
+        {
+          "type": "type_name",
           "named": true
         }
       ]
@@ -1495,6 +1550,10 @@
         }
       ]
     }
+  },
+  {
+    "type": "!",
+    "named": false
   },
   {
     "type": "\"",

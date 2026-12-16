@@ -69,7 +69,7 @@ module.exports = grammar({
       optional(field('value', $.expression)),
       repeat(choice($.where_clause, $.deprecated_clause)),
     )),
-    implementation_name: $ => seq(field('name', choice($.identifier, $.operator)), $.type_argument),
+    implementation_name: $ => seq(field('name', choice($.identifier, $.operator)), repeat1($.type_argument)),
 
     // where a has inspect = (after a type annotation, before its `,`)
     where_clause: $ => prec.right(seq('where', repeat1(choice($.identifier, $.type_name, $.operator, 'has')))),
@@ -84,7 +84,9 @@ module.exports = grammar({
       repeat1(seq('|', $.constructor)),
       repeat(choice($.derive_clause, $.deprecated_clause)),
     )),
-    constructor: $ => prec.right(seq(field('name', alias($.type_name, $.constructor_name)), repeat(choice($.type_name, $.identifier, $.parenthesized)))),
+    constructor: $ => prec.right(seq(field('name', alias($.type_name, $.constructor_name)), repeat(choice($.type_name, $.identifier, $.parenthesized, $.strict_field)))),
+    // !Num, !a, !(List Num): a strict field (A62). `!` before a character that is not a symbol is always this mark
+    strict_field: $ => seq('!', choice($.type_name, $.identifier, $.parenthesized)),
     derive_clause: $ => prec.right(seq('derive', repeat1(choice($.identifier, $.operator)))),
 
     alias_definition: $ => prec.right(seq(
@@ -151,6 +153,7 @@ module.exports = grammar({
 
     _atom: $ => choice(
       $.has_type,
+      $.strict_field,
       $.parenthesized,
       $.list,
       $.map,
@@ -223,8 +226,8 @@ module.exports = grammar({
     type_name: _ => token(new RegExp(`([A-Z][^${D}.]*\\.)*_?[A-Z][^${D}.]*`)),
     // (a lowercase letter, `_`, a symbol or a non-ASCII character first; not a digit, and not a digit right after `-`).
     // A `.` ends the lowercase part (`x.` is `x` and the `.` of a lambda)
-    identifier: _ => token(new RegExp(`([A-Z][^${D}.]*\\.)*([^${D}A-Z0-9.#${SYM}_][^${D}.]*|_([^${D}A-Z.][^${D}.]*)?|[${SYM}][${SYM}]*[^${D}0-9.${SYM}][^${D}.]*)`)),
-    // Operator names: words of symbol characters only, such as + -> |> >> = <= ~ (a word such as ?a or -x is an identifier)
+    identifier: _ => token(new RegExp(`([A-Z][^${D}.]*\\.)*([^${D}A-Z0-9.#${SYM}_][^${D}.]*|_([^${D}A-Z.][^${D}.]*)?|([${SYM.replace('!', '')}]|![${SYM}])[${SYM}]*[^${D}0-9.${SYM}][^${D}.]*)`)),
+    // Operator names: words of symbol characters only, such as + -> |> = <= ~ (a word such as ?a or -x is an identifier)
     operator: _ => token(new RegExp(`[${SYM}][${SYM}]*`)),
 
     // From `;;;` to the end of the line (a documentation comment; picked up by rana doc)

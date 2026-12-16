@@ -44,3 +44,9 @@ Main: {
 shapes: List (has area display),
 ;              ^ keyword
 ;       ^ type
+
+type Acc:
+  | Acc !Num (items !(List Num)),
+;       ^ keyword.storage.modifier
+;        ^ type
+;                   ^ keyword.storage.modifier

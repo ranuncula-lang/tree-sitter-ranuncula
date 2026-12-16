@@ -1,7 +1,7 @@
 {
   "name": "tree-sitter-ranuncula",
-  "version": "0.9.0",
-  "description": "tree-sitter grammar for Ranuncula (Ranuncula 0.9), for highlighting, indentation and text objects in Helix and other editors",
+  "version": "0.10.0",
+  "description": "tree-sitter grammar for Ranuncula (Ranuncula 0.10), for highlighting, indentation and text objects in Helix and other editors",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ranuncula-lang/tree-sitter-ranuncula.git"

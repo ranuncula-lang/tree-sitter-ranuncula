@@ -3,7 +3,7 @@ Kinds of names
 ============================================================
 
 x: [add + <= even? fold-left fact-5 _hidden Maybe Geo.Shapes.area map ~],
-y: xs |> f >> g,
+y: xs |> f |> g,
 
 ---
 

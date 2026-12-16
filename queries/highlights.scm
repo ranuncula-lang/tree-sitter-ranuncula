@@ -82,6 +82,7 @@
 
 ; ---- Operators and punctuation ----
 (operator) @operator
+(strict_field "!" @keyword.storage.modifier)
 ["->" "<-"] @operator
 ["\\" "." "@" ".." "..="] @punctuation.special
 ["(" "[" "]"] @punctuation.bracket
