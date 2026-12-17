@@ -1,6 +1,6 @@
 # tree-sitter-ranuncula
 
-A tree-sitter grammar for the language Ranuncula 0.10, with queries for Helix (highlighting, indentation, text objects, locals). The language is specified in `docs/ranuncula-0.10-spec.typ` in [ranuncula-lang/Ranuncula](https://github.com/ranuncula-lang/Ranuncula). Ranuncula 0.4 sources (items separated by layout, `ns`, interpolation with `{ }`) are not read.
+A tree-sitter grammar for the language Ranuncula 0.11, with queries for Helix (highlighting, indentation, text objects, locals). The language is described in `docs/reference.typ` in [ranuncula-lang/Ranuncula](https://github.com/ranuncula-lang/Ranuncula). Ranuncula 0.4 sources (items separated by layout, `ns`, interpolation with `{ }`) are not read.
 
 It reads the lexical elements, items ended by `,`, definitions, namespaces, effects, `project { }`, expressions, `case` and `handle` arms and patterns. It has no meaning such as type checking.
 
@@ -16,7 +16,7 @@ It reads the lexical elements, items ended by `,`, definitions, namespaces, effe
 ## Node types
 
 - `source_file`: the whole source. A leading `shebang`, then items, each ended by `,`.
-- `binding`: `name: value`. `name` is an `identifier`, an `operator`, a `wildcard`, a destructuring `parenthesized` pattern or an `implementation_name` (`inspect@Point`, `convert @Num @Text` for a declaration with two or more kinds of holes). The clauses `where_clause` and `deprecated_clause` follow, before the `,`.
+- `binding`: `name: value`. `name` is an `identifier`, an `operator`, a `wildcard`, a destructuring `parenthesized` pattern or an `implementation_name` (`inspect@Point`, `convert @Num @Text` for a declaration with two or more kinds of holes, `Geo.area @Hex` with a full name, A71; the full name is one `identifier`). The clauses `where_clause` and `deprecated_clause` follow, before the `,`.
 - `type_definition` with `constructor` (`constructor_name`; every constructor follows `|`, A49) and `derive_clause`; `alias_definition`.
 - `strict_field`: `!` and the type after it (`!Num`, `!a`, `!(List Num)`), a strict field of a constructor (A62). Inside `(items !(List Num))` it is an atom of the `expression`. `!` before a character that is not a symbol is always this mark, so `!x` is not a name; `!=` and `!!x` are.
 - `namespace` (`Name: { }`, the name is a `namespace_name`) and `namespace_alias` (`G: Geo.Shapes`) (A50).
@@ -75,7 +75,7 @@ Indentation is only for the eye (A48). It follows the rules of `rana fmt`.
 
 ## Using with Helix
 
-Add the following to `~/.config/helix/languages.toml`. Put `rana` (Rana 0.10.0 or later) on your `PATH`.
+Add the following to `~/.config/helix/languages.toml`. Put `rana` (Rana 0.11.0 or later) on your `PATH`.
 
 ```toml
 [language-server.rana]
@@ -150,10 +150,10 @@ npm test
 - `scripts/check_no_error.sh`: the syntax trees of the specification examples (`test/corpus/spec_examples.txt`) contain no `ERROR` or `MISSING`
 - `scripts/check_queries.sh`: the captures of the indentation, text object and locals queries on `test/queries/sample.rncl` equal `test/queries/*.expected` (`--update` rewrites them)
 
-`test/corpus/spec_examples.txt` holds the code examples of the 0.10 specification (`docs/ranuncula-0.10-spec.typ` in the Ranuncula repository) that `rana fmt` accepts (25 of 28; the others are fragments such as the list of reserved words). Regenerate it when the specification changes.
+`test/corpus/spec_examples.txt` holds the code examples of the 0.11 reference (`docs/reference.typ` in the Ranuncula repository) that `rana fmt` accepts (24 of 40; the others are fragments such as the list of reserved words). Regenerate it when the specification changes.
 
 ```bash
-python3 scripts/gen_spec_examples.py ../Ranuncula/docs/ranuncula-0.10-spec.typ rana
+python3 scripts/gen_spec_examples.py ../Ranuncula/docs/reference.typ rana
 ```
 
 ```bash

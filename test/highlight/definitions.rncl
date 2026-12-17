@@ -13,6 +13,10 @@ Main: {
 ;        ^ punctuation.special
 ;         ^ type
 ;                 ^ variable.builtin
+  Geo.area @Shape: \_. 1,
+; ^ function
+;          ^ punctuation.special
+;           ^ type
   _hidden: 1,
 ; ^ variable.other.member.private
   S: Main.Shapes,

@@ -221,6 +221,42 @@ inspect@Point: \p. "point",
             (string_content)))))))
 
 ============================================================
+Implementation with a full name (A71)
+============================================================
+
+Geo.area @Hex: \(Hex s). * s s,
+G.Inner.perimeter @Hex: \_. 6,
+
+---
+
+(source_file
+  (binding
+    name: (implementation_name
+      name: (identifier)
+      (type_argument
+        (type_name)))
+    value: (expression
+      (lambda
+        (parenthesized
+          (expression
+            (type_name)
+            (identifier)))
+        body: (expression
+          (operator)
+          (identifier)
+          (identifier)))))
+  (binding
+    name: (implementation_name
+      name: (identifier)
+      (type_argument
+        (type_name)))
+    value: (expression
+      (lambda
+        (wildcard)
+        body: (expression
+          (integer))))))
+
+============================================================
 Deprecated
 ============================================================
 
