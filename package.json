@@ -2,6 +2,7 @@
   "name": "tree-sitter-ranuncula",
   "version": "0.11.0",
   "description": "tree-sitter grammar for Ranuncula (Ranuncula 0.11), for highlighting, indentation and text objects in Helix and other editors",
+  "license": "MPL-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ranuncula-lang/tree-sitter-ranuncula.git"

@@ -1017,9 +1017,9 @@ type Maybe a: | None | Some a,                ; derive = inspect
 type Result e a: | Ok a | Err e,              ; derive = inspect(型の引数は失敗の型が先、A18-3)
 type List a: | Nil | Cons a (List a),         ; = と inspect は手書き
 type Pair a b: | Pair (first a) (second b),   ; derive = inspect <(A68-16)
-type Run: | Run (code Num) (out Text) (err Text),
-type Test: | Pass | Failure Text,
-type Error:
+type Run: | Run (code Num) (out Text) (err Text),   ; derive = inspect
+type Test: | Pass | Failure Text,             ; derive = inspect
+type Error:                                   ; derive = inspect
   | InvalidNumber | OutOfRange | DivisionByZero
   | FileNotFound Text | PermissionDenied Text | IoError Text
   | InvalidRegex Text | InvalidUtf8,
@@ -1113,6 +1113,7 @@ effect Fail e { fail: e -> a, },
         (expression
           (identifier)
           (type_name)))))
+  (comment)
   (type_definition
     (type_name)
     (constructor
@@ -1120,8 +1121,10 @@ effect Fail e { fail: e -> a, },
     (constructor
       (constructor_name)
       (type_name)))
+  (comment)
   (type_definition
     (type_name)
+    (comment)
     (constructor
       (constructor_name))
     (constructor
@@ -1510,7 +1513,7 @@ cat: _a -> _a -> _a,
       (identifier))))
 
 ============================================================
-specification code example 38
+specification code example 39
 ============================================================
 
 Crypto: {
@@ -1540,7 +1543,7 @@ Crypto: {
               (string_content))))))))
 
 ============================================================
-specification code example 39
+specification code example 40
 ============================================================
 
 fact-5: Test.eq "fact 5" (fact 5) 120,

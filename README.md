@@ -150,7 +150,7 @@ npm test
 - `scripts/check_no_error.sh`: the syntax trees of the specification examples (`test/corpus/spec_examples.txt`) contain no `ERROR` or `MISSING`
 - `scripts/check_queries.sh`: the captures of the indentation, text object and locals queries on `test/queries/sample.rncl` equal `test/queries/*.expected` (`--update` rewrites them)
 
-`test/corpus/spec_examples.txt` holds the code examples of the 0.11 reference (`docs/reference.typ` in the Ranuncula repository) that `rana fmt` accepts (24 of 40; the others are fragments such as the list of reserved words). Regenerate it when the specification changes.
+`test/corpus/spec_examples.txt` holds the code examples of the 0.11 reference (`docs/reference.typ` in the Ranuncula repository) that `rana fmt` accepts (24 of 41; the others are fragments such as the list of reserved words). Regenerate it when the specification changes.
 
 ```bash
 python3 scripts/gen_spec_examples.py ../Ranuncula/docs/reference.typ rana
@@ -161,3 +161,7 @@ npx tree-sitter test --update
 ```
 
 The generated parser (`src/parser.c`) is also committed. It is generated with ABI 14, so older tree-sitter libraries can load it too.
+
+## License
+
+Mozilla Public License 2.0 (MPL-2.0). See [LICENSE](LICENSE).
